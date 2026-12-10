@@ -28,7 +28,7 @@ const navItems: NavItem[] = [
     icon: <GridIcon />,
     name: "Dashboard",
     subItems: [
-      { name: "Home", path: "/", pro: false },
+      { name: "Home", path: "/admin", pro: false },
       { name: "Products", path: "/products", pro: false },
       { name: "Upload", path: "/upload", pro: false },
     ],
@@ -283,7 +283,7 @@ const AppSidebar: React.FC = () => {
           !isExpanded && !isHovered ? "lg:justify-center" : "justify-start"
         }`}
       >
-        <Link href="/">
+        <Link href="/admin">
           {isExpanded || isHovered || isMobileOpen ? (
             <>
               <AnimatedDashboardIcon size={140} className="ml-12" />
