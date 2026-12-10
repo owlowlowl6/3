@@ -18,5 +18,15 @@ export default async function AdminLayout({
     redirect("/signin");
   }
 
+  const { data: admin, error } = await supabase
+    .from("admins")
+    .select("id")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error || !admin) {
+    redirect("/tickets");
+  }
+
   return <AdminLayoutClient>{children}</AdminLayoutClient>;
 }
