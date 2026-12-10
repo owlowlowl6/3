@@ -37,8 +37,8 @@ export default function CustomerTicketDetailsPage() {
     setError("");
     try {
       await sendMutation.mutateAsync(message.trim());
-    } catch (e: any) {
-      setError(e?.message || "Unable to send your reply. Please try again.");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Unable to send your reply. Please try again.");
     }
   };
 

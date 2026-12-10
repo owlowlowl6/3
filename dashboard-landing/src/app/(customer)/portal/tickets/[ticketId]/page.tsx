@@ -37,17 +37,17 @@ export default function CustomerTicketDetailsPage() {
     setError("");
     try {
       await sendMutation.mutateAsync(message.trim());
-    } catch (e: any) {
-      setError(e?.message || "Unable to send your reply. Please try again.");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Unable to send your reply. Please try again.");
     }
   };
 
   if (loading) return <PortalLoading message="Opening your conversation" />;
-  if (!ticket) return <div className="rounded-2xl border border-border bg-card p-8 text-center dark:border-border dark:bg-card"><p className="font-semibold">Ticket unavailable</p><p className="mt-2 text-sm text-gray-500">{error}</p><Link href="/tickets" className="mt-4 inline-block text-sm font-semibold text-brand-600">Back to my tickets</Link></div>;
+  if (!ticket) return <div className="rounded-2xl border border-border bg-card p-8 text-center dark:border-border dark:bg-card"><p className="font-semibold">Ticket unavailable</p><p className="mt-2 text-sm text-gray-500">{error}</p><Link href="/portal/tickets" className="mt-4 inline-block text-sm font-semibold text-brand-600">Back to my tickets</Link></div>;
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <div><Link href="/tickets" className="text-sm font-medium text-brand-600 hover:underline">← Back to my tickets</Link><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-gray-500">Ticket #{ticket.ticket_number}</p><h1 className="mt-1 text-2xl font-semibold">{ticket.subject}</h1></div><span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium capitalize text-muted-foreground dark:bg-muted dark:text-muted-foreground">{ticket.status.replace("_", " ")}</span></div><p className="mt-2 text-xs text-gray-500">Created {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(ticket.created_at))}</p></div>
+      <div><Link href="/portal/tickets" className="text-sm font-medium text-brand-600 hover:underline">← Back to my tickets</Link><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-gray-500">Ticket #{ticket.ticket_number}</p><h1 className="mt-1 text-2xl font-semibold">{ticket.subject}</h1></div><span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium capitalize text-muted-foreground dark:bg-muted dark:text-muted-foreground">{ticket.status.replace("_", " ")}</span></div><p className="mt-2 text-xs text-gray-500">Created {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(ticket.created_at))}</p></div>
 
       <section className="rounded-2xl border border-border bg-card p-4 dark:border-border dark:bg-card sm:p-6">
         <h2 className="mb-5 font-semibold">Conversation</h2>

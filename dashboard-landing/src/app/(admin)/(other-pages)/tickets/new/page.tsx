@@ -26,8 +26,8 @@ export default function CreateTicketPage() {
     try {
       const ticket = await createMutation.mutateAsync({ title: subject.trim(), description: message.trim() });
       router.replace(`/portal/tickets/${ticket.ticket_id}`);
-    } catch (e: any) {
-      setError(e?.message || "We couldn't create your ticket. Please try again.");
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "We couldn't create your ticket. Please try again.");
     }
   };
 

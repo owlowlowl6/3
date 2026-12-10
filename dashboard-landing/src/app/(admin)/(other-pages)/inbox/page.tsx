@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { FormEvent, ReactNode, useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { inboxService, slaService, Ticket, TicketDuplicateRelationship, TicketFilters, TicketPriority, TicketStatus, TicketSLASummary, SLAMonitoringStatus } from "@/features/support/api/inbox.service";
 import PageLoading from "@/shared/components/states/PageLoading";
@@ -26,7 +25,6 @@ function slaLabel(status: SLAMonitoringStatus) { return status === "at_risk" ? "
 function formatBusinessMinutes(value: number | null) { if (value === null) return "Awaiting response"; if (value < 60) return `${value}m left`; const hours = Math.floor(value / 60); const minutes = value % 60; return minutes ? `${hours}h ${minutes}m left` : `${hours}h left`; }
 
 export default function InboxPage() {
-  const router = useRouter();
   const queryClient = useQueryClient();
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [filtersRestored, setFiltersRestored] = useState(false);
@@ -44,23 +42,28 @@ export default function InboxPage() {
   const [bulkError, setBulkError] = useState("");
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("support-inbox-saved-views");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setSavedViews(parsed);
-      }
-      const rawFilters = sessionStorage.getItem("support-inbox-filters");
-      if (rawFilters) {
-        const restored = JSON.parse(rawFilters);
-        if (restored && typeof restored === "object") {
-          setFilters({ ...emptyFilters, ...restored.filters });
-          setSearchInput(restored.filters?.search ?? "");
-          setPage(Number.isInteger(restored.page) && restored.page > 0 ? restored.page : 1);
+    // Defer browser-storage hydration until after the initial render.
+    const timeoutId = window.setTimeout(() => {
+      try {
+        const saved = localStorage.getItem("support-inbox-saved-views");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) setSavedViews(parsed);
         }
-      }
-    } catch { /* ignore invalid local preferences */ }
-    finally { setFiltersRestored(true); }
+        const rawFilters = sessionStorage.getItem("support-inbox-filters");
+        if (rawFilters) {
+          const restored = JSON.parse(rawFilters);
+          if (restored && typeof restored === "object") {
+            setFilters({ ...emptyFilters, ...restored.filters });
+            setSearchInput(restored.filters?.search ?? "");
+            setPage(Number.isInteger(restored.page) && restored.page > 0 ? restored.page : 1);
+          }
+        }
+      } catch { /* ignore invalid local preferences */ }
+      finally { setFiltersRestored(true); }
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
   useEffect(() => {
     if (filtersRestored) sessionStorage.setItem("support-inbox-filters", JSON.stringify({ filters, page }));
