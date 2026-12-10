@@ -20,11 +20,18 @@ export default async function AdminLayout({
 
   const { data: admin, error } = await supabase
     .from("admins")
-    .select("id")
+    .select("role, isverified")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (error || !admin) {
+  const role = admin?.role?.toLowerCase();
+  const hasAdminAccess =
+    !error &&
+    admin !== null &&
+    admin.isverified !== false &&
+    (role === "super_admin" || role === "admin");
+
+  if (!hasAdminAccess) {
     redirect("/tickets");
   }
 
