@@ -61,12 +61,5 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (isAuthenticated && isAuthRoute(pathname)) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/admin";
-    url.searchParams.delete("next");
-    return NextResponse.redirect(url);
-  }
-
   return supabaseResponse;
 }
