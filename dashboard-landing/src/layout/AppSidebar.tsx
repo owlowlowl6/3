@@ -29,6 +29,7 @@ const navItems: NavItem[] = [
     name: "Dashboard",
     subItems: [
       { name: "Home", path: "/admin", pro: false },
+      { name: "Support Dashboard", path: "/admin/support", pro: false, new: true },
       { name: "Products", path: "/products", pro: false },
       { name: "Upload", path: "/upload", pro: false },
     ],
