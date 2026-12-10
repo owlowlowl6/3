@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/shadcn/input";
 import { Label } from "@/components/ui/shadcn/label";
 import { Button } from "@/components/ui/shadcn/button";
 import { useLogin } from "@/features/auth";
+import { authService } from "@/features/auth/api/auth.service";
 import { signInSchema, SignInSchema } from "@/features/auth";
 import { getAuthErrorMessage } from "@/shared/utils/getAuthErrorMessage";
 
@@ -62,8 +63,14 @@ export default function SignInForm() {
     setAuthError("");
 
     loginMutation.mutate(data, {
-      onSuccess: () => {
-        router.push("/admin");
+      onSuccess: async () => {
+        try {
+          const isAdmin = await authService.isAdmin();
+          router.replace(isAdmin ? "/admin" : "/tickets");
+        } catch {
+          // Fail closed: users without confirmed admin membership go to the customer area.
+          router.replace("/tickets");
+        }
       },
 
       onError: (error) => {
