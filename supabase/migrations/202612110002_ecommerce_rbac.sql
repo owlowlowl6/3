@@ -51,8 +51,7 @@ values
   ('storefront.manage', 'Manage storefront content', 'Create, edit, publish, and delete storefront sections.'),
   ('settings.read', 'Read store settings', 'View store settings.'),
   ('settings.manage', 'Manage store settings', 'Create, edit, and delete store settings.'),
-  ('roles.read', 'Read roles and permissions', 'View role and permission definitions.'),
-  ('roles.manage', 'Manage role assignments', 'Assign and revoke permissions for admin roles.')
+  ('roles.read', 'Read roles and permissions', 'View role and permission definitions.')
 on conflict (code) do update
 set name = excluded.name,
     description = excluded.description;
