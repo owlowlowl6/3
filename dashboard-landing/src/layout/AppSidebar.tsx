@@ -39,7 +39,14 @@ const navItems: NavItem[] = [
     name: "Calendar",
     path: "/calendar",
   },
-
+  {
+    icon: <ListIcon />,
+    name: "Support",
+    subItems: [
+      { name: "Tickets", path: "/tickets", pro: false },
+      { name: "Inbox", path: "/inbox", pro: false },
+    ],
+  },
   {
     name: "Analytics",
     icon: <ListIcon />,
