@@ -10,6 +10,7 @@ const protectedRoutes = [
   "/orders",
   "/calendar",
   "/sales",
+  "/tickets",
   "/portal/tickets",
 ];
 
