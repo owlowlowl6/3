@@ -20,7 +20,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.84), rgba(247,245,241,.92)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+    <main className="min-h-screen px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="mx-auto max-w-6xl">
         <Link href="/" className="text-sm text-neutral-500 transition hover:text-neutral-900">← Continue shopping</Link>
         <div className="mt-7 flex items-end justify-between gap-4">
@@ -66,7 +66,7 @@ export default function CartPage() {
               ))}
             </section>
 
-            <aside className="h-fit rounded-2xl bg-white p-6 shadow-sm">
+            <aside className="h-fit rounded-2xl bg-white/90 p-6 shadow-sm backdrop-blur-sm">
               <h2 className="text-lg font-medium">Order summary</h2>
               <div className="mt-6 flex justify-between text-sm text-neutral-500"><span>Subtotal</span><span>{currency.format(subtotal)}</span></div>
               <div className="mt-3 flex justify-between text-sm text-neutral-500"><span>Shipping</span><span>Calculated at checkout</span></div>
