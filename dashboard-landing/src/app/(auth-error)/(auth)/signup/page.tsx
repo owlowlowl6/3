@@ -1,13 +1,5 @@
-import { Metadata } from "next";
-
-import SignUpForm from "@/features/auth/components/SignUpForm";
-
-export const metadata: Metadata = {
-  title: "SignUp",
-  description: "SignUp ",
-  // other metadata
-};
+import { redirect } from "next/navigation";
 
 export default function SignUp() {
-  return <SignUpForm />;
+  redirect("/signin");
 }
