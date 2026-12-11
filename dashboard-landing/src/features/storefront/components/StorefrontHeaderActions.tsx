@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
-import { LogOut } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Heart, LogOut } from "lucide-react";
+import { getWishlistProductIds } from "@/features/storefront/api/wishlist.service";
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -23,6 +24,13 @@ export default function StorefrontHeaderActions({
   const router = useRouter();
   const queryClient = useQueryClient();
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const { data: wishlistIds = [] } = useQuery({
+    queryKey: ["storefront", "wishlist"],
+    queryFn: getWishlistProductIds,
+    enabled: isCustomer,
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
   const [error, setError] = useState<string | null>(null);
 
   async function handleSignOut() {
@@ -58,8 +66,12 @@ export default function StorefrontHeaderActions({
           <Link href="/tickets" className={glassButtonClass}>
             Tickets
           </Link>
-          <Link href="/wishlist" className={glassButtonClass}>
+          <Link href="/wishlist" className={`${glassButtonClass} inline-flex items-center gap-2`}>
+            <Heart size={14} className="fill-rose-300 text-rose-300" />
             Wishlist
+            <span className="inline-flex min-w-5 items-center justify-center rounded-full border border-white/25 bg-white/15 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-white" aria-label={`${wishlistIds.length} saved products`}>
+              {wishlistIds.length}
+            </span>
           </Link>
         </>
       ) : !isAuthenticated ? (
