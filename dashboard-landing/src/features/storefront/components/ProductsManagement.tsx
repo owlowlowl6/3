@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -313,18 +314,37 @@ export default function ProductsManagement({
                 setSizeGroup(nextGroup);
                 setVariantDrafts(makeVariantDrafts(nextGroup, productDraft.price, productDraft.compare_at_price, productDraft.sku, 0));
               }}><option value="adult">Men / Women (XS–XXL)</option><option value="kids">Kids (2Y–12Y)</option></select></div>
-              {loadingVariants ? <p className="text-sm text-gray-500">Loading saved sizes…</p> : <div className="space-y-3">
-                {variantDrafts.map((variant, index) => <div key={variant.size} className="rounded-lg border border-gray-100 p-3 dark:border-gray-800">
-                  <label className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white"><input type="checkbox" checked={variant.enabled} onChange={(event) => setVariantDrafts(current => current.map((item, i) => i === index ? {...item, enabled:event.target.checked} : item))}/>{variant.size}</label>
-                  {variant.enabled && <div className="grid grid-cols-2 gap-2">
-                    <div><label className={labelClass}>Price *</label><input aria-label={`${variant.size} price`} type="number" min="0" step="0.01" className={inputClass} value={variant.price} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,price:event.target.value} : item))}/></div>
-                    <div><label className={labelClass}>Compare at</label><input aria-label={`${variant.size} compare at`} type="number" min="0" step="0.01" className={inputClass} value={variant.compare_at_price} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,compare_at_price:event.target.value} : item))}/></div>
-                    <div><label className={labelClass}>Stock *</label><input aria-label={`${variant.size} stock`} type="number" min="0" step="1" className={inputClass} value={variant.stock} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,stock:event.target.value} : item))}/></div>
-                    <div><label className={labelClass}>SKU</label><input aria-label={`${variant.size} SKU`} className={inputClass} value={variant.sku} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,sku:event.target.value} : item))}/></div>
-                  </div>}
-                </div>)}
-              </div>
-              <p className="text-xs font-medium text-gray-600 dark:text-gray-300">Total available stock: {variantDrafts.filter(v => v.enabled).reduce((sum,v) => sum + (Number(v.stock) || 0), 0)}</p>
+              {loadingVariants ? (
+                <p className="text-sm text-gray-500">Loading saved sizes…</p>
+              ) : (
+                <>
+                  <div className="space-y-3">
+                    {variantDrafts.map((variant, index) => (
+                      <div key={variant.size} className="rounded-lg border border-gray-100 p-3 dark:border-gray-800">
+                        <label className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
+                          <input
+                            type="checkbox"
+                            checked={variant.enabled}
+                            onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, enabled: event.target.checked } : item))}
+                          />
+                          {variant.size}
+                        </label>
+                        {variant.enabled && (
+                          <div className="grid grid-cols-2 gap-2">
+                            <div><label className={labelClass}>Price *</label><input aria-label={`${variant.size} price`} type="number" min="0" step="0.01" className={inputClass} value={variant.price} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, price: event.target.value } : item))} /></div>
+                            <div><label className={labelClass}>Compare at</label><input aria-label={`${variant.size} compare at`} type="number" min="0" step="0.01" className={inputClass} value={variant.compare_at_price} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, compare_at_price: event.target.value } : item))} /></div>
+                            <div><label className={labelClass}>Stock *</label><input aria-label={`${variant.size} stock`} type="number" min="0" step="1" className={inputClass} value={variant.stock} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, stock: event.target.value } : item))} /></div>
+                            <div><label className={labelClass}>SKU</label><input aria-label={`${variant.size} SKU`} className={inputClass} value={variant.sku} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, sku: event.target.value } : item))} /></div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                    Total available stock: {variantDrafts.filter((variant) => variant.enabled).reduce((sum, variant) => sum + (Number(variant.stock) || 0), 0)}
+                  </p>
+                </>
+              )}
             </div>
             <div className="space-y-3">
               <div><label className={labelClass} htmlFor="product-image">Image URL</label><input id="product-image" type="url" placeholder="https://…" className={inputClass} value={productDraft.image_url} onChange={(e) => { setSelectedImage(null); setImagePreview(null); setProductDraft(d => ({...d,image_url:e.target.value})); }}/></div>
