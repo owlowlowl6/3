@@ -15,8 +15,6 @@ set search_path = ''
 as $function$
 declare
   v_user_id uuid := auth.uid();
-  v_email text;
-  v_full_name text;
   v_customer_profile_id uuid;
   v_item record;
   v_product record;
@@ -24,6 +22,7 @@ declare
   v_order_id uuid;
   v_order_number bigint;
   v_item_count integer;
+  v_distinct_item_count integer;
 begin
   if v_user_id is null then
     raise exception 'Authentication required.';
@@ -47,10 +46,10 @@ begin
   end if;
 
   select count(*), count(distinct item.value->>'product_id')
-    into v_item_count, v_order_number
+    into v_item_count, v_distinct_item_count
   from jsonb_array_elements(p_items) as item(value);
 
-  if v_item_count <> v_order_number then
+  if v_item_count <> v_distinct_item_count then
     raise exception 'Each product may appear only once in the cart.';
   end if;
 
@@ -91,11 +90,8 @@ begin
     v_subtotal := v_subtotal + (v_product.price * v_item.quantity);
   end loop;
 
-  v_email := nullif(auth.jwt()->>'email', '');
-  v_full_name := nullif(auth.jwt()->'user_metadata'->>'full_name', '');
-
-  if v_email is null then
-    raise exception 'Your account must have a verified email address to place an order.';
+  if exists (select 1 from public.admins a where a.id = v_user_id) then
+    raise exception 'Staff accounts cannot place customer orders.';
   end if;
 
   select cp.id
@@ -105,15 +101,7 @@ begin
   for update;
 
   if v_customer_profile_id is null then
-    insert into ecommerce.customer_profiles (
-      auth_user_id, full_name, email
-    )
-    values (
-      v_user_id,
-      coalesce(v_full_name, split_part(v_email, '@', 1)),
-      v_email
-    )
-    returning id into v_customer_profile_id;
+    raise exception 'A customer profile is required before checkout.';
   end if;
 
   insert into ecommerce.orders (
