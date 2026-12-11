@@ -62,7 +62,7 @@ export default async function CustomerOrdersPage() {
               <ScrollReveal key={order.id} y={34}>
               <article
                 key={order.id}
-                className="min-w-0 rounded-2xl border border-white/20 bg-black/30 p-4 text-white shadow-sm backdrop-blur-sm sm:p-6"
+                className="min-w-0 rounded-2xl border border-white/20 bg-black/60 p-4 text-white shadow-sm backdrop-blur-sm sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
