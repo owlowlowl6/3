@@ -1,0 +1,199 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowDownUp, PackageSearch, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import type { StorefrontProduct } from "@/features/storefront/api/storefront.service";
+import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
+
+type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
+
+type Props = {
+  products: StorefrontProduct[];
+};
+
+const currency = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 2,
+});
+
+export default function CollectionBrowser({ products }: Props) {
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState<SortOption>("featured");
+  const [minimumPrice, setMinimumPrice] = useState("");
+  const [maximumPrice, setMaximumPrice] = useState("");
+
+  const priceBounds = useMemo(() => {
+    if (!products.length) return { min: 0, max: 0 };
+    const prices = products.map((product) => Number(product.price));
+    return { min: Math.min(...prices), max: Math.max(...prices) };
+  }, [products]);
+
+  const filteredProducts = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    const min = minimumPrice.trim() === "" ? null : Number(minimumPrice);
+    const max = maximumPrice.trim() === "" ? null : Number(maximumPrice);
+
+    const result = products.filter((product) => {
+      const matchesSearch = !query
+        || product.name.toLocaleLowerCase().includes(query)
+        || (product.description ?? "").toLocaleLowerCase().includes(query)
+        || (product.sku ?? "").toLocaleLowerCase().includes(query);
+      const price = Number(product.price);
+      const matchesMin = min === null || !Number.isFinite(min) || price >= min;
+      const matchesMax = max === null || !Number.isFinite(max) || price <= max;
+      return matchesSearch && matchesMin && matchesMax;
+    });
+
+    if (sort === "price-asc") result.sort((a, b) => Number(a.price) - Number(b.price));
+    if (sort === "price-desc") result.sort((a, b) => Number(b.price) - Number(a.price));
+    if (sort === "name-asc") result.sort((a, b) => a.name.localeCompare(b.name));
+
+    return result;
+  }, [products, search, sort, minimumPrice, maximumPrice]);
+
+  const hasFilters = search.trim() !== "" || sort !== "featured"
+    || minimumPrice !== "" || maximumPrice !== "";
+
+  const resetFilters = () => {
+    setSearch("");
+    setSort("featured");
+    setMinimumPrice("");
+    setMaximumPrice("");
+  };
+
+  return (
+    <div className="mt-8">
+      <div className="rounded-[1.5rem] border border-white/35 bg-[#171714]/35 p-4 text-white shadow-xl shadow-black/10 backdrop-blur-lg sm:p-5">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
+          <div className="min-w-0 flex-1">
+            <label htmlFor="collection-search" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65">
+              <Search size={13} /> Search collection
+            </label>
+            <div className="relative">
+              <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/45" />
+              <input
+                id="collection-search"
+                type="search"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder="Search by name, description or SKU"
+                className="h-11 w-full rounded-full border border-white/25 bg-white/10 pl-11 pr-10 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-white/70 focus:bg-white/15 focus:ring-2 focus:ring-white/15"
+              />
+              {search && (
+                <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white">
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="w-full lg:w-56">
+            <label htmlFor="collection-sort" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65">
+              <ArrowDownUp size={13} /> Sort by
+            </label>
+            <select
+              id="collection-sort"
+              value={sort}
+              onChange={(event) => setSort(event.target.value as SortOption)}
+              className="h-11 w-full rounded-full border border-white/25 bg-[#292923] px-4 text-sm text-white outline-none transition focus:border-white/70 focus:ring-2 focus:ring-white/15"
+            >
+              <option value="featured">Featured & newest</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 border-t border-white/15 pt-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-wrap items-end gap-3">
+            <div>
+              <label htmlFor="collection-min-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">Min price ($)</label>
+              <input
+                id="collection-min-price"
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                value={minimumPrice}
+                onChange={(event) => setMinimumPrice(event.target.value)}
+                placeholder={String(priceBounds.min)}
+                className="h-10 w-28 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-white/70 focus:ring-2 focus:ring-white/15"
+              />
+            </div>
+            <div>
+              <label htmlFor="collection-max-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">Max price ($)</label>
+              <input
+                id="collection-max-price"
+                type="number"
+                min="0"
+                step="0.01"
+                inputMode="decimal"
+                value={maximumPrice}
+                onChange={(event) => setMaximumPrice(event.target.value)}
+                placeholder={String(priceBounds.max)}
+                className="h-10 w-28 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-white/70 focus:ring-2 focus:ring-white/15"
+              />
+            </div>
+            {minimumPrice !== "" && maximumPrice !== "" && Number(minimumPrice) > Number(maximumPrice) && (
+              <p role="alert" className="pb-2 text-xs text-amber-200">Minimum price must not exceed maximum.</p>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <p className="text-xs text-white/65" aria-live="polite">
+              <span className="font-semibold text-white">{filteredProducts.length}</span> of {products.length} pieces
+            </p>
+            {hasFilters && (
+              <button type="button" onClick={resetFilters} className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-medium text-white transition hover:border-white/55 hover:bg-white/15">
+                <RotateCcw size={13} /> Clear filters
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {filteredProducts.length ? (
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+          {filteredProducts.map((product) => (
+            <Link key={product.id} href={`/products/${product.slug}`} className="group">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#e8e5df]">
+                <Image
+                  src={product.image_url || fallbackProductImage.src}
+                  alt={product.name}
+                  fill
+                  unoptimized
+                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                />
+                {product.is_featured && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#191916]">Featured</span>}
+                {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
+              </div>
+              <div className="mt-3 flex min-h-[104px] items-start justify-between gap-3 rounded-2xl border border-white/40 bg-[#171714]/40 px-3.5 py-3 text-white shadow-lg shadow-black/15 backdrop-blur-lg transition duration-300 group-hover:border-white/60 group-hover:bg-[#171714]/50">
+                <div className="min-w-0">
+                  <h3 className="font-medium text-white transition group-hover:text-white">{product.name}</h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p>
+                </div>
+                <span className="shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{currency.format(Number(product.price))}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-8 rounded-3xl border border-dashed border-white/35 bg-[#171714]/25 px-6 py-16 text-center text-white backdrop-blur-md">
+          <SlidersHorizontal className="mx-auto text-white/60" size={30} />
+          <h3 className="mt-4 text-lg font-medium">No matching pieces</h3>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/65">
+            Try a different search or adjust your price range to see more of the collection.
+          </p>
+          <button type="button" onClick={resetFilters} className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/20">
+            <RotateCcw size={14} /> Clear filters
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
