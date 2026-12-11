@@ -22,7 +22,7 @@ const statusClass: Record<string, string> = {
 export default async function CustomerOrdersPage() {
   const orders = await getCustomerOrders();
   return (
-    <section className="relative isolate space-y-6 rounded-3xl p-4 sm:p-6" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.84), rgba(247,245,241,.92)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+    <section className="relative isolate space-y-6 rounded-3xl p-4 sm:p-6" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div>
         <p className="text-sm font-medium text-brand-600">Your account</p>
         <h1 className="mt-1 text-3xl font-semibold">My orders</h1>
@@ -38,7 +38,7 @@ export default async function CustomerOrdersPage() {
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
-            <article key={order.id} className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <article key={order.id} className="rounded-2xl border border-border bg-white/90 p-5 text-[#191916] shadow-sm backdrop-blur-sm sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-xs text-muted-foreground">Order #{order.order_number}</p>
