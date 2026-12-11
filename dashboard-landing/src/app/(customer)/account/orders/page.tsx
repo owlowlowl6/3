@@ -25,9 +25,7 @@ export default async function CustomerOrdersPage() {
     <section className="relative isolate min-h-screen w-full space-y-6 px-4 pb-10 pt-24 sm:px-8" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="mx-auto w-full max-w-5xl space-y-6">
       <div>
-        <p className="text-sm font-medium text-brand-600">Your account</p>
         <h1 className="mt-1 text-3xl font-semibold">My orders</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Review your purchases and follow their progress.</p>
       </div>
       {orders.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border px-6 py-16 text-center">

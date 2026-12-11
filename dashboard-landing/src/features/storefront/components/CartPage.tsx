@@ -22,11 +22,10 @@ export default function CartPage() {
   return (
     <main className="min-h-screen px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="mx-auto max-w-6xl">
-        <Link href="/" className="text-sm text-neutral-500 transition hover:text-neutral-900">← Continue shopping</Link>
+        <Link href="/" className="text-lg text-white font-bold transition hover:text-neutral-300">← Continue shopping</Link>
         <div className="mt-7 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">Your selection</p>
-            <h1 className="mt-2 text-4xl font-medium tracking-tight">Shopping cart</h1>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white">Shopping cart</h1>
           </div>
           <p className="text-sm text-neutral-500">{items.length} {items.length === 1 ? "product" : "products"}</p>
         </div>
@@ -34,8 +33,8 @@ export default function CartPage() {
         {items.length === 0 ? (
           <section className="mt-10 rounded-3xl border border-dashed border-neutral-300 px-6 py-20 text-center">
             <ShoppingBag size={34} className="mx-auto text-neutral-400" />
-            <h2 className="mt-5 text-xl font-medium">Your cart is empty</h2>
-            <p className="mt-2 text-sm text-neutral-500">Find something considered for your everyday.</p>
+            <h2 className="mt-5 text-xl font-bold text-white">Your cart is empty</h2>
+            <p className="mt-2 text-sm text-neutral-500 text-white font-bold">Find something considered for your everyday.</p>
             <Link href="/#collection" className="mt-7 inline-flex rounded-full bg-[#191916] px-6 py-3 text-sm font-medium text-white hover:bg-neutral-700">Explore the collection</Link>
           </section>
         ) : (
