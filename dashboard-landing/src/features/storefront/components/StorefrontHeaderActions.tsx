@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
@@ -20,6 +21,7 @@ export default function StorefrontHeaderActions({
   isCustomer,
 }: StorefrontHeaderActionsProps) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,6 +39,7 @@ export default function StorefrontHeaderActions({
         return;
       }
 
+      queryClient.clear();
       router.replace("/signin");
       router.refresh();
     } catch {
