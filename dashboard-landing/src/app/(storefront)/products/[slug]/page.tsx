@@ -14,12 +14,6 @@ type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-});
-
 export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
@@ -35,8 +29,6 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
   const { slug } = await params;
   const product = await getStorefrontProduct(slug);
   if (!product) notFound();
-
-  const hasDiscount = product.compare_at_price !== null && product.compare_at_price > product.price;
 
   return (
     <main
