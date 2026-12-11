@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function CampaignVideo() {
   const sectionRef = useRef<HTMLElement>(null);
-  const revealRef = useRef<HTMLDivElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   const sloganRef = useRef<HTMLHeadingElement>(null);
   const accentRef = useRef<HTMLDivElement>(null);
 
@@ -18,31 +18,30 @@ export default function CampaignVideo() {
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const section = sectionRef.current;
-      const reveal = revealRef.current;
+      const mediaLayer = mediaRef.current;
       const words = sloganRef.current?.querySelectorAll<HTMLElement>("[data-word]");
       const accent = accentRef.current;
-      if (!section || !reveal || !words?.length || !accent) return;
+      if (!section || !mediaLayer || !words?.length || !accent) return;
 
-      // The video stays visible. Only the reveal layer starts hidden, so it
-      // cannot flash or finish before the section enters the viewport.
-      gsap.set(reveal, { autoAlpha: 0, y: 64, scale: 0.975 });
+      // Hide the video layer itself until its section actually enters view.
+      gsap.set(mediaLayer, { autoAlpha: 0, scale: 1.035 });
       gsap.set(words, { autoAlpha: 0, y: 28, filter: "blur(7px)" });
       gsap.set(accent, { scaleX: 0, transformOrigin: "left center" });
 
       const timeline = gsap.timeline({
         paused: true,
-        defaults: { overwrite: "auto" },
         onComplete: () => {
-          gsap.set(reveal, { clearProps: "transform,opacity,visibility" });
+          gsap.set([mediaLayer, words], {
+            clearProps: "transform,filter,opacity,visibility",
+          });
         },
       });
 
       timeline
-        .to(reveal, {
+        .to(mediaLayer, {
           autoAlpha: 1,
-          y: 0,
           scale: 1,
-          duration: 1.15,
+          duration: 1.35,
           ease: "power3.out",
         })
         .to(
@@ -54,7 +53,6 @@ export default function CampaignVideo() {
             duration: 0.8,
             stagger: 0.14,
             ease: "power3.out",
-            clearProps: "transform,filter,opacity,visibility",
           },
           "-=0.55",
         )
@@ -90,23 +88,22 @@ export default function CampaignVideo() {
       aria-label="ShZ campaign video"
       className="relative isolate flex min-h-[42svh] w-full items-center overflow-hidden sm:min-h-[68svh]"
     >
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        tabIndex={-1}
-      >
-        <source src="/videos/video-2.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
-      <div
-        ref={revealRef}
-        className="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28"
-      >
+      <div ref={mediaRef} className="absolute inset-0">
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/videos/video-2.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
+      </div>
+      <div className="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="inline-flex max-w-full flex-col items-start gap-5">
           <h2
             ref={sloganRef}
