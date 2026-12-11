@@ -70,7 +70,7 @@ export default function CartPage() {
             <section className="divide-y divide-white/20 border-y border-white/20">
               {items.map((item) => (
                 <article
-                  key={item.productId}
+                  key={item.variantId}
                   className="flex gap-4 py-5 sm:gap-6"
                 >
                   <Link
@@ -114,7 +114,7 @@ export default function CartPage() {
                           aria-label={`Decrease quantity of ${item.name}`}
                           disabled={item.quantity <= 1}
                           onClick={() =>
-                            setQuantity(item.productId, item.quantity - 1)
+                            setQuantity(item.variantId, item.quantity - 1)
                           }
                           className="p-2.5 text-white disabled:opacity-30"
                         >
@@ -128,7 +128,7 @@ export default function CartPage() {
                           aria-label={`Increase quantity of ${item.name}`}
                           disabled={item.quantity >= item.stock}
                           onClick={() =>
-                            setQuantity(item.productId, item.quantity + 1)
+                            setQuantity(item.variantId, item.quantity + 1)
                           }
                           className="p-2.5 text-white disabled:opacity-30"
                         >
@@ -142,7 +142,7 @@ export default function CartPage() {
 
                       <button
                         type="button"
-                        onClick={() => removeItem(item.productId)}
+                        onClick={() => removeItem(item.variantId)}
                         aria-label={`Remove ${item.name}`}
                         className="rounded-full p-2 text-white transition hover:bg-white/10 hover:text-red-400"
                       >
