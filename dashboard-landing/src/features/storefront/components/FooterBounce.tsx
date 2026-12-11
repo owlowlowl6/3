@@ -2,10 +2,9 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 type Props = {
   children: ReactNode;
@@ -14,68 +13,78 @@ type Props = {
 
 export default function FooterBounce({ children, className }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const motionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
       const section = sectionRef.current;
-      const panel = panelRef.current;
-      if (!section || !panel) return;
+      const motionLayer = motionRef.current;
+      if (!section || !motionLayer) return;
 
-      gsap.set(panel, {
-        autoAlpha: 0,
-        y: -76,
-        scale: 0.96,
-        transformOrigin: "50% 100%",
-      });
+      // Only move the wrapper. Keep the glass panel's opacity and
+      // backdrop-filter untouched so its blur is present from first paint.
+      gsap.set(motionLayer, { y: -42, force3D: true });
 
       const bounceIn = gsap.timeline({
         paused: true,
         onComplete: () => {
-          gsap.set(panel, { clearProps: "transform,opacity,visibility" });
+          gsap.set(motionLayer, { clearProps: "transform,willChange" });
         },
       });
 
       bounceIn
-        .to(panel, {
-          autoAlpha: 1,
+        .to(motionLayer, {
           y: 0,
-          scale: 1,
-          duration: 0.72,
-          ease: "power3.out",
+          duration: 0.78,
+          ease: "back.out(1.35)",
         })
-        .to(panel, {
-          y: -12,
-          duration: 0.18,
-          ease: "power2.out",
-        })
-        .to(panel, {
-          y: 5,
+        .to(motionLayer, {
+          y: -8,
           duration: 0.16,
-          ease: "power2.in",
-        })
-        .to(panel, {
-          y: -3,
-          duration: 0.13,
           ease: "power2.out",
         })
-        .to(panel, {
+        .to(motionLayer, {
+          y: 3,
+          duration: 0.18,
+          ease: "power2.inOut",
+        })
+        .to(motionLayer, {
+          y: -1,
+          duration: 0.14,
+          ease: "power2.out",
+        })
+        .to(motionLayer, {
           y: 0,
           duration: 0.2,
           ease: "power2.inOut",
         });
 
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: "top 88%",
-        once: true,
-        onEnter: () => bounceIn.play(),
-      });
+      let hasPlayed = false;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const isClearlyVisible = entries.some(
+            (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.25,
+          );
+
+          if (!isClearlyVisible || hasPlayed) return;
+
+          hasPlayed = true;
+          observer.disconnect();
+          bounceIn.play(0);
+        },
+        {
+          root: null,
+          rootMargin: "0px",
+          threshold: [0, 0.25, 0.4],
+        },
+      );
+
+      observer.observe(section);
 
       return () => {
-        trigger.kill();
+        observer.disconnect();
         bounceIn.kill();
       };
     });
@@ -85,7 +94,9 @@ export default function FooterBounce({ children, className }: Props) {
 
   return (
     <footer ref={sectionRef} className={className}>
-      <div ref={panelRef}>{children}</div>
+      <div ref={motionRef} className="will-change-transform">
+        {children}
+      </div>
     </footer>
   );
 }
