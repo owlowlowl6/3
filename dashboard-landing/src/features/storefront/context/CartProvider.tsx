@@ -54,8 +54,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
               typeof item.slug === "string" &&
               typeof item.name === "string" &&
               Number.isFinite(item.price) &&
+              Number.isInteger(item.stock) &&
+              item.stock >= 0 &&
+              (item.imageUrl === null || typeof item.imageUrl === "string") &&
               Number.isInteger(item.quantity) &&
-              item.quantity > 0,
+              item.quantity > 0 &&
+              item.quantity <= item.stock,
           );
           setItems(validItems);
         }
