@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import heroVideo from "@/features/storefront/assets/video-1.mp4";
-import collectionVideo from "@/features/storefront/assets/video-2.mp4";
 import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
@@ -84,7 +82,7 @@ export default async function StorefrontPage({
           aria-hidden="true"
           tabIndex={-1}
         >
-          <source src={heroVideo} type="video/mp4" />
+          <source src="/videos/video-1.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent" />
         <div className="relative mx-auto flex min-h-[62svh] w-full max-w-7xl items-center px-5 py-16 sm:min-h-[78svh] sm:px-8 sm:py-24">
@@ -141,7 +139,7 @@ export default async function StorefrontPage({
           aria-hidden="true"
           tabIndex={-1}
         >
-          <source src={collectionVideo} type="video/mp4" />
+          <source src="/videos/video-2.mp4" type="video/mp4" />
         </video>
       </section>
 
