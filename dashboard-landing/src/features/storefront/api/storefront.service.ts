@@ -1,4 +1,42 @@
 import { createClient } from "@/lib/supabase/server";
+import kidsJacket from "@/features/storefront/assets/products/kids-jacket.jpg";
+import kidsPants from "@/features/storefront/assets/products/kids-pants.jpg";
+import menJacket from "@/features/storefront/assets/products/men-jacket.jpg";
+import menJacket2 from "@/features/storefront/assets/products/men-jacket-2.jpg";
+import menPants from "@/features/storefront/assets/products/men-pants.jpg";
+import menPants2 from "@/features/storefront/assets/products/men-pants-2.jpg";
+import menShort from "@/features/storefront/assets/products/men-short.jpg";
+import menShort2 from "@/features/storefront/assets/products/men-short-2.jpg";
+import womenJacket from "@/features/storefront/assets/products/women-jacket.jpg";
+import womenJacket2 from "@/features/storefront/assets/products/women-jacket-2.jpg";
+import womenPants from "@/features/storefront/assets/products/women-pants.jpg";
+import womenPants2 from "@/features/storefront/assets/products/woman-pants-2.jpg";
+import womenShort from "@/features/storefront/assets/products/women-short.jpg";
+import womenShort2 from "@/features/storefront/assets/products/women-short-2.jpg";
+
+const localProductImages: Record<string, string> = {
+  "asset:kids-jacket.jpg": kidsJacket.src,
+  "asset:kids-pants.jpg": kidsPants.src,
+  "asset:men-jacket.jpg": menJacket.src,
+  "asset:men-jacket-2.jpg": menJacket2.src,
+  "asset:men-pants.jpg": menPants.src,
+  "asset:men-pants-2.jpg": menPants2.src,
+  "asset:men-short.jpg": menShort.src,
+  "asset:men-short-2.jpg": menShort2.src,
+  "asset:women-jacket.jpg": womenJacket.src,
+  "asset:women-jacket-2.jpg": womenJacket2.src,
+  "asset:women-pants.jpg": womenPants.src,
+  "asset:women-pants-2.jpg": womenPants2.src,
+  "asset:women-short.jpg": womenShort.src,
+  "asset:women-short-2.jpg": womenShort2.src,
+};
+
+const resolveProductImage = <T extends { image_url: string | null }>(product: T): T => ({
+  ...product,
+  image_url: product.image_url
+    ? localProductImages[product.image_url] ?? product.image_url
+    : null,
+});
 
 export type StorefrontCategory = {
   id: string;
@@ -61,7 +99,7 @@ export async function getStorefrontCatalog(categorySlug?: string) {
 
   return {
     categories: categories ?? [],
-    products: (products ?? []) as StorefrontProduct[],
+    products: ((products ?? []) as StorefrontProduct[]).map(resolveProductImage),
     selectedCategory: selectedCategory ?? null,
   };
 }
@@ -79,5 +117,5 @@ export async function getStorefrontProduct(slug: string) {
     .maybeSingle();
 
   if (error) throw error;
-  return (data as StorefrontProduct | null) ?? null;
+  return data ? resolveProductImage(data as StorefrontProduct) : null;
 }
