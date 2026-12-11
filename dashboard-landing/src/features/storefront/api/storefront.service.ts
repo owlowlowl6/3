@@ -147,3 +147,17 @@ export async function getStorefrontProduct(slug: string) {
     })) as StorefrontProductVariant[],
   };
 }
+
+export async function getStorefrontCategories(): Promise<StorefrontCategory[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .schema("ecommerce")
+    .from("categories")
+    .select("id, name, slug, description, image_url")
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true })
+    .order("name", { ascending: true });
+
+  if (error) throw error;
+  return (data ?? []) as StorefrontCategory[];
+}
