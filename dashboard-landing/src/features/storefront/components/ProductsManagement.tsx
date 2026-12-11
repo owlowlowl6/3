@@ -96,6 +96,7 @@ export default function ProductsManagement({
   const [sizeGroup, setSizeGroup] = useState<"adult" | "kids">("adult");
   const [variantDrafts, setVariantDrafts] = useState<VariantDraft[]>(makeVariantDrafts("adult", "", "", "", 0));
   const [loadingVariants, setLoadingVariants] = useState(false);
+  const [isVariantsModalOpen, setIsVariantsModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
@@ -307,45 +308,48 @@ export default function ProductsManagement({
               setProductDraft(d => ({...d,sku:nextSku}));
               setVariantDrafts(current => current.map(variant => ({...variant, sku: nextSku.trim() ? `${nextSku.trim()}-${variant.size.replace(/\\s/g, "")}` : ""})));
             }}/></div>
-            <div className="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
-              <div><h3 className="text-sm font-semibold text-gray-900 dark:text-white">Size variants</h3><p className="mt-1 text-xs text-gray-500">Each size has its own price, compare-at price, stock and SKU. The storefront displays the lowest active size price; total stock is calculated automatically.</p></div>
-              <div><label className={labelClass} htmlFor="size-group">Size set</label><select id="size-group" className={inputClass} value={sizeGroup} onChange={(event) => {
-                const nextGroup = event.target.value as "adult" | "kids";
-                setSizeGroup(nextGroup);
-                setVariantDrafts(makeVariantDrafts(nextGroup, productDraft.price, productDraft.compare_at_price, productDraft.sku, 0));
-              }}><option value="adult">Men / Women (XS–XXL)</option><option value="kids">Kids (2Y–12Y)</option></select></div>
-              {loadingVariants ? (
-                <p className="text-sm text-gray-500">Loading saved sizes…</p>
-              ) : (
-                <>
-                  <div className="space-y-3">
-                    {variantDrafts.map((variant, index) => (
-                      <div key={variant.size} className="rounded-lg border border-gray-100 p-3 dark:border-gray-800">
-                        <label className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
-                          <input
-                            type="checkbox"
-                            checked={variant.enabled}
-                            onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, enabled: event.target.checked } : item))}
-                          />
-                          {variant.size}
-                        </label>
-                        {variant.enabled && (
-                          <div className="grid grid-cols-2 gap-2">
-                            <div><label className={labelClass}>Price *</label><input aria-label={`${variant.size} price`} type="number" min="0" step="0.01" className={inputClass} value={variant.price} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, price: event.target.value } : item))} /></div>
-                            <div><label className={labelClass}>Compare at</label><input aria-label={`${variant.size} compare at`} type="number" min="0" step="0.01" className={inputClass} value={variant.compare_at_price} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, compare_at_price: event.target.value } : item))} /></div>
-                            <div><label className={labelClass}>Stock *</label><input aria-label={`${variant.size} stock`} type="number" min="0" step="1" className={inputClass} value={variant.stock} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, stock: event.target.value } : item))} /></div>
-                            <div><label className={labelClass}>SKU</label><input aria-label={`${variant.size} SKU`} className={inputClass} value={variant.sku} onChange={(event) => setVariantDrafts((current) => current.map((item, i) => i === index ? { ...item, sku: event.target.value } : item))} /></div>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-xs font-medium text-gray-600 dark:text-gray-300">
-                    Total available stock: {variantDrafts.filter((variant) => variant.enabled).reduce((sum, variant) => sum + (Number(variant.stock) || 0), 0)}
-                  </p>
-                </>
-              )}
+            <div className="rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Size variants</h3>
+                  <p className="mt-1 text-xs text-gray-500">{variantDrafts.filter((variant) => variant.enabled).length} sizes enabled · {variantDrafts.filter((variant) => variant.enabled).reduce((sum, variant) => sum + (Number(variant.stock) || 0), 0)} units in stock</p>
+                  <p className="mt-1 text-xs text-gray-500">Set a separate price, compare-at price, stock and SKU for each size.</p>
+                </div>
+                <button type="button" onClick={() => setIsVariantsModalOpen(true)} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 transition hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-950 dark:text-white dark:hover:bg-gray-800">
+                  Edit sizes <Edit3 size={15}/>
+                </button>
+              </div>
             </div>
+            {isVariantsModalOpen && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) setIsVariantsModalOpen(false); }}>
+              <section role="dialog" aria-modal="true" aria-labelledby="size-variants-title" className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
+                <header className="flex items-start justify-between gap-4 border-b border-gray-100 px-5 py-4 dark:border-gray-800 sm:px-6">
+                  <div><h2 id="size-variants-title" className="text-lg font-semibold text-gray-900 dark:text-white">Manage size variants</h2><p className="mt-1 text-sm text-gray-500">Configure availability, pricing and inventory for each size.</p></div>
+                  <button type="button" onClick={() => setIsVariantsModalOpen(false)} aria-label="Close size variants" className="rounded-lg p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900 dark:hover:bg-gray-800 dark:hover:text-white"><X size={18}/></button>
+                </header>
+                <div className="space-y-4 overflow-y-auto p-5 sm:p-6">
+                  <div className="max-w-xs"><label className={labelClass} htmlFor="size-group">Size set</label><select id="size-group" className={inputClass} value={sizeGroup} onChange={(event) => {
+                    const nextGroup = event.target.value as "adult" | "kids";
+                    setSizeGroup(nextGroup);
+                    setVariantDrafts(makeVariantDrafts(nextGroup, productDraft.price, productDraft.compare_at_price, productDraft.sku, 0));
+                  }}><option value="adult">Men / Women (XS–XXL)</option><option value="kids">Kids (2Y–12Y)</option></select></div>
+                  {loadingVariants ? <p className="py-8 text-center text-sm text-gray-500">Loading saved sizes…</p> : <div className="grid gap-3 md:grid-cols-2">
+                    {variantDrafts.map((variant, index) => <div key={variant.size} className={`rounded-xl border p-3 transition ${variant.enabled ? "border-gray-200 bg-gray-50/70 dark:border-gray-700 dark:bg-gray-800/40" : "border-dashed border-gray-200 opacity-70 dark:border-gray-700"}`}>
+                      <label className="mb-3 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white"><input type="checkbox" checked={variant.enabled} onChange={(event) => setVariantDrafts(current => current.map((item, i) => i === index ? {...item, enabled:event.target.checked} : item))}/>{variant.size}<span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${variant.enabled ? "bg-emerald-100 text-emerald-700" : "bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-300"}`}>{variant.enabled ? "Enabled" : "Disabled"}</span></label>
+                      {variant.enabled && <div className="grid grid-cols-2 gap-3">
+                        <div><label className={labelClass}>Price *</label><input aria-label={`${variant.size} price`} type="number" min="0" step="0.01" className={inputClass} value={variant.price} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,price:event.target.value} : item))}/></div>
+                        <div><label className={labelClass}>Compare at</label><input aria-label={`${variant.size} compare at`} type="number" min="0" step="0.01" className={inputClass} value={variant.compare_at_price} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,compare_at_price:event.target.value} : item))}/></div>
+                        <div><label className={labelClass}>Stock *</label><input aria-label={`${variant.size} stock`} type="number" min="0" step="1" className={inputClass} value={variant.stock} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,stock:event.target.value} : item))}/></div>
+                        <div><label className={labelClass}>SKU</label><input aria-label={`${variant.size} SKU`} className={inputClass} value={variant.sku} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,sku:event.target.value} : item))}/></div>
+                      </div>}
+                    </div>)}
+                  </div>}
+                </div>
+                <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-5 py-4 dark:border-gray-800 sm:px-6">
+                  <p className="text-xs text-gray-500">Total stock: <strong className="text-gray-800 dark:text-gray-200">{variantDrafts.filter(v => v.enabled).reduce((sum,v) => sum + (Number(v.stock) || 0), 0)}</strong></p>
+                  <button type="button" onClick={() => setIsVariantsModalOpen(false)} className="rounded-xl bg-gray-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200">Done</button>
+                </footer>
+              </section>
+            </div>}
             <div className="space-y-3">
               <div><label className={labelClass} htmlFor="product-image">Image URL</label><input id="product-image" type="url" placeholder="https://…" className={inputClass} value={productDraft.image_url} onChange={(e) => { setSelectedImage(null); setImagePreview(null); setProductDraft(d => ({...d,image_url:e.target.value})); }}/></div>
               <div><label className={labelClass} htmlFor="product-image-file">Or upload image</label><input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" className={inputClass} onChange={(event) => {
