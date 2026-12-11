@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, PackageSearch } from "lucide-react";
+import { ArrowRight, PackageSearch } from "lucide-react";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { getStorefrontCatalog } from "@/features/storefront/api/storefront.service";
 import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
+import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
   title: "ShZ | Everyday pieces, considered",
@@ -56,17 +57,15 @@ export default async function StorefrontPage({
   return (
     <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
-        <Link href="/" className="text-2xl font-semibold tracking-[0.18em] text-white">ShZ Denim</Link>
+        <Link
+          href="/"
+          className="rounded-full border border-white/45 bg-white/10 px-5 py-2.5 text-2xl font-semibold tracking-[0.18em] text-white shadow-sm backdrop-blur-md transition hover:border-white/75 hover:bg-white/20"
+        >
+          ShZ Denim
+        </Link>
         <nav className="flex items-center gap-2 text-sm sm:gap-3">
           <Link href="/#collection" className="hidden rounded-full border border-white/45 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white/80 hover:bg-white/20 sm:block">Collection</Link>
-          {isCustomer ? (
-            <>
-              <Link href="/account/orders" className="rounded-full border border-white/45 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white/80 hover:bg-white/20">My orders</Link>
-              <Link href="/tickets" className="rounded-full border border-white/65 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white hover:bg-white/20">Tickets</Link>
-            </>
-          ) : (
-            <Link href="/signin" className="rounded-full border border-white/65 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white hover:bg-white/20">Account</Link>
-          )}
+          <StorefrontHeaderActions isAuthenticated={Boolean(user)} isCustomer={isCustomer} />
           <CartIconLink />
         </nav>
       </header>
