@@ -10,17 +10,19 @@ export default function WishlistRemoveButton({ productId }: { productId: string 
     mutationFn: () => setWishlistProduct(productId, false),
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: ["storefront", "wishlist-products"] });
-      const previous = queryClient.getQueryData(["storefront", "wishlist-products"]);
+      const previous = queryClient.getQueryData<WishlistProduct[]>(["storefront", "wishlist-products"]);
+      const previousIds = queryClient.getQueryData<string[]>(["storefront", "wishlist"]);
       queryClient.setQueryData<WishlistProduct[]>(["storefront", "wishlist-products"], (items = []) =>
         items.filter((item) => item.id !== productId),
       );
       queryClient.setQueryData<string[]>(["storefront", "wishlist"], (ids = []) =>
         ids.filter((id) => id !== productId),
       );
-      return { previous };
+      return { previous, previousIds };
     },
     onError: (_error, _variables, context) => {
       if (context?.previous) queryClient.setQueryData(["storefront", "wishlist-products"], context.previous);
+      if (context?.previousIds) queryClient.setQueryData(["storefront", "wishlist"], context.previousIds);
     },
     onSettled: () => Promise.all([
       queryClient.invalidateQueries({ queryKey: ["storefront", "wishlist-products"] }),
