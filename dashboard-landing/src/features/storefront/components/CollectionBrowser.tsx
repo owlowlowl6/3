@@ -53,7 +53,9 @@ const localProductImages: Record<string, string> = {
   "asset:women-short-2.jpg": womenShort2.src,
 };
 
-type CollectionProduct = StorefrontProduct & { variants: StorefrontProductVariant[] };\n\nasync function fetchCategoryProducts(categorySlug?: string): Promise<CollectionProduct[]> {
+type CollectionProduct = StorefrontProduct & { variants: StorefrontProductVariant[] };
+
+async function fetchCategoryProducts(categorySlug?: string): Promise<CollectionProduct[]> {
   const supabase = createClient();
   let categoryId: string | null = null;
 
