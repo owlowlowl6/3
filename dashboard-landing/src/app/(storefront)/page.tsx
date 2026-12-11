@@ -85,7 +85,7 @@ export default async function StorefrontPage({
           <source src="/videos/video-1.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/15" />
-        <div className="relative mx-auto flex min-h-[62svh] w-full max-w-7xl items-center justify-center px-5 py-16 sm:min-h-[78svh] sm:px-8 sm:py-24">
+        <div className="relative mx-auto flex min-h-[62svh] w-full max-w-7xl items-center px-5 py-16 sm:min-h-[78svh] sm:px-8 sm:py-24">
           <Link
             href="#collection"
             className="inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/15 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/80 hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
