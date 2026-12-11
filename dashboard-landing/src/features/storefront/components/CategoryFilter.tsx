@@ -62,7 +62,7 @@ export default function CategoryFilter({ selectedCategory }: Props) {
       );
     });
     return () => media.revert();
-  }, { scope: navRef });
+  }, { scope: navRef, dependencies: [categories.length], revertOnUpdate: true });
 
   return (
     <nav ref={navRef} className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
