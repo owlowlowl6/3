@@ -65,9 +65,6 @@ export default function StorefrontHeaderActions({
     <div className="relative flex items-center gap-2">
       {isCustomer ? (
         <>
-          <Link href="/account/orders" className={glassButtonClass}>
-            My orders
-          </Link>
           <Link href="/wishlist" className={`${glassButtonClass} inline-flex items-center gap-2`}>
             <Heart size={14} className="fill-rose-300 text-rose-300" />
             Wishlist
@@ -106,6 +103,15 @@ export default function StorefrontHeaderActions({
               id="storefront-actions-menu"
               className="absolute right-0 top-[calc(100%+0.75rem)] z-50 flex w-56 flex-col gap-2 rounded-2xl border border-white/25 bg-[#171714]/85 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl"
             >
+              {isCustomer && (
+                <Link
+                  href="/account/orders"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={menuItemClass}
+                >
+                  My orders
+                </Link>
+              )}
               {isCustomer && (
                 <Link
                   href="/tickets"
