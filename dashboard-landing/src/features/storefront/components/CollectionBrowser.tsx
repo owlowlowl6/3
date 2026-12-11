@@ -11,6 +11,7 @@ import { ArrowDownUp, Heart, RotateCcw, Search, SlidersHorizontal, X } from "luc
 import { createClient } from "@/lib/supabase/client";
 import type { StorefrontProduct, StorefrontProductVariant } from "@/features/storefront/api/storefront.service";
 import ProductCardActions from "@/features/storefront/components/ProductCardActions";
+import GsapReveal from "@/features/storefront/components/GsapReveal";
 import { getWishlistProductIds } from "@/features/storefront/api/wishlist.service";
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import kidsJacket from "@/features/storefront/assets/products/kids-jacket.jpg";
@@ -227,6 +228,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
 
   return (
     <div className="mt-8">
+      <GsapReveal y={22}>
       <div className="rounded-[1.5rem] border border-white/35 bg-[#171714]/35 p-4 text-white shadow-xl shadow-black/10 backdrop-blur-lg sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
           <div className="min-w-0 flex-1">
@@ -256,6 +258,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
           </div>
         </div>
       </div>
+      </GsapReveal>
       {isPending ? (
         <div className="mt-8 rounded-3xl border border-white/25 bg-[#171714]/25 px-6 py-16 text-center text-sm text-white/75 backdrop-blur-md" role="status">Loading collection…</div>
       ) : isError ? (
