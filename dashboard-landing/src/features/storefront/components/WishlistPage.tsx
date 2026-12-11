@@ -61,7 +61,7 @@ function WishlistProductCard({ product }: { product: WishlistProduct }) {
   }
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-white/25 bg-[#171714]/40 p-3 text-white shadow-lg shadow-black/10 backdrop-blur-md transition hover:bg-[#171714]/55">
+    <article className="group min-w-0 overflow-hidden rounded-2xl border border-white/25 bg-[#171714]/40 p-3 text-white shadow-lg shadow-black/10 backdrop-blur-md transition hover:bg-[#171714]/55">
       <Link href={`/products/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white/10">
           <Image src={product.image_url ? images[product.image_url] ?? product.image_url : fallbackProductImage.src} alt={product.name} fill unoptimized className={`object-cover transition duration-500 group-hover:scale-105 ${isUnavailable ? "grayscale" : ""}`} />
@@ -128,10 +128,10 @@ export default function WishlistPage() {
   });
 
   return (
-    <main className="min-h-screen px-5 py-8 text-white sm:px-8">
-      <div className="mx-auto max-w-7xl">
+    <main className="min-h-screen w-full min-w-0 overflow-x-clip px-3 py-7 text-white sm:px-8 sm:py-8">
+      <div className="mx-auto w-full min-w-0 max-w-7xl">
         <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2 text-sm text-white backdrop-blur-md hover:bg-white/20"><ArrowLeft size={15} /> Back to store</Link>
-        <div className="mt-8 flex items-center gap-3"><Heart className="fill-rose-300 text-rose-300" /><h1 className="text-3xl font-medium">My wishlist</h1></div>
+        <div className="mt-8 flex items-center gap-3"><Heart className="fill-rose-300 text-rose-300" /><h1 className="min-w-0 break-words text-2xl font-medium sm:text-3xl">My wishlist</h1></div>
         <p className="mt-2 text-sm text-white">Pieces you have saved for later.</p>
         {isPending ? <p className="mt-10 rounded-2xl border border-white/20 bg-black/25 p-8 text-center text-sm text-white/70 backdrop-blur-md">Loading your wishlist…</p>
           : isError ? <p role="alert" className="mt-10 rounded-2xl border border-red-200/30 bg-red-950/30 p-8 text-center text-sm text-red-100">Could not load your wishlist. Please try again.</p>
