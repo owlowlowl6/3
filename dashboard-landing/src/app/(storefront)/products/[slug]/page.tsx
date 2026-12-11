@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Sparkles } from "lucide-react";
 import AddToCartButton from "@/features/storefront/components/AddToCartButton";
 import ScrollReveal from "@/features/storefront/components/ScrollReveal";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
