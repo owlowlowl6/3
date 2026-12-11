@@ -14,11 +14,11 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
   const orderNumber = order && /^\d+$/.test(order) ? order : null;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f7f5f1] px-5 py-16 text-[#191916]">
-      <section className="w-full max-w-xl rounded-3xl bg-white px-7 py-12 text-center shadow-sm sm:px-12">
+    <main className="flex min-h-screen w-full items-center justify-center overflow-x-clip bg-[#f7f5f1] px-3 py-10 text-[#191916] sm:px-5 sm:py-16">
+      <section className="w-full min-w-0 max-w-xl rounded-3xl bg-white px-5 py-9 text-center shadow-sm sm:px-12 sm:py-12">
         <CheckCircle2 size={48} className="mx-auto text-emerald-600" strokeWidth={1.5} />
         <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">Thank you</p>
-        <h1 className="mt-3 text-3xl font-medium tracking-tight">Your order is placed</h1>
+        <h1 className="mt-3 break-words text-2xl font-medium tracking-tight sm:text-3xl">Your order is placed</h1>
         {orderNumber && <p className="mt-4 text-sm text-neutral-500">Order number <span className="font-semibold text-neutral-900">#{orderNumber}</span></p>}
         <p className="mx-auto mt-5 max-w-sm text-sm leading-6 text-neutral-500">Your order has been received. Payment is currently marked as unpaid because online payment is not enabled yet.</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
