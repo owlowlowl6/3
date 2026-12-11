@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 
 import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { createClient } from "@/lib/supabase/server";
-import CartIconLink from "@/features/storefront/components/CartIconLink";
 import CollectionBrowser from "@/features/storefront/components/CollectionBrowser";
 import CategoryFilter from "@/features/storefront/components/CategoryFilter";
 import CampaignVideo from "@/features/storefront/components/CampaignVideo";
@@ -71,7 +70,6 @@ export default async function StorefrontPage({
             isAuthenticated={Boolean(user)}
             isCustomer={isCustomer}
           />
-          <CartIconLink />
         </nav>
       </header>
 
