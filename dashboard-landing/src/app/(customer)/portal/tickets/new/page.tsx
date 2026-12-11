@@ -32,9 +32,9 @@ export default function CreateTicketPage() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto w-full min-w-0 max-w-2xl space-y-6">
       <div><Link href="/portal/tickets" className="text-sm font-medium text-brand-600 hover:underline">← Back to my tickets</Link><h1 className="mt-4 text-2xl font-semibold">Create a support ticket</h1><p className="mt-1 text-sm text-gray-500">Tell us what you need help with. Our team will respond as soon as possible.</p></div>
-      <form onSubmit={submit} className="space-y-5 rounded-2xl border border-border bg-card p-5 dark:border-border dark:bg-card sm:p-7">
+      <form onSubmit={submit} className="min-w-0 space-y-5 rounded-2xl border border-border bg-card p-4 dark:border-border dark:bg-card sm:p-7">
         {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         <div><label htmlFor="subject" className="mb-2 block text-sm font-medium">Subject</label><input id="subject" required minLength={3} maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Briefly describe your issue" className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm outline-none focus:border-brand-500 dark:border-border dark:bg-background" /></div>
         <div><label htmlFor="message" className="mb-2 block text-sm font-medium">Description</label><textarea id="message" required maxLength={5000} rows={7} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Include any details that will help us understand the issue…" className="w-full resize-y rounded-xl border border-border bg-card px-4 py-3 text-sm outline-none focus:border-brand-500 dark:border-border dark:bg-background" /><p className="mt-1 text-right text-xs text-gray-400">{message.length}/5000</p></div>
