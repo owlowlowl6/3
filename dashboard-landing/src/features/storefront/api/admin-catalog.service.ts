@@ -26,6 +26,20 @@ export type AdminProduct = {
   created_at: string;
 };
 
+export type AdminProductVariant = {
+  id: string;
+  product_id: string;
+  size: string;
+  sku: string | null;
+  price: number;
+  compare_at_price: number | null;
+  stock: number;
+  sort_order: number;
+  is_active: boolean;
+};
+
+export type ProductVariantInput = Omit<AdminProductVariant, "id" | "product_id">;
+
 const db = () => createClient().schema("ecommerce");
 
 export const adminCatalogService = {
@@ -61,12 +75,51 @@ export const adminCatalogService = {
     return (data ?? []) as AdminProduct[];
   },
 
-  async saveProduct(input: Omit<AdminProduct, "id" | "created_at">, id?: string) {
+  async saveProduct(input: Omit<AdminProduct, "id" | "created_at">, id?: string): Promise<string> {
     const query = db().from("products");
     const result = id
-      ? await query.update(input).eq("id", id)
-      : await query.insert(input);
+      ? await query.update(input).eq("id", id).select("id").single()
+      : await query.insert(input).select("id").single();
     if (result.error) throw result.error;
+    return result.data.id as string;
+  },
+
+  async getProductVariants(productId: string): Promise<AdminProductVariant[]> {
+    const { data, error } = await db()
+      .from("product_variants")
+      .select("id, product_id, size, sku, price, compare_at_price, stock, sort_order, is_active")
+      .eq("product_id", productId)
+      .order("sort_order", { ascending: true });
+    if (error) throw error;
+    return (data ?? []).map((variant) => ({
+      ...variant,
+      price: Number(variant.price),
+      compare_at_price: variant.compare_at_price == null ? null : Number(variant.compare_at_price),
+      stock: Number(variant.stock),
+    })) as AdminProductVariant[];
+  },
+
+  async saveProductVariants(productId: string, variants: ProductVariantInput[]) {
+    const existing = await this.getProductVariants(productId);
+    if (variants.length) {
+      const { error } = await db()
+        .from("product_variants")
+        .upsert(
+          variants.map((variant) => ({ ...variant, product_id: productId })),
+          { onConflict: "product_id,size" },
+        );
+      if (error) throw error;
+    }
+
+    const retainedSizes = new Set(variants.map((variant) => variant.size));
+    const obsolete = existing.filter((variant) => !retainedSizes.has(variant.size));
+    for (const variant of obsolete) {
+      const { error } = await db()
+        .from("product_variants")
+        .update({ is_active: false })
+        .eq("id", variant.id);
+      if (error) throw error;
+    }
   },
 
   async deleteProduct(id: string) {
