@@ -4,10 +4,11 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowDownUp, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowDownUp, Heart, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { StorefrontProduct, StorefrontProductVariant } from "@/features/storefront/api/storefront.service";
 import ProductCardActions from "@/features/storefront/components/ProductCardActions";
+import { getWishlistProductIds } from "@/features/storefront/api/wishlist.service";
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import kidsJacket from "@/features/storefront/assets/products/kids-jacket.jpg";
 import kidsPants from "@/features/storefront/assets/products/kids-pants.jpg";
@@ -131,6 +132,13 @@ export default function CollectionBrowser({ categorySlug }: Props) {
   const [minimumPrice, setMinimumPrice] = useState("");
   const [maximumPrice, setMaximumPrice] = useState("");
 
+  const { data: wishlistIds = [] } = useQuery({
+    queryKey: ["storefront", "wishlist"],
+    queryFn: getWishlistProductIds,
+    staleTime: 60 * 1000,
+    refetchOnWindowFocus: false,
+  });
+
   const {
     data: products = [],
     isError,
@@ -226,6 +234,15 @@ export default function CollectionBrowser({ categorySlug }: Props) {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#e8e5df]">
                   <Image src={product.image_url || fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-[1.04]" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
                   {product.is_featured && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#191916]">Featured</span>}
+                  {wishlistIds.includes(product.id) && (
+                    <span
+                      aria-label="Saved to wishlist"
+                      title="Saved to wishlist"
+                      className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/55 bg-[#171714]/65 text-rose-300 shadow-lg backdrop-blur-md"
+                    >
+                      <Heart size={17} className="fill-rose-300" />
+                    </span>
+                  )}
                   {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
                 </div>
               </Link>
@@ -238,7 +255,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
                   <span className="shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{currency.format(Number(product.price))}</span>
                 </div>
                 <div className="mt-auto flex items-end justify-end pt-3">
-                  <ProductCardActions product={{ id: product.id, slug: product.slug, name: product.name, image_url: product.image_url, variants: product.variants }} />
+                  <ProductCardActions isSaved={wishlistIds.includes(product.id)} product={{ id: product.id, slug: product.slug, name: product.name, image_url: product.image_url, variants: product.variants }} />
                 </div>
               </div>
             </article>
