@@ -10,8 +10,12 @@ import PageTransition from "@/shared/components/motion/PageTransition";
 
 export default function AdminLayoutClient({
   children,
+  isSuperAdmin,
+  permissionCodes,
 }: {
   children: React.ReactNode;
+  isSuperAdmin: boolean;
+  permissionCodes: string[];
 }) {
   const { isExpanded, isHovered, isMobileOpen } = useSidebar();
 
@@ -23,7 +27,10 @@ export default function AdminLayoutClient({
 
   return (
     <div className="w-full min-h-screen overflow-x-hidden">
-      <AppSidebar />
+      <AppSidebar
+        isSuperAdmin={isSuperAdmin}
+        permissionCodes={permissionCodes}
+      />
 
       <Backdrop />
 
