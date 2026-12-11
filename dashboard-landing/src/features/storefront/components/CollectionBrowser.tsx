@@ -229,7 +229,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
   return (
     <div className="mt-8">
       <GsapReveal y={22}>
-      <div className="rounded-[1.5rem] border border-white/35 bg-[#171714]/35 p-4 text-white shadow-xl shadow-black/10 backdrop-blur-lg sm:p-5">
+      <div className="rounded-[1.5rem] border border-white/35 bg-white/10 p-4 text-white shadow-xl shadow-black/10 backdrop-blur-md sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
           <div className="min-w-0 flex-1">
             <label htmlFor="collection-search" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65"><Search size={13} /> Search collection</label>
