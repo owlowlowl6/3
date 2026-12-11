@@ -86,12 +86,17 @@ export default async function StorefrontPage({
         </video>
         <div className="absolute inset-0 bg-black/15" />
         <div className="relative mx-auto flex min-h-[62svh] w-full max-w-7xl items-center px-5 py-16 sm:min-h-[78svh] sm:px-8 sm:py-24">
-          <Link
-            href="#collection"
-            className="inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/15 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/80 hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-          >
-            Explore collection <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-col items-start gap-5">
+            <h1 className="text-3xl font-medium tracking-[-0.035em] text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
+              Denim, Defined.
+            </h1>
+            <Link
+              href="#collection"
+              className="inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/15 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/80 hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            >
+              Explore collection <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
 
