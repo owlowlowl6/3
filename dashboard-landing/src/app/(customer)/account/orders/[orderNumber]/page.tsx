@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, PackageCheck } from "lucide-react";
 import { getCustomerOrder } from "@/features/orders/api/customer-orders.server";
 import CancelCustomerOrderButton from "@/features/orders/components/CancelCustomerOrderButton";
+import pageBackground from "@/features/storefront/assets/bg.jpg";
 
 type Props = { params: Promise<{ orderNumber: string }> };
 export const metadata: Metadata = { title: "Order details | ShZ" };
@@ -29,7 +30,8 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
   const currentStep = statusSteps.indexOf(order.status);
 
   return (
-    <section className="space-y-6">
+    <section className="relative isolate min-h-screen w-full space-y-6 px-4 pb-10 pt-24 sm:px-8" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+      <div className="mx-auto max-w-5xl space-y-6">
       <Link href="/account/orders" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft size={15} /> Back to my orders</Link>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div><p className="text-sm text-muted-foreground">Order #{order.order_number}</p><h1 className="mt-1 text-3xl font-semibold">Order details</h1><p className="mt-2 text-sm text-muted-foreground">Placed {new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "short" }).format(new Date(order.created_at))}</p></div>
@@ -76,6 +78,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         </div>
       ) : null}
       {order.shipping_address && <div className="rounded-2xl border border-border bg-card p-5 sm:p-6"><h2 className="font-semibold">Shipping address</h2><div className="mt-3 text-sm leading-6 text-muted-foreground">{["full_name", "phone", "address_line1", "address_line2", "city", "postal_code", "country"].map((key) => order.shipping_address?.[key] ? <p key={key}>{String(order.shipping_address[key])}</p> : null)}</div></div>}
+      </div>
     </section>
   );
 }
