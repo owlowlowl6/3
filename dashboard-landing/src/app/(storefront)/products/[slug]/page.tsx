@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, PackageCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, Check, Sparkles } from "lucide-react";
 import AddToCartButton from "@/features/storefront/components/AddToCartButton";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
 
@@ -96,20 +96,6 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
               {product.name}
             </h1>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <p className="text-2xl font-medium">{currency.format(Number(product.price))}</p>
-              {hasDiscount && (
-                <p className="text-sm text-white/55 line-through">
-                  {currency.format(Number(product.compare_at_price))}
-                </p>
-              )}
-              {hasDiscount && (
-                <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90">
-                  Special price
-                </span>
-              )}
-            </div>
-
             <div className="my-7 border-t border-white/20" />
 
             <div>
@@ -121,28 +107,13 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/20 bg-white/[0.07] px-4 py-3">
-              <div className="flex items-center gap-2 text-sm text-white/85">
-                <PackageCheck size={17} />
-                <span>Availability</span>
-              </div>
-              <span className={product.stock > 0 ? "text-sm font-medium text-white" : "text-sm font-medium text-white/60"}>
-                {product.stock > 0 ? product.stock + " in stock" : "Out of stock"}
-              </span>
-            </div>
-
-            {product.sku && (
-              <p className="mt-3 text-xs text-white/50">Product code: {product.sku}</p>
-            )}
-
             <AddToCartButton
               product={{
                 id: product.id,
                 slug: product.slug,
                 name: product.name,
-                price: Number(product.price),
-                stock: product.stock,
                 image_url: product.image_url,
+                variants: product.variants,
               }}
             />
 
