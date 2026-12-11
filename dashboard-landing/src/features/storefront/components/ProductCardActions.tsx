@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Heart, Check, X } from "lucide-react";
+import { Heart, X } from "lucide-react";
 import { useCart } from "../context/CartProvider";
 import { getWishlistProductIds, setWishlistProduct } from "../api/wishlist.service";
 import cartIcon from "../assets/icons/cart-icon.png";
