@@ -54,7 +54,7 @@ export default async function StorefrontPage({
   const categories = catalog?.categories ?? [];
 
   return (
-    <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.82), rgba(247,245,241,.9)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+    <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <Link href="/" className="text-2xl font-semibold tracking-[0.18em]">ShZ</Link>
         <nav className="flex items-center gap-5 text-sm">
@@ -71,7 +71,7 @@ export default async function StorefrontPage({
         </nav>
       </header>
 
-      <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#dedbd3] px-7 py-20 sm:px-14 sm:py-28">
+      <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-white/25 backdrop-blur-[2px] px-7 py-20 sm:px-14 sm:py-28">
         <div className="relative z-10 max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-600">The new season · ShZ</p>
           <h1 className="mt-6 text-5xl font-medium leading-[1.05] tracking-tight sm:text-7xl">Everyday pieces.<br />Considered design.</h1>
