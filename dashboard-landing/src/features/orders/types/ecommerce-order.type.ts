@@ -18,6 +18,7 @@ export type EcommerceOrderItem = {
   id: string;
   product_id: string | null;
   product_name: string;
+  product_size: string | null;
   sku: string | null;
   quantity: number;
   unit_price: number;
