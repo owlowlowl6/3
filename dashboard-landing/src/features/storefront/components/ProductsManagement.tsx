@@ -9,7 +9,37 @@ import {
   adminCatalogService,
   type AdminCategory,
   type AdminProduct,
+  type AdminProductVariant,
+  type ProductVariantInput,
 } from "@/features/storefront/api/admin-catalog.service";
+
+type VariantDraft = { size: string; enabled: boolean; price: string; compare_at_price: string; stock: string; sku: string; sort_order: number };
+
+const SIZE_PRESETS = {
+  adult: ["XS", "S", "M", "L", "XL", "XXL"],
+  kids: ["2Y", "4Y", "6Y", "8Y", "10Y", "12Y"],
+} as const;
+
+const makeVariantDrafts = (
+  group: "adult" | "kids",
+  basePrice: string,
+  baseCompare: string,
+  baseSku: string,
+  stockTotal = 0,
+): VariantDraft[] => {
+  const sizes = SIZE_PRESETS[group];
+  const base = Number(basePrice) || 0;
+  const compare = baseCompare.trim() ? Number(baseCompare) : null;
+  const deltas = group === "adult" ? [0, 0, 0, 2, 4, 6] : [0, 0, 0, 0, 0, 0];
+  return sizes.map((size, index) => ({
+    size, enabled: true,
+    price: (base + deltas[index]).toFixed(2),
+    compare_at_price: compare === null ? "" : (compare + deltas[index]).toFixed(2),
+    stock: String(Math.floor(stockTotal / sizes.length) + (index < stockTotal % sizes.length ? 1 : 0)),
+    sku: baseSku.trim() ? `${baseSku.trim()}-${size.replace(/\\s/g, "")}` : "",
+    sort_order: index + 1,
+  }));
+};
 
 type Props = {
   canManageProducts: boolean;
@@ -63,6 +93,9 @@ export default function ProductsManagement({
   const [notice, setNotice] = useState("");
   const [editingProduct, setEditingProduct] = useState<string | null>(null);
   const [productDraft, setProductDraft] = useState<ProductDraft>(emptyProduct);
+  const [sizeGroup, setSizeGroup] = useState<"adult" | "kids">("adult");
+  const [variantDrafts, setVariantDrafts] = useState<VariantDraft[]>(makeVariantDrafts("adult", "", "", "", 0));
+  const [loadingVariants, setLoadingVariants] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
@@ -93,9 +126,27 @@ export default function ProductsManagement({
     [categories],
   );
 
-  const startProductEdit = (product: AdminProduct) => {
+  const startProductEdit = async (product: AdminProduct) => {
     setEditingProduct(product.id);
     setSelectedImage(null); setImagePreview(null);
+    setLoadingVariants(true);
+    const inferredGroup = product.category_id && categories.find((category) => category.id === product.category_id)?.slug === "kids" ? "kids" : "adult";
+    setSizeGroup(inferredGroup);
+    try {
+      const existingVariants = await adminCatalogService.getProductVariants(product.id);
+      if (existingVariants.length) {
+        setVariantDrafts(existingVariants.map((variant) => ({
+          size: variant.size, enabled: variant.is_active,
+          price: String(variant.price),
+          compare_at_price: variant.compare_at_price == null ? "" : String(variant.compare_at_price),
+          stock: String(variant.stock), sku: variant.sku ?? "", sort_order: variant.sort_order,
+        })));
+      } else {
+        setVariantDrafts(makeVariantDrafts(inferredGroup, String(product.price), product.compare_at_price == null ? "" : String(product.compare_at_price), product.sku ?? "", product.stock));
+      }
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not load product sizes.");
+    } finally { setLoadingVariants(false); }
     setProductDraft({
       name: product.name, slug: product.slug, description: product.description,
       sku: product.sku ?? "", category_id: product.category_id ?? "",
@@ -113,23 +164,41 @@ export default function ProductsManagement({
     event.preventDefault();
     if (!canManageProducts) return;
     const price = Number(productDraft.price);
-    const stock = Number(productDraft.stock);
+    const stock = variantDrafts.filter((variant) => variant.enabled).reduce((sum, variant) => sum + Number(variant.stock || 0), 0);
     const compare = productDraft.compare_at_price.trim() ? Number(productDraft.compare_at_price) : null;
-    if (!productDraft.name.trim() || !productDraft.slug.trim() || !Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0 || (compare !== null && (!Number.isFinite(compare) || compare < price))) {
-      setError("Check the required fields. Price and stock must be valid; compare-at price cannot be lower than price.");
+    const enabledVariants = variantDrafts.filter((variant) => variant.enabled);
+    const invalidVariant = enabledVariants.some((variant) => {
+      const variantPrice = Number(variant.price);
+      const variantCompare = variant.compare_at_price.trim() ? Number(variant.compare_at_price) : null;
+      return !Number.isFinite(variantPrice) || variantPrice < 0 ||
+        !Number.isInteger(Number(variant.stock)) || Number(variant.stock) < 0 ||
+        (variantCompare !== null && (!Number.isFinite(variantCompare) || variantCompare < variantPrice));
+    });
+    if (!productDraft.name.trim() || !productDraft.slug.trim() || !Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0 || enabledVariants.length === 0 || invalidVariant || (compare !== null && (!Number.isFinite(compare) || compare < price))) {
+      setError("Add at least one size. Check each enabled size: price and stock must be valid, and compare-at price cannot be lower than its price.");
       return;
     }
     setSaving(true); setError(""); setNotice("");
     try {
       const uploadedImageUrl = selectedImage ? await uploadProductImage(selectedImage) : productDraft.image_url.trim();
-      await adminCatalogService.saveProduct({
+      const productId = await adminCatalogService.saveProduct({
         name: productDraft.name.trim(), slug: slugify(productDraft.slug),
         description: productDraft.description.trim(), sku: productDraft.sku.trim() || null,
         category_id: productDraft.category_id || null, price, compare_at_price: compare,
         stock, image_url: uploadedImageUrl || null,
         is_active: productDraft.is_active, is_featured: productDraft.is_featured,
       }, editingProduct ?? undefined);
-      resetProduct(); await load(); setNotice("Product saved successfully.");
+      const variantsToSave: ProductVariantInput[] = enabledVariants.map((variant) => ({
+        size: variant.size,
+        sku: variant.sku.trim() || null,
+        price: Number(variant.price),
+        compare_at_price: variant.compare_at_price.trim() ? Number(variant.compare_at_price) : null,
+        stock: Number(variant.stock),
+        sort_order: variant.sort_order,
+        is_active: true,
+      }));
+      await adminCatalogService.saveProductVariants(productId, variantsToSave);
+      resetProduct(); await load(); setNotice("Product and size variants saved successfully.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not save product. Check the slug and SKU for duplicates.");
     } finally { setSaving(false); }
@@ -206,7 +275,31 @@ export default function ProductsManagement({
             <div><label className={labelClass} htmlFor="product-description">Description</label><textarea id="product-description" rows={3} className={inputClass} value={productDraft.description} onChange={(e) => setProductDraft(d => ({...d,description:e.target.value}))}/></div>
             <div><label className={labelClass} htmlFor="product-category">Category</label><select id="product-category" className={inputClass} value={productDraft.category_id} onChange={(e) => setProductDraft(d => ({...d,category_id:e.target.value}))}><option value="">Uncategorized</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
             <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => setProductDraft(d => ({...d,price:e.target.value}))}/></div><div><label className={labelClass} htmlFor="product-compare">Compare at</label><input id="product-compare" type="number" min="0" step="0.01" className={inputClass} value={productDraft.compare_at_price} onChange={(e) => setProductDraft(d => ({...d,compare_at_price:e.target.value}))}/></div></div>
-            <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-stock">Stock *</label><input id="product-stock" type="number" min="0" step="1" required className={inputClass} value={productDraft.stock} onChange={(e) => setProductDraft(d => ({...d,stock:e.target.value}))}/></div><div><label className={labelClass} htmlFor="product-sku">SKU</label><input id="product-sku" className={inputClass} value={productDraft.sku} onChange={(e) => setProductDraft(d => ({...d,sku:e.target.value}))}/></div></div>
+            <div><label className={labelClass} htmlFor="product-sku">Base SKU</label><input id="product-sku" className={inputClass} value={productDraft.sku} onChange={(e) => {
+              const nextSku = e.target.value;
+              setProductDraft(d => ({...d,sku:nextSku}));
+              setVariantDrafts(current => current.map(variant => ({...variant, sku: nextSku.trim() ? `${nextSku.trim()}-${variant.size.replace(/\\s/g, "")}` : ""})));
+            }}/></div>
+            <div className="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
+              <div><h3 className="text-sm font-semibold text-gray-900 dark:text-white">Size variants</h3><p className="mt-1 text-xs text-gray-500">Each size has its own price, compare-at price, stock and SKU. Product stock is calculated from active sizes.</p></div>
+              <div><label className={labelClass} htmlFor="size-group">Size set</label><select id="size-group" className={inputClass} value={sizeGroup} onChange={(event) => {
+                const nextGroup = event.target.value as "adult" | "kids";
+                setSizeGroup(nextGroup);
+                setVariantDrafts(makeVariantDrafts(nextGroup, productDraft.price, productDraft.compare_at_price, productDraft.sku, 0));
+              }}><option value="adult">Men / Women (XS–XXL)</option><option value="kids">Kids (2Y–12Y)</option></select></div>
+              {loadingVariants ? <p className="text-sm text-gray-500">Loading saved sizes…</p> : <div className="space-y-3">
+                {variantDrafts.map((variant, index) => <div key={variant.size} className="rounded-lg border border-gray-100 p-3 dark:border-gray-800">
+                  <label className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white"><input type="checkbox" checked={variant.enabled} onChange={(event) => setVariantDrafts(current => current.map((item, i) => i === index ? {...item, enabled:event.target.checked} : item))}/>{variant.size}</label>
+                  {variant.enabled && <div className="grid grid-cols-2 gap-2">
+                    <div><label className={labelClass}>Price *</label><input aria-label={`${variant.size} price`} type="number" min="0" step="0.01" className={inputClass} value={variant.price} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,price:event.target.value} : item))}/></div>
+                    <div><label className={labelClass}>Compare at</label><input aria-label={`${variant.size} compare at`} type="number" min="0" step="0.01" className={inputClass} value={variant.compare_at_price} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,compare_at_price:event.target.value} : item))}/></div>
+                    <div><label className={labelClass}>Stock *</label><input aria-label={`${variant.size} stock`} type="number" min="0" step="1" className={inputClass} value={variant.stock} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,stock:event.target.value} : item))}/></div>
+                    <div><label className={labelClass}>SKU</label><input aria-label={`${variant.size} SKU`} className={inputClass} value={variant.sku} onChange={event => setVariantDrafts(current => current.map((item,i) => i === index ? {...item,sku:event.target.value} : item))}/></div>
+                  </div>}
+                </div>)}
+              </div>
+              <p className="text-xs font-medium text-gray-600 dark:text-gray-300">Total available stock: {variantDrafts.filter(v => v.enabled).reduce((sum,v) => sum + (Number(v.stock) || 0), 0)}</p>
+            </div>
             <div className="space-y-3">
               <div><label className={labelClass} htmlFor="product-image">Image URL</label><input id="product-image" type="url" placeholder="https://…" className={inputClass} value={productDraft.image_url} onChange={(e) => { setSelectedImage(null); setImagePreview(null); setProductDraft(d => ({...d,image_url:e.target.value})); }}/></div>
               <div><label className={labelClass} htmlFor="product-image-file">Or upload image</label><input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" className={inputClass} onChange={(event) => {
@@ -222,7 +315,7 @@ export default function ProductsManagement({
               </div>}
             </div>
             <div className="flex flex-wrap gap-5 text-sm"><label className="inline-flex items-center gap-2"><input type="checkbox" checked={productDraft.is_active} onChange={(e) => setProductDraft(d => ({...d,is_active:e.target.checked}))}/> Active (visible in store)</label><label className="inline-flex items-center gap-2"><input type="checkbox" checked={productDraft.is_featured} onChange={(e) => setProductDraft(d => ({...d,is_featured:e.target.checked}))}/> Featured</label></div>
-            <button disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-50 dark:bg-white dark:text-gray-900"><Save size={16}/>{saving ? "Saving…" : editingProduct ? "Save changes" : "Create product"}</button>
+            <button disabled={saving || loadingVariants} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-50 dark:bg-white dark:text-gray-900"><Save size={16}/>{saving ? "Saving…" : editingProduct ? "Save changes" : "Create product"}</button>
           </form> : <div className="rounded-2xl border border-dashed border-gray-300 p-6 text-sm text-gray-500 dark:border-gray-700">You have read-only access to products.</div>}
         </div>
       )}
