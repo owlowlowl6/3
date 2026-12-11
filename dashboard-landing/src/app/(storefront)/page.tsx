@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { createClient } from "@/lib/supabase/server";
