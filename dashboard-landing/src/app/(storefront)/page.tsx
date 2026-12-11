@@ -9,6 +9,7 @@ import CollectionBrowser from "@/features/storefront/components/CollectionBrowse
 import CategoryFilter from "@/features/storefront/components/CategoryFilter";
 import CampaignVideo from "@/features/storefront/components/CampaignVideo";
 import StorefrontHero from "@/features/storefront/components/StorefrontHero";
+import GsapReveal from "@/features/storefront/components/GsapReveal";
 import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
@@ -80,11 +81,14 @@ export default async function StorefrontPage({
         className="mx-auto w-full max-w-7xl px-3 py-12 sm:px-8 sm:py-24"
       >
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-4xl">
-              The collection
-            </h2>
-          </div>
+          <GsapReveal>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">Curated essentials</p>
+              <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                The collection
+              </h2>
+            </div>
+          </GsapReveal>
         </div>
 
         <CategoryFilter selectedCategory={category} />
@@ -94,7 +98,8 @@ export default async function StorefrontPage({
       <CampaignVideo />
 
       <footer className="px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#171714]/25 text-white shadow-xl shadow-black/10 backdrop-blur-md">
+        <GsapReveal className="mx-auto max-w-7xl">
+        <div className="overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#171714]/25 text-white shadow-xl shadow-black/10 backdrop-blur-md">
           <div className="flex flex-col gap-8 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8">
             <div className="max-w-sm">
               <p className="mt-3 text-sm leading-6 text-white/75">
@@ -119,6 +124,7 @@ export default async function StorefrontPage({
             <span>© 2026 ShZ. All rights reserved.</span>
           </div>
         </div>
+        </GsapReveal>
       </footer>
     </main>
   );
