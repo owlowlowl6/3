@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 export type CustomerOrderItem = {
   id: string;
   product_name: string;
+  product_size: string | null;
   sku: string | null;
   quantity: number;
   unit_price: number;
@@ -62,6 +63,7 @@ async function attachItems(orders: OrderRow[]): Promise<CustomerOrder[]> {
     current.push({
       id: item.id,
       product_name: item.product_name,
+      product_size: item.product_size,
       sku: item.sku,
       quantity: item.quantity,
       unit_price: Number(item.unit_price),
