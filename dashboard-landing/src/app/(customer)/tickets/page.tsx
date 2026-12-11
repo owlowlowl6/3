@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { customerQueryKeys, customerService, type CustomerTicketStatus } from "@/features/customer/api/customer.service";
 import PortalLoading from "@/features/customer/components/PortalLoading";
+import pageBackground from "@/features/storefront/assets/bg-ticket.jpg";
 
 const statuses: { label: string; value: CustomerTicketStatus | "" }[] = [
   { label: "All tickets", value: "" }, { label: "Open", value: "open" }, { label: "In progress", value: "in_progress" }, { label: "Pending", value: "pending" }, { label: "Resolved", value: "resolved" }, { label: "Closed", value: "closed" },
@@ -25,7 +26,7 @@ export default function MyTicketsPage() {
   const filtered = useMemo(() => tickets.filter((ticket) => `#${ticket.ticket_number} ${ticket.subject}`.toLowerCase().includes(search.toLowerCase())), [tickets, search]);
 
   return (
-    <div className="space-y-6">
+    <div className="relative isolate space-y-6 rounded-3xl p-4 sm:p-6" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.78), rgba(247,245,241,.88)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-sm font-medium text-brand-600">Support center</p><h1 className="mt-1 text-2xl font-semibold">My tickets</h1><p className="mt-1 text-sm text-gray-500">View and follow up on your support requests.</p></div><Link href="/portal/tickets/new" className="rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">New ticket</Link></div>
       <section className="rounded-2xl border border-border bg-card p-4 dark:border-border dark:bg-card sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row"><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by ticket number or subject…" className="min-w-0 flex-1 rounded-xl border border-border bg-card px-4 py-2.5 text-sm outline-none focus:border-brand-500 dark:border-border dark:bg-background" /><select value={status} onChange={(e) => setStatus(e.target.value as CustomerTicketStatus | "")} className="rounded-xl border border-border bg-card px-4 py-2.5 text-sm capitalize outline-none focus:border-brand-500 dark:border-border dark:bg-background">{statuses.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></div>
