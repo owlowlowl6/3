@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Heart, LogOut, Menu, X } from "lucide-react";
 import { getWishlistProductIds } from "@/features/storefront/api/wishlist.service";
+import CartIconLink from "@/features/storefront/components/CartIconLink";
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -81,6 +82,8 @@ export default function StorefrontHeaderActions({
         </Link>
       ) : null}
 
+      <CartIconLink />
+
       {(isAuthenticated || isCustomer) && (
         <div className="relative">
           <button
@@ -89,9 +92,13 @@ export default function StorefrontHeaderActions({
             aria-expanded={isMenuOpen}
             aria-controls="storefront-actions-menu"
             onClick={() => setIsMenuOpen((open) => !open)}
-            className={`${glassButtonClass} inline-flex h-10 w-10 items-center justify-center p-0`}
+            className={`${glassButtonClass} inline-flex h-11 w-11 items-center justify-center p-0`}
           >
-            {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+            {isMenuOpen ? (
+              <X size={25} strokeWidth={2.5} aria-hidden="true" />
+            ) : (
+              <Menu size={27} strokeWidth={2.5} aria-hidden="true" />
+            )}
           </button>
 
           {isMenuOpen && (
