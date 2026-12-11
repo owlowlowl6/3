@@ -50,9 +50,9 @@ export default function CartPage() {
         </div>
 
         {items.length === 0 ? (
-          <section className="mt-10 rounded-3xl border border-dashed border-white/40 px-6 py-20 text-center">
+          <section className="mt-10 rounded-3xl border border-white/40 bg-black/30 px-6 py-20 text-center p-3 shadow-sm backdrop-blur-sm ">
             <ShoppingBag size={34} className="mx-auto text-white" />
-            <h2 className="mt-5 text-xl font-bold text-white">
+            <h2 className="mt-5 text-xl font-bold text-white ">
               Your cart is empty
             </h2>
             <p className="mt-2 text-sm font-bold text-white">

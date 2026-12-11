@@ -42,7 +42,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
     >
       <div className="mx-auto max-w-7xl">
         <header className="flex items-center justify-between gap-4">
-          <Link href="/" className="text-xl font-semibold tracking-[0.18em] text-white transition hover:text-white/75">
+          <Link href="/" className="text-lg tracking-[0.18em] text-white transition hover:text-white/75 h-fit rounded-4xl border border-white/20 p-3.5 shadow-sm backdrop-blur-sm">
             ShZ Denim
           </Link>
           <CartIconLink />

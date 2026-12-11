@@ -59,7 +59,7 @@ export default async function StorefrontPage({
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <Link
           href="/"
-          className="rounded-full border border-white/45 bg-white/10 px-5 py-2.5 text-2xl font-semibold tracking-[0.18em] text-white shadow-sm backdrop-blur-md transition hover:border-white/75 hover:bg-white/20"
+          className="rounded-full border border-white/45 bg-white/10 px-4 py-2 text-lg tracking-[0.18em] text-white shadow-sm backdrop-blur-md transition hover:border-white/75 hover:bg-white/20"
         >
           ShZ Denim
         </Link>
@@ -139,7 +139,6 @@ export default async function StorefrontPage({
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#171714]/25 text-white shadow-xl shadow-black/10 backdrop-blur-md">
           <div className="flex flex-col gap-8 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8">
             <div className="max-w-sm">
-              <Link href="/" className="inline-flex text-xl font-semibold tracking-[0.2em] text-white transition hover:text-white/75">ShZ Denim Shop</Link>
               <p className="mt-3 text-sm leading-6 text-white/75">Thoughtful essentials, considered details, and everyday style made simple.</p>
             </div>
             <div className="flex flex-col gap-3 sm:items-end">
