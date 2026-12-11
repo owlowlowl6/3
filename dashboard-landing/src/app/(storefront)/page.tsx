@@ -9,6 +9,7 @@ import { getStorefrontCatalog } from "@/features/storefront/api/storefront.servi
 import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
 import CollectionBrowser from "@/features/storefront/components/CollectionBrowser";
+import CategoryFilter from "@/features/storefront/components/CategoryFilter";
 import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
@@ -88,14 +89,7 @@ export default async function StorefrontPage({
           
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
-          <Link href="/#collection" className={`rounded-full border px-4 py-2 text-sm transition ${!category ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}>All pieces</Link>
-          {categories.map((item) => (
-            <Link key={item.id} href={`/?category=${encodeURIComponent(item.slug)}#collection`} className={`rounded-full border px-4 py-2 text-sm transition ${category === item.slug ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}>
-              {item.name}
-            </Link>
-          ))}
-        </div>
+        <CategoryFilter initialCategories={categories} selectedCategory={category} />
 
         {hasError ? (
           <div role="alert" className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
