@@ -60,7 +60,7 @@ export default function CreateTicketPage() {
         <ScrollReveal y={26}>
           <header className="rounded-2xl border border-white/25 bg-black/35 p-5 text-white shadow-lg backdrop-blur-lg sm:p-6">
             <Link
-              href="/portal/tickets"
+              href="/tickets"
               className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:border-white/55 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <ArrowLeft size={15} />
@@ -134,7 +134,7 @@ export default function CreateTicketPage() {
 
             <div className="flex flex-col-reverse justify-between gap-3 border-t border-white/15 pt-5 sm:flex-row sm:items-center">
               <Link
-                href="/portal/tickets"
+                href="/tickets"
                 className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Cancel
