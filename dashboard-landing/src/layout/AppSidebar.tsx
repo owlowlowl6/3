@@ -1,5 +1,11 @@
 "use client";
-import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -20,7 +26,13 @@ type NavItem = {
   name: string;
   icon: React.ReactNode;
   path?: string;
-  subItems?: { name: string; path: string; pro?: boolean; new?: boolean; permission?: string }[];
+  subItems?: {
+    name: string;
+    path: string;
+    pro?: boolean;
+    new?: boolean;
+    permission?: string;
+  }[];
 };
 
 const navItems: NavItem[] = [
@@ -29,8 +41,18 @@ const navItems: NavItem[] = [
     name: "Dashboard",
     subItems: [
       { name: "Home", path: "/admin", pro: false },
-      { name: "Products", path: "/products", pro: false, permission: "products.read" },
-      { name: "Upload", path: "/upload", pro: false, permission: "products.manage" },
+      {
+        name: "Products",
+        path: "/products",
+        pro: false,
+        permission: "products.read",
+      },
+      {
+        name: "Upload",
+        path: "/upload",
+        pro: false,
+        permission: "products.manage",
+      },
     ],
   },
   {
@@ -50,9 +72,24 @@ const navItems: NavItem[] = [
     name: "Analytics",
     icon: <ListIcon />,
     subItems: [
-      { name: "Sales & Earnings", path: "/sales", pro: false, permission: "orders.read" },
-      { name: "Users", path: "/users", pro: false, permission: "customers.read" },
-      { name: "Orders", path: "/orders", pro: false, permission: "orders.read" },
+      {
+        name: "Sales & Earnings",
+        path: "/sales",
+        pro: false,
+        permission: "orders.read",
+      },
+      {
+        name: "Users",
+        path: "/users",
+        pro: false,
+        permission: "customers.read",
+      },
+      {
+        name: "Orders",
+        path: "/orders",
+        pro: false,
+        permission: "orders.read",
+      },
     ],
   },
 ];
@@ -65,11 +102,8 @@ const othersItems: NavItem[] = [
   },
   {
     icon: <PlugInIcon />,
-    name: "Sign Up / Sign In",
-    subItems: [
-      { name: "Sign In", path: "/signin", pro: false },
-      { name: "Sign Up", path: "/signup", pro: false },
-    ],
+    name: "Sign In",
+    path: "/signin",
   },
 ];
 
@@ -95,7 +129,6 @@ const AppSidebar: React.FC<{
         .filter((item) => !item.subItems || item.subItems.length > 0),
     [isSuperAdmin, permissionCodes],
   );
-
 
   const renderMenuItems = (
     navItems: NavItem[],
