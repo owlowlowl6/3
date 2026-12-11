@@ -96,8 +96,8 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
   }
 
   return (
-    <div className="mt-9 grid gap-8 lg:grid-cols-[1fr_340px]">
-      <form onSubmit={submit} className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+    <div className="mt-7 grid min-w-0 grid-cols-1 gap-5 sm:mt-9 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <form onSubmit={submit} className="min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-8">
         <h2 className="text-xl font-medium">Shipping details</h2>
         <p className="mt-2 text-sm text-neutral-500">Where should we send your order?</p>
         <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -123,12 +123,12 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
         <p className="mt-3 text-center text-xs leading-5 text-neutral-500">No payment will be collected in this demo checkout. Your order will be created as unpaid.</p>
       </form>
 
-      <aside className="h-fit rounded-2xl bg-white p-6 shadow-sm">
+      <aside className="h-fit min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
         <h2 className="text-lg font-medium">Order summary</h2>
         <div className="mt-5 space-y-4">
           {items.map((item) => (
-            <div key={item.variantId} className="flex justify-between gap-3 text-sm">
-              <span className="min-w-0 text-neutral-600">{item.name} <span className="text-neutral-400">· {item.size} · × {item.quantity}</span></span>
+            <div key={item.variantId} className="flex min-w-0 flex-wrap justify-between gap-2 text-sm">
+              <span className="min-w-0 flex-1 text-neutral-600">{item.name} <span className="text-neutral-400">· {item.size} · × {item.quantity}</span></span>
               <span className="shrink-0 tabular-nums">{currency.format(item.price * item.quantity)}</span>
             </div>
           ))}
