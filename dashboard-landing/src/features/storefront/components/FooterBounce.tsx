@@ -31,15 +31,31 @@ export default function FooterBounce({ children, className }: Props) {
         transformOrigin: "50% 100%",
       });
 
-      const bounceIn = gsap.to(panel, {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 1.65,
-        ease: "bounce.out",
+      const bounceIn = gsap.timeline({
         paused: true,
-        clearProps: "transform,opacity,visibility",
+        onComplete: () => {
+          gsap.set(panel, { clearProps: "transform,opacity,visibility" });
+        },
       });
+
+      bounceIn
+        .to(panel, {
+          autoAlpha: 1,
+          y: 10,
+          scale: 1,
+          duration: 0.78,
+          ease: "power3.out",
+        })
+        .to(panel, {
+          y: -5,
+          duration: 0.2,
+          ease: "power2.out",
+        })
+        .to(panel, {
+          y: 0,
+          duration: 0.28,
+          ease: "power2.inOut",
+        });
 
       const trigger = ScrollTrigger.create({
         trigger: section,
