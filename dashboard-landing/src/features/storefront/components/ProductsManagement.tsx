@@ -169,10 +169,13 @@ export default function ProductsManagement({
   const saveProduct = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!canManageProducts) return;
-    const price = Number(productDraft.price);
-    const stock = variantDrafts.filter((variant) => variant.enabled).reduce((sum, variant) => sum + Number(variant.stock || 0), 0);
-    const compare = productDraft.compare_at_price.trim() ? Number(productDraft.compare_at_price) : null;
     const enabledVariants = variantDrafts.filter((variant) => variant.enabled);
+    const lowestPricedVariant = [...enabledVariants].sort((a, b) => Number(a.price) - Number(b.price))[0];
+    const price = lowestPricedVariant ? Number(lowestPricedVariant.price) : Number(productDraft.price);
+    const stock = enabledVariants.reduce((sum, variant) => sum + Number(variant.stock || 0), 0);
+    const compare = lowestPricedVariant?.compare_at_price.trim()
+      ? Number(lowestPricedVariant.compare_at_price)
+      : null;
     const invalidVariant = enabledVariants.some((variant) => {
       const variantPrice = Number(variant.price);
       const variantCompare = variant.compare_at_price.trim() ? Number(variant.compare_at_price) : null;
@@ -180,7 +183,7 @@ export default function ProductsManagement({
         !Number.isInteger(Number(variant.stock)) || Number(variant.stock) < 0 ||
         (variantCompare !== null && (!Number.isFinite(variantCompare) || variantCompare < variantPrice));
     });
-    if (!productDraft.name.trim() || !productDraft.slug.trim() || !Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0 || enabledVariants.length === 0 || invalidVariant || (compare !== null && (!Number.isFinite(compare) || compare < price))) {
+    if (!productDraft.name.trim() || !productDraft.slug.trim() || !Number.isFinite(price) || price < 0 || !Number.isInteger(stock) || stock < 0 || enabledVariants.length === 0 || invalidVariant) {
       setError("Add at least one size. Check each enabled size: price and stock must be valid, and compare-at price cannot be lower than its price.");
       return;
     }
@@ -303,7 +306,7 @@ export default function ProductsManagement({
               setVariantDrafts(current => current.map(variant => ({...variant, sku: nextSku.trim() ? `${nextSku.trim()}-${variant.size.replace(/\\s/g, "")}` : ""})));
             }}/></div>
             <div className="space-y-3 rounded-xl border border-gray-200 p-4 dark:border-gray-700">
-              <div><h3 className="text-sm font-semibold text-gray-900 dark:text-white">Size variants</h3><p className="mt-1 text-xs text-gray-500">Each size has its own price, compare-at price, stock and SKU. Product stock is calculated from active sizes.</p></div>
+              <div><h3 className="text-sm font-semibold text-gray-900 dark:text-white">Size variants</h3><p className="mt-1 text-xs text-gray-500">Each size has its own price, compare-at price, stock and SKU. The storefront displays the lowest active size price; total stock is calculated automatically.</p></div>
               <div><label className={labelClass} htmlFor="size-group">Size set</label><select id="size-group" className={inputClass} value={sizeGroup} onChange={(event) => {
                 const nextGroup = event.target.value as "adult" | "kids";
                 setSizeGroup(nextGroup);
