@@ -10,6 +10,7 @@ import CategoryFilter from "@/features/storefront/components/CategoryFilter";
 import CampaignVideo from "@/features/storefront/components/CampaignVideo";
 import StorefrontHero from "@/features/storefront/components/StorefrontHero";
 import GsapReveal from "@/features/storefront/components/GsapReveal";
+import FooterBounce from "@/features/storefront/components/FooterBounce";
 import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
@@ -97,8 +98,8 @@ export default async function StorefrontPage({
 
       <CampaignVideo />
 
-      <footer className="px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
-        <GsapReveal className="mx-auto max-w-7xl">
+      <FooterBounce className="px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
+        <div className="mx-auto max-w-7xl">
         <div className="overflow-hidden rounded-[1.75rem] border border-white/25 bg-white/10 text-white shadow-xl shadow-black/10 backdrop-blur-md">
           <div className="flex flex-col gap-8 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8">
             <div className="max-w-sm">
@@ -124,8 +125,7 @@ export default async function StorefrontPage({
             <span>© 2026 ShZ. All rights reserved.</span>
           </div>
         </div>
-        </GsapReveal>
-      </footer>
+      </FooterBounce>
     </main>
   );
 }
