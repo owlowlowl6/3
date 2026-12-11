@@ -133,6 +133,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
                 <div>
                   <p className="font-medium text-white">{item.product_name}</p>
                   <p className="mt-1 text-xs text-white/60">
+                    {item.product_size ? `Size: ${item.product_size} · ` : ""}
                     {item.sku ? `SKU: ${item.sku} · ` : ""}
                     Qty {item.quantity} ·{" "}
                     {money(item.unit_price, order.currency)} each
