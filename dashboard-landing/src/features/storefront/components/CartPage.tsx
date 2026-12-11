@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "../context/CartProvider";
+import pageBackground from "../assets/bg.jpg";
 
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -19,7 +20,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f5f1] px-5 py-10 text-[#191916] sm:px-8 sm:py-16">
+    <main className="min-h-screen px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.84), rgba(247,245,241,.92)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="mx-auto max-w-6xl">
         <Link href="/" className="text-sm text-neutral-500 transition hover:text-neutral-900">← Continue shopping</Link>
         <div className="mt-7 flex items-end justify-between gap-4">
