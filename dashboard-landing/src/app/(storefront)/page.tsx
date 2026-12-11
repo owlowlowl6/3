@@ -5,6 +5,7 @@ import { ArrowRight, Check, PackageSearch } from "lucide-react";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import { getStorefrontCatalog } from "@/features/storefront/api/storefront.service";
+import CartIconLink from "@/features/storefront/components/CartIconLink";
 
 export const metadata: Metadata = {
   title: "ShZ | Everyday pieces, considered",
@@ -45,6 +46,7 @@ export default async function StorefrontPage({
           <Link href="/#collection" className="hidden transition hover:text-neutral-500 sm:block">Collection</Link>
           <Link href="/tickets" className="transition hover:text-neutral-500">Support</Link>
           <Link href="/signin" className="rounded-full border border-neutral-300 px-4 py-2 transition hover:border-neutral-900">Account</Link>
+          <CartIconLink />
         </nav>
       </header>
 
