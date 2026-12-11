@@ -8,8 +8,9 @@ import { ArrowLeft, Heart, ShoppingBag } from "lucide-react";
 import WishlistRemoveButton from "./WishlistRemoveButton";
 import { getWishlistProducts } from "../api/wishlist.service";
 import { useCart } from "../context/CartProvider";
-import type { WishlistProduct, WishlistVariant } from "../api/wishlist.service";
+import type { WishlistProduct } from "../api/wishlist.service";
 import fallbackProductImage from "../assets/products/men-jacket.jpg";
+import ScrollReveal from "./ScrollReveal";
 import kidsJacket from "../assets/products/kids-jacket.jpg";
 import kidsPants from "../assets/products/kids-pants.jpg";
 import menJacket from "../assets/products/men-jacket.jpg";
@@ -136,7 +137,7 @@ export default function WishlistPage() {
         {isPending ? <p className="mt-10 rounded-2xl border border-white/20 bg-black/25 p-8 text-center text-sm text-white/70 backdrop-blur-md">Loading your wishlist…</p>
           : isError ? <p role="alert" className="mt-10 rounded-2xl border border-red-200/30 bg-red-950/30 p-8 text-center text-sm text-red-100">Could not load your wishlist. Please try again.</p>
           : products.length ? <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {products.map((product) => <WishlistProductCard key={product.id} product={product} />)}
+            {products.map((product) => <ScrollReveal key={product.id} y={34}><WishlistProductCard product={product} /></ScrollReveal>)}
           </div>
           : <div className="mt-10 rounded-3xl border border-dashed border-white/30 bg-black/20 px-6 py-16 text-center backdrop-blur-md"><Heart className="mx-auto text-white/45" size={28} /><p className="mt-4 text-lg">Your wishlist is empty</p><p className="mt-2 text-sm text-white/60">Save pieces from the collection and they will appear here.</p><Link href="/#collection" className="mt-5 inline-flex rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-sm text-white hover:bg-white/20">Explore collection</Link></div>}
       </div>
