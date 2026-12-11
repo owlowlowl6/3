@@ -42,7 +42,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
 
   return (
     <section
-      className="relative isolate min-h-screen w-full space-y-6 px-4 pb-10 pt-24 sm:px-8"
+      className="relative isolate min-h-screen w-full min-w-0 overflow-x-clip space-y-6 px-3 pb-10 pt-24 sm:px-8"
       style={{
         backgroundImage: `url(${pageBackground.src})`,
         backgroundSize: "cover",
@@ -50,7 +50,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="mx-auto max-w-5xl space-y-6">
+      <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
         <Link
           href="/account/orders"
           className="inline-flex items-center gap-2 text-lg font-bold text-white transition hover:text-white/70 rounded-2xl border border-white/20 bg-black/30 p-2 shadow-sm backdrop-blur-sm"
@@ -59,10 +59,10 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         </Link>
 
         {/* Header card */}
-        <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-white/20 bg-black/50 p-5 shadow-sm backdrop-blur-sm">
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 rounded-2xl border border-white/20 bg-black/50 p-4 shadow-sm backdrop-blur-sm sm:gap-4 sm:p-5">
           <div>
             <p className="text-white/70">Order #{order.order_number}</p>
-            <h1 className="mt-1 text-3xl font-semibold text-white">
+            <h1 className="mt-1 break-words text-2xl font-semibold text-white sm:text-3xl">
               Order details
             </h1>
             <p className="mt-2 text-sm text-white/80">
@@ -80,7 +80,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         </div>
 
         {/* Order progress */}
-        <div className="rounded-2xl border border-white/20 bg-black/50 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6">
+        <div className="min-w-0 rounded-2xl border border-white/20 bg-black/50 p-4 text-white shadow-sm backdrop-blur-sm sm:p-6">
           <div className="flex items-center gap-2">
             <PackageCheck size={18} className="text-white" />
             <h2 className="font-semibold text-white">Order progress</h2>
@@ -146,7 +146,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
             ))}
           </div>
 
-          <dl className="ml-auto mt-5 max-w-sm space-y-2 border-t border-white/15 pt-4 text-sm">
+          <dl className="ml-auto mt-5 w-full max-w-sm space-y-2 border-t border-white/15 pt-4 text-sm">
             <div className="flex justify-between">
               <dt className="text-white/60">Subtotal</dt>
               <dd className="text-white">
