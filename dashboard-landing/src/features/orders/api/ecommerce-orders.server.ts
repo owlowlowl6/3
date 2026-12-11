@@ -43,6 +43,7 @@ export async function getEcommerceOrders(): Promise<EcommerceOrder[]> {
       id: rawItem.id,
       product_id: rawItem.product_id,
       product_name: rawItem.product_name,
+      product_size: rawItem.product_size,
       sku: rawItem.sku,
       quantity: rawItem.quantity,
       unit_price: Number(rawItem.unit_price),
