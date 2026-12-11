@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "../context/CartProvider";
 import pageBackground from "../assets/bg.jpg";
+import ScrollReveal from "./ScrollReveal";
 
 const currency = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -69,6 +70,7 @@ export default function CartPage() {
           <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
             <section className="divide-y divide-white/20 border-y border-white/20">
               {items.map((item) => (
+                <ScrollReveal key={item.variantId} y={30}>
                 <article
                   key={item.variantId}
                   className="flex min-w-0 flex-col gap-3 py-5 sm:flex-row sm:gap-6"
@@ -152,9 +154,11 @@ export default function CartPage() {
                     </div>
                   </div>
                 </article>
+                </ScrollReveal>
               ))}
             </section>
 
+            <ScrollReveal y={38}>
             <aside className="h-fit min-w-0 rounded-2xl border border-white/20 bg-black/40 p-5 shadow-sm backdrop-blur-sm sm:p-6">
               <h2 className="text-lg font-medium text-white">Order summary</h2>
 
@@ -186,6 +190,7 @@ export default function CartPage() {
                 Continue to checkout
               </Link>
             </aside>
+            </ScrollReveal>
           </div>
         )}
       </div>
