@@ -58,7 +58,7 @@ export default function SignInForm({ nextPath }: { nextPath?: string }) {
 
   const loginMutation = useLogin();
   const router = useRouter();
-  const customerDestination = nextPath ?? "/tickets";
+  const customerDestination = nextPath ?? "/";
 
   const onSubmit = (data: SignInSchema) => {
     setAuthError("");
