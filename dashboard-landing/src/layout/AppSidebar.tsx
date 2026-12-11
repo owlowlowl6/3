@@ -20,7 +20,7 @@ type NavItem = {
   name: string;
   icon: React.ReactNode;
   path?: string;
-  subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
+  subItems?: { name: string; path: string; pro?: boolean; new?: boolean; permission?: string }[];
 };
 
 const navItems: NavItem[] = [
@@ -29,8 +29,8 @@ const navItems: NavItem[] = [
     name: "Dashboard",
     subItems: [
       { name: "Home", path: "/admin", pro: false },
-      { name: "Products", path: "/products", pro: false },
-      { name: "Upload", path: "/upload", pro: false },
+      { name: "Products", path: "/products", pro: false, permission: "products.read" },
+      { name: "Upload", path: "/upload", pro: false, permission: "products.manage" },
     ],
   },
   {
@@ -50,9 +50,9 @@ const navItems: NavItem[] = [
     name: "Analytics",
     icon: <ListIcon />,
     subItems: [
-      { name: "Sales & Earnings", path: "/sales", pro: false },
-      { name: "Users", path: "/users", pro: false },
-      { name: "Orders", path: "/orders", pro: false },
+      { name: "Sales & Earnings", path: "/sales", pro: false, permission: "orders.read" },
+      { name: "Users", path: "/users", pro: false, permission: "customers.read" },
+      { name: "Orders", path: "/orders", pro: false, permission: "orders.read" },
     ],
   },
 ];
@@ -73,9 +73,23 @@ const othersItems: NavItem[] = [
   },
 ];
 
-const AppSidebar: React.FC = () => {
+const AppSidebar: React.FC<{
+  isSuperAdmin: boolean;
+  permissionCodes: string[];
+}> = ({ isSuperAdmin, permissionCodes }) => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
   const pathname = usePathname();
+
+  const canAccess = (permission?: string) =>
+    isSuperAdmin || !permission || permissionCodes.includes(permission);
+
+  const visibleNavItems = navItems
+    .map((item) => ({
+      ...item,
+      subItems: item.subItems?.filter((subItem) => canAccess(subItem.permission)),
+    }))
+    .filter((item) => !item.subItems || item.subItems.length > 0);
+
 
   const renderMenuItems = (
     navItems: NavItem[],
@@ -219,7 +233,7 @@ const AppSidebar: React.FC = () => {
     // Check if the current path matches any submenu item
     let submenuMatched = false;
     ["main", "others"].forEach((menuType) => {
-      const items = menuType === "main" ? navItems : othersItems;
+      const items = menuType === "main" ? visibleNavItems : othersItems;
       items.forEach((nav, index) => {
         if (nav.subItems) {
           nav.subItems.forEach((subItem) => {
@@ -322,7 +336,7 @@ const AppSidebar: React.FC = () => {
                   <HorizontaLDots />
                 )}
               </h2>
-              {renderMenuItems(navItems, "main")}
+              {renderMenuItems(visibleNavItems, "main")}
             </div>
 
             <div className="">
