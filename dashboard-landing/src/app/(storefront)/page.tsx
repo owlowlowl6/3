@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { createClient } from "@/lib/supabase/server";
@@ -8,6 +7,7 @@ import CartIconLink from "@/features/storefront/components/CartIconLink";
 import CollectionBrowser from "@/features/storefront/components/CollectionBrowser";
 import CategoryFilter from "@/features/storefront/components/CategoryFilter";
 import CampaignVideo from "@/features/storefront/components/CampaignVideo";
+import StorefrontHero from "@/features/storefront/components/StorefrontHero";
 import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
@@ -72,34 +72,7 @@ export default async function StorefrontPage({
         </nav>
       </header>
 
-      <section className="relative isolate min-h-[62svh] w-full overflow-hidden sm:min-h-[78svh]">
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source src="/videos/video-1.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-black/15" />
-        <div className="relative mx-auto flex min-h-[62svh] w-full max-w-7xl items-center px-5 py-16 sm:min-h-[78svh] sm:px-8 sm:py-24">
-          <div className="flex flex-col items-start gap-5">
-            <h1 className="text-3xl font-medium tracking-[-0.035em] text-white drop-shadow-lg sm:text-5xl lg:text-6xl">
-              Denim, Defined.
-            </h1>
-            <Link
-              href="#collection"
-              className="inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/15 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/80 hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-            >
-              Explore collection <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <StorefrontHero />
 
       <section
         id="collection"
