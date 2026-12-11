@@ -26,7 +26,6 @@ import womenShort2 from "@/features/storefront/assets/products/women-short-2.jpg
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
 
 type Props = {
-  initialProducts: StorefrontProduct[];
   categorySlug?: string;
 };
 
@@ -95,22 +94,23 @@ async function fetchCategoryProducts(categorySlug?: string): Promise<StorefrontP
   })) as StorefrontProduct[];
 }
 
-export default function CollectionBrowser({ initialProducts, categorySlug }: Props) {
+export default function CollectionBrowser({ categorySlug }: Props) {
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortOption>("featured");
   const [minimumPrice, setMinimumPrice] = useState("");
   const [maximumPrice, setMaximumPrice] = useState("");
 
   const {
-    data: products = initialProducts,
+    data: products = [],
     isError,
     isFetching,
+    isPending,
   } = useQuery({
     queryKey: ["storefront", "catalog", categorySlug || "all"],
     queryFn: () => fetchCategoryProducts(categorySlug),
-    initialData: initialProducts,
     staleTime: 5 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: false,
     retry: 1,
   });
 
@@ -183,8 +183,10 @@ export default function CollectionBrowser({ initialProducts, categorySlug }: Pro
           </div>
         </div>
       </div>
-      {isError ? (
-        <div role="alert" className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">Could not refresh this collection. Please try again.</div>
+      {isPending ? (
+        <div className="mt-8 rounded-3xl border border-white/25 bg-[#171714]/25 px-6 py-16 text-center text-sm text-white/75 backdrop-blur-md" role="status">Loading collection…</div>
+      ) : isError ? (
+        <div role="alert" className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">Could not load this collection. Please try again.</div>
       ) : filteredProducts.length ? (
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
           {filteredProducts.map((product) => (
