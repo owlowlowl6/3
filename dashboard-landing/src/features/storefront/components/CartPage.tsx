@@ -93,7 +93,7 @@ export default function CartPage() {
                     )}
                   </Link>
 
-                  <div className="flex min-w-0 w-full flex-1 flex-col justify-between gap-4 rounded-2xl border border-white/20 bg-black/20 p-4 shadow-sm backdrop-blur-sm sm:p-5 md:flex-row md:items-center">
+                  <div className="flex min-w-0 w-full flex-1 flex-col justify-between gap-4 rounded-2xl border border-white/20 bg-black/50 p-4 shadow-sm backdrop-blur-xl sm:p-5 md:flex-row md:items-center">
                     <div className="min-w-0">
                       <Link
                         href={`/products/${item.slug}`}
@@ -101,11 +101,11 @@ export default function CartPage() {
                       >
                         {item.name}
                       </Link>
-                      <p className="mt-1 text-xs text-white/75">Size: {item.size}</p>
+                      <p className="mt-1 text-xs text-white">Size: {item.size}</p>
                       <p className="mt-1 text-sm text-white">
                         {currency.format(item.price)}
                       </p>
-                      <p className="mt-1 text-xs text-white/70">
+                      <p className="mt-1 text-xs text-white">
                         {item.stock} available
                       </p>
                     </div>
@@ -159,7 +159,7 @@ export default function CartPage() {
             </section>
 
             <ScrollReveal y={38}>
-            <aside className="h-fit min-w-0 rounded-2xl border border-white/20 bg-black/40 p-5 shadow-sm backdrop-blur-sm sm:p-6">
+            <aside className="h-fit min-w-0 rounded-2xl border border-white/20 bg-black/50 p-5 shadow-sm backdrop-blur-sm sm:p-6">
               <h2 className="text-lg font-medium text-white">Order summary</h2>
 
               <div className="mt-6 flex justify-between text-sm text-white">
