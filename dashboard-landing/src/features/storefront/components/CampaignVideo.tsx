@@ -68,29 +68,37 @@ export default function CampaignVideo() {
         );
 
       let hasPlayed = false;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const entered = entries.some(
-            (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.12,
-          );
+      let observer: IntersectionObserver | null = null;
 
-          if (!entered || hasPlayed) return;
+      const playReveal = () => {
+        if (hasPlayed) return;
+        hasPlayed = true;
+        observer?.disconnect();
+        reveal.play(0);
+      };
 
-          hasPlayed = true;
-          observer.disconnect();
-          reveal.play(0);
-        },
-        {
-          root: null,
-          rootMargin: "0px 0px -8% 0px",
-          threshold: [0, 0.12, 0.25],
-        },
-      );
+      if ("IntersectionObserver" in window) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              playReveal();
+            }
+          },
+          {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0,
+          },
+        );
 
-      observer.observe(section);
+        observer.observe(section);
+      } else {
+        // Graceful fallback for browsers without IntersectionObserver.
+        playReveal();
+      }
 
       return () => {
-        observer.disconnect();
+        observer?.disconnect();
         reveal.kill();
       };
     });
