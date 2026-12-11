@@ -84,7 +84,6 @@ export default async function StorefrontPage({
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <GsapReveal>
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">Curated essentials</p>
               <h2 className="mt-3 text-3xl font-medium tracking-tight text-white sm:text-4xl">
                 The collection
               </h2>
