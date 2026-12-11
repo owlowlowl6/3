@@ -99,6 +99,7 @@ export default function CartPage() {
                       >
                         {item.name}
                       </Link>
+                      <p className="mt-1 text-xs text-white/75">Size: {item.size}</p>
                       <p className="mt-1 text-sm text-white">
                         {currency.format(item.price)}
                       </p>
