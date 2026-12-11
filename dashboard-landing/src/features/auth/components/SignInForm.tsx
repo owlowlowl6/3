@@ -1,7 +1,7 @@
 "use client";
 import { ChevronLeftIcon } from "@/icons";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,7 +39,7 @@ const itemVariants: Variants = {
   },
 };
 
-export default function SignInForm() {
+export default function SignInForm({ nextPath }: { nextPath?: string }) {
   const {
     register,
     handleSubmit,
@@ -58,9 +58,7 @@ export default function SignInForm() {
 
   const loginMutation = useLogin();
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const requestedNext = searchParams.get("next");
-  const customerDestination = requestedNext?.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/tickets";
+  const customerDestination = nextPath ?? "/tickets";
 
   const onSubmit = (data: SignInSchema) => {
     setAuthError("");
