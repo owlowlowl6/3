@@ -16,52 +16,52 @@ export default function CampaignVideo() {
     () => {
       const media = gsap.matchMedia();
 
-      media.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          motionOK: "(prefers-reduced-motion: no-preference)",
-        },
-        (context) => {
-          const { reduceMotion } = context.conditions as {
-            reduceMotion: boolean;
-            motionOK: boolean;
-          };
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const words = sloganRef.current?.querySelectorAll("[data-word]");
+        if (!words?.length || !accentRef.current) return;
 
-          if (reduceMotion) {
-            gsap.set([sloganRef.current, accentRef.current], {
-              clearProps: "all",
-            });
-            return;
-          }
+        gsap.set(words, {
+          autoAlpha: 0,
+          y: 90,
+          rotateX: -55,
+          scale: 0.88,
+          filter: "blur(12px)",
+          transformOrigin: "50% 100%",
+        });
+        gsap.set(accentRef.current, {
+          scaleX: 0,
+          transformOrigin: "left center",
+        });
 
-          const timeline = gsap.timeline({
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 78%",
-              once: true,
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 88%",
+            once: true,
+          },
+        });
+
+        timeline
+          .to(words, {
+            autoAlpha: 1,
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 1.15,
+            stagger: 0.22,
+            ease: "back.out(1.35)",
+          })
+          .to(
+            accentRef.current,
+            {
+              scaleX: 1,
+              duration: 0.8,
+              ease: "power3.out",
             },
-          });
-
-          timeline
-            .fromTo(
-              sloganRef.current,
-              { autoAlpha: 0, y: 38, filter: "blur(10px)" },
-              {
-                autoAlpha: 1,
-                y: 0,
-                filter: "blur(0px)",
-                duration: 1.05,
-                ease: "power3.out",
-              },
-            )
-            .fromTo(
-              accentRef.current,
-              { scaleX: 0, transformOrigin: "left center" },
-              { scaleX: 1, duration: 0.65, ease: "power2.out" },
-              "-=0.55",
-            );
-        },
-      );
+            "-=0.55",
+          );
+      });
 
       return () => media.revert();
     },
@@ -86,18 +86,27 @@ export default function CampaignVideo() {
       >
         <source src="/videos/video-2.mp4" type="video/mp4" />
       </video>
-      <div className="absolute inset-0 bg-black/20" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="inline-flex max-w-full flex-col items-start gap-4">
+        <div className="inline-flex max-w-full flex-col items-start gap-5">
           <h2
             ref={sloganRef}
-            className="text-3xl font-medium tracking-[-0.035em] text-white drop-shadow-lg sm:text-5xl lg:text-6xl"
+            className="flex flex-wrap gap-x-[0.22em] text-4xl font-semibold tracking-[-0.045em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)] sm:text-6xl lg:text-7xl"
+            style={{ perspective: "800px" }}
           >
-            Made to Move.
+            <span className="inline-block overflow-hidden py-1">
+              <span data-word className="inline-block">Made</span>
+            </span>
+            <span className="inline-block overflow-hidden py-1">
+              <span data-word className="inline-block">to</span>
+            </span>
+            <span className="inline-block overflow-hidden py-1">
+              <span data-word className="inline-block">Move.</span>
+            </span>
           </h2>
           <div
             ref={accentRef}
-            className="h-px w-20 bg-white/85 shadow-sm sm:w-28"
+            className="h-[2px] w-24 bg-white shadow-[0_0_14px_rgba(255,255,255,0.65)] sm:w-32"
             aria-hidden="true"
           />
         </div>
