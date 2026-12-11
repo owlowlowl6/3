@@ -38,7 +38,7 @@ export default function ProductCardActions({ product }: Props) {
   const { data: wishlistIds = [], isLoading: wishlistLoading } = useQuery({
     queryKey: ["storefront", "wishlist"],
     queryFn: getWishlistProductIds,
-    staleTime: 60 * 1000,
+    staleTime: 0,\n    refetchOnMount: "always",
     gcTime: 10 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
