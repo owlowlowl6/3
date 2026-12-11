@@ -5,6 +5,7 @@ import { ArrowLeft, PackageCheck } from "lucide-react";
 import { getCustomerOrder } from "@/features/orders/api/customer-orders.server";
 import CancelCustomerOrderButton from "@/features/orders/components/CancelCustomerOrderButton";
 import pageBackground from "@/features/storefront/assets/bg.jpg";
+import ScrollReveal from "@/features/storefront/components/ScrollReveal";
 
 type Props = { params: Promise<{ orderNumber: string }> };
 
@@ -59,6 +60,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         </Link>
 
         {/* Header card */}
+        <ScrollReveal y={28}>
         <div className="flex min-w-0 flex-wrap items-start justify-between gap-3 rounded-2xl border border-white/20 bg-black/50 p-4 shadow-sm backdrop-blur-sm sm:gap-4 sm:p-5">
           <div>
             <p className="text-white/70">Order #{order.order_number}</p>
@@ -78,8 +80,10 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
             {order.status.replaceAll("_", " ")}
           </span>
         </div>
+        </ScrollReveal>
 
         {/* Order progress */}
+        <ScrollReveal y={32} delay={0.06}>
         <div className="min-w-0 rounded-2xl border border-white/20 bg-black/50 p-4 text-white shadow-sm backdrop-blur-sm sm:p-6">
           <div className="flex items-center gap-2">
             <PackageCheck size={18} className="text-white" />
@@ -120,8 +124,10 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
             </ol>
           ) : null}
         </div>
+        </ScrollReveal>
 
         {/* Items */}
+        <ScrollReveal y={34} delay={0.08}>
         <div className="rounded-2xl border border-white/20 bg-black/50 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6">
           <h2 className="font-semibold text-white">Items</h2>
           <div className="mt-4 divide-y divide-white/15">
@@ -187,8 +193,10 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
             </div>
           </dl>
         </div>
+        </ScrollReveal>
 
         {/* Payment */}
+        <ScrollReveal y={30} delay={0.08}>
         <div className="rounded-2xl border border-white/20 bg-black/50 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6">
           <div className="flex flex-wrap justify-between gap-3">
             <h2 className="font-semibold text-white">Payment</h2>
@@ -200,10 +208,12 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
             Payment status for this order.
           </p>
         </div>
+        </ScrollReveal>
 
         {/* Cancel / Support */}
         {(order.status === "pending" || order.status === "confirmed") &&
         order.payment_status === "unpaid" ? (
+          <ScrollReveal y={30}>
           <div className="rounded-2xl border border-red-400/30 bg-black/50 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6">
             <h2 className="font-semibold text-white">Need to cancel?</h2>
             <p className="mt-2 mb-4 text-sm text-white/70">
@@ -213,8 +223,10 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
             </p>
             <CancelCustomerOrderButton orderNumber={order.order_number} />
           </div>
+          </ScrollReveal>
         ) : (order.status === "pending" || order.status === "confirmed") &&
           order.payment_status !== "unpaid" ? (
+          <ScrollReveal y={30}>
           <div className="rounded-2xl border border-white/20 bg-black/50 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6">
             <h2 className="font-semibold text-white">
               Need help with this order?
@@ -230,10 +242,12 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
               Contact support
             </Link>
           </div>
+          </ScrollReveal>
         ) : null}
 
         {/* Shipping address */}
         {order.shipping_address && (
+          <ScrollReveal y={30}>
           <div className="rounded-2xl border border-white/20 bg-black/50 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6">
             <h2 className="font-semibold text-white">Shipping address</h2>
             <div className="mt-3 text-sm leading-6 text-white/70">
@@ -252,6 +266,7 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
               )}
             </div>
           </div>
+          </ScrollReveal>
         )}
       </div>
     </section>
