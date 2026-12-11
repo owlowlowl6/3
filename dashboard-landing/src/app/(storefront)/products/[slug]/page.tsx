@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Sparkles } from "lucide-react";
+import { ArrowLeft, Sparkles } from "lucide-react";
 import AddToCartButton from "@/features/storefront/components/AddToCartButton";
+import ScrollReveal from "@/features/storefront/components/ScrollReveal";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
@@ -58,6 +59,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
         </div>
 
         <div className="mt-6 grid min-w-0 grid-cols-1 items-stretch gap-4 sm:mt-7 sm:gap-6 lg:grid-cols-2 lg:gap-8">
+          <ScrollReveal y={38} className="min-w-0">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/30 bg-[#171714]/20 shadow-2xl shadow-black/20 backdrop-blur-sm lg:aspect-auto lg:h-full lg:min-h-[560px]">
             <Image
               src={product.image_url || fallbackProductImage.src}
@@ -79,7 +81,9 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
               </span>
             )}
           </div>
+          </ScrollReveal>
 
+          <ScrollReveal y={42} delay={0.12} className="min-w-0">
           <section className="h-full min-w-0 rounded-[1.5rem] border border-white/30 bg-[#171714]/35 p-4 text-white shadow-2xl shadow-black/15 backdrop-blur-lg sm:rounded-[2rem] sm:p-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">
               ShZ · The collection
@@ -116,6 +120,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
               </p>
             </div>
           </section>
+          </ScrollReveal>
         </div>
       </div>
     </main>
