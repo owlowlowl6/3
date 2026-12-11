@@ -157,7 +157,14 @@ export default function ProductsManagement({
     setNotice("");
   };
 
-  const resetProduct = () => { setEditingProduct(null); setProductDraft(emptyProduct); setSelectedImage(null); setImagePreview(null); };
+  const resetProduct = () => {
+    setEditingProduct(null);
+    setProductDraft(emptyProduct);
+    setSelectedImage(null);
+    setImagePreview(null);
+    setSizeGroup("adult");
+    setVariantDrafts(makeVariantDrafts("adult", "", "", "", 0));
+  };
 
   const saveProduct = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -272,7 +279,15 @@ export default function ProductsManagement({
             <div><label className={labelClass} htmlFor="product-name">Name *</label><input id="product-name" required maxLength={160} className={inputClass} value={productDraft.name} onChange={(e) => setProductDraft(d => ({...d, name:e.target.value, slug: editingProduct ? d.slug : slugify(e.target.value)}))}/></div>
             <div><label className={labelClass} htmlFor="product-slug">URL slug *</label><input id="product-slug" required className={inputClass} value={productDraft.slug} onChange={(e) => setProductDraft(d => ({...d,slug:e.target.value}))}/></div>
             <div><label className={labelClass} htmlFor="product-description">Description</label><textarea id="product-description" rows={3} className={inputClass} value={productDraft.description} onChange={(e) => setProductDraft(d => ({...d,description:e.target.value}))}/></div>
-            <div><label className={labelClass} htmlFor="product-category">Category</label><select id="product-category" className={inputClass} value={productDraft.category_id} onChange={(e) => setProductDraft(d => ({...d,category_id:e.target.value}))}><option value="">Uncategorized</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
+            <div><label className={labelClass} htmlFor="product-category">Category</label><select id="product-category" className={inputClass} value={productDraft.category_id} onChange={(e) => {
+              const categoryId = e.target.value;
+              setProductDraft(d => ({...d,category_id:categoryId}));
+              if (!editingProduct) {
+                const nextGroup = categories.find(category => category.id === categoryId)?.slug === "kids" ? "kids" : "adult";
+                setSizeGroup(nextGroup);
+                setVariantDrafts(makeVariantDrafts(nextGroup, productDraft.price, productDraft.compare_at_price, productDraft.sku, 0));
+              }
+            }}><option value="">Uncategorized</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
             <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => {
               const nextPrice = e.target.value;
               setProductDraft(d => ({...d,price:nextPrice}));
