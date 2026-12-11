@@ -22,7 +22,8 @@ const statusClass: Record<string, string> = {
 export default async function CustomerOrdersPage() {
   const orders = await getCustomerOrders();
   return (
-    <section className="relative isolate space-y-6 rounded-3xl p-4 sm:p-6" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+    <section className="relative isolate min-h-screen w-full space-y-6 px-4 pb-10 pt-24 sm:px-8" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+      <div className="mx-auto w-full max-w-5xl space-y-6">
       <div>
         <p className="text-sm font-medium text-brand-600">Your account</p>
         <h1 className="mt-1 text-3xl font-semibold">My orders</h1>
@@ -57,6 +58,7 @@ export default async function CustomerOrdersPage() {
           ))}
         </div>
       )}
+      </div>
     </section>
   );
 }
