@@ -28,9 +28,11 @@ begin
     raise exception 'Authentication required.';
   end if;
 
-  if jsonb_typeof(p_items) is distinct from 'array'
-     or jsonb_array_length(p_items) < 1
-     or jsonb_array_length(p_items) > 30 then
+  if jsonb_typeof(p_items) is distinct from 'array' then
+    raise exception 'The cart must be a JSON array.';
+  end if;
+
+  if jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 30 then
     raise exception 'The cart must contain between 1 and 30 products.';
   end if;
 
