@@ -6,7 +6,8 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownUp, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import type { StorefrontProduct } from "@/features/storefront/api/storefront.service";
+import type { StorefrontProduct, StorefrontProductVariant } from "@/features/storefront/api/storefront.service";
+import ProductCardActions from "@/features/storefront/components/ProductCardActions";
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import kidsJacket from "@/features/storefront/assets/products/kids-jacket.jpg";
 import kidsPants from "@/features/storefront/assets/products/kids-pants.jpg";
@@ -52,7 +53,7 @@ const localProductImages: Record<string, string> = {
   "asset:women-short-2.jpg": womenShort2.src,
 };
 
-async function fetchCategoryProducts(categorySlug?: string): Promise<StorefrontProduct[]> {
+type CollectionProduct = StorefrontProduct & { variants: StorefrontProductVariant[] };\n\nasync function fetchCategoryProducts(categorySlug?: string): Promise<CollectionProduct[]> {
   const supabase = createClient();
   let categoryId: string | null = null;
 
@@ -83,7 +84,34 @@ async function fetchCategoryProducts(categorySlug?: string): Promise<StorefrontP
   const { data, error } = await query;
   if (error) throw error;
 
-  return (data ?? []).map((product) => ({
+  const productRows = data ?? [];
+  const productIds = productRows.map((product) => product.id);
+  const { data: variantRows, error: variantsError } = productIds.length
+    ? await supabase
+        .schema("ecommerce")
+        .from("product_variants")
+        .select("id, product_id, size, sku, price, compare_at_price, stock")
+        .in("product_id", productIds)
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true })
+    : { data: [], error: null };
+  if (variantsError) throw variantsError;
+
+  const variantsByProduct = new Map<string, StorefrontProductVariant[]>();
+  for (const variant of variantRows ?? []) {
+    const current = variantsByProduct.get(variant.product_id) ?? [];
+    current.push({
+      id: variant.id,
+      size: variant.size,
+      sku: variant.sku,
+      price: Number(variant.price),
+      compare_at_price: variant.compare_at_price === null ? null : Number(variant.compare_at_price),
+      stock: Number(variant.stock),
+    });
+    variantsByProduct.set(variant.product_id, current);
+  }
+
+  return productRows.map((product) => ({
     ...product,
     price: Number(product.price),
     compare_at_price: product.compare_at_price === null ? null : Number(product.compare_at_price),
@@ -91,7 +119,8 @@ async function fetchCategoryProducts(categorySlug?: string): Promise<StorefrontP
     image_url: product.image_url
       ? localProductImages[product.image_url] ?? product.image_url
       : null,
-  })) as StorefrontProduct[];
+    variants: variantsByProduct.get(product.id) ?? [],
+  })) as CollectionProduct[];
 }
 
 export default function CollectionBrowser({ categorySlug }: Props) {
@@ -190,17 +219,27 @@ export default function CollectionBrowser({ categorySlug }: Props) {
       ) : filteredProducts.length ? (
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
           {filteredProducts.map((product) => (
-            <Link key={product.id} href={`/products/${product.slug}`} className="group">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#e8e5df]">
-                <Image src={product.image_url || fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-[1.04]" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
-                {product.is_featured && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#191916]">Featured</span>}
-                {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
+            <article key={product.id} className="group min-w-0">
+              <Link href={`/products/${product.slug}`} className="block">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#e8e5df]">
+                  <Image src={product.image_url || fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-[1.04]" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
+                  {product.is_featured && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#191916]">Featured</span>}
+                  {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
+                </div>
+              </Link>
+              <div className="mt-3 flex min-h-[122px] flex-col rounded-2xl border border-white/40 bg-[#171714]/40 px-3.5 py-3 text-white shadow-lg shadow-black/15 backdrop-blur-lg transition duration-300 group-hover:border-white/60 group-hover:bg-[#171714]/50">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <Link href={`/products/${product.slug}`} className="font-medium text-white transition hover:text-white/75">{product.name}</Link>
+                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{currency.format(Number(product.price))}</span>
+                </div>
+                <div className="mt-auto flex items-end justify-end pt-3">
+                  <ProductCardActions product={{ id: product.id, slug: product.slug, name: product.name, image_url: product.image_url, variants: product.variants }} />
+                </div>
               </div>
-              <div className="mt-3 flex min-h-[104px] items-start justify-between gap-3 rounded-2xl border border-white/40 bg-[#171714]/40 px-3.5 py-3 text-white shadow-lg shadow-black/15 backdrop-blur-lg transition duration-300 group-hover:border-white/60 group-hover:bg-[#171714]/50">
-                <div className="min-w-0"><h3 className="font-medium text-white transition group-hover:text-white">{product.name}</h3><p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p></div>
-                <span className="shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{currency.format(Number(product.price))}</span>
-              </div>
-            </Link>
+            </article>
           ))}
         </div>
       ) : (
