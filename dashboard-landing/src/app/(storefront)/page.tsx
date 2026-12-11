@@ -41,25 +41,25 @@ export default async function StorefrontPage({
 
 
   return (
-    <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
+    <main className="min-h-screen w-full min-w-0 overflow-x-clip text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+      <header className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-4 px-3 py-5 sm:flex-row sm:px-8 sm:py-6">
         <Link
           href="/"
           className="rounded-full border border-white/45 bg-white/10 px-4 py-2 text-lg tracking-[0.18em] text-white shadow-sm backdrop-blur-md transition hover:border-white/75 hover:bg-white/20"
         >
           ShZ Denim
         </Link>
-        <nav className="flex items-center gap-2 text-sm sm:gap-3">
+        <nav className="flex w-full min-w-0 flex-wrap items-center justify-center gap-2 text-xs sm:w-auto sm:justify-end sm:text-sm sm:gap-3">
           <Link href="/#collection" className="hidden rounded-full border border-white/45 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white/80 hover:bg-white/20 sm:block">Collection</Link>
           <StorefrontHeaderActions isAuthenticated={Boolean(user)} isCustomer={isCustomer} />
           <CartIconLink />
         </nav>
       </header>
 
-      <section className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-white/25 backdrop-blur-[2px] px-7 py-20 sm:px-14 sm:py-28">
+      <section className="relative mx-3 max-w-7xl overflow-hidden rounded-[1.5rem] bg-white/25 px-5 py-14 backdrop-blur-[2px] sm:mx-auto sm:rounded-[2rem] sm:px-14 sm:py-28">
         <div className="relative z-10 max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-600">The new season · ShZ</p>
-          <h1 className="mt-6 text-5xl font-medium leading-[1.05] tracking-tight sm:text-7xl">Everyday pieces.<br />Considered design.</h1>
+          <h1 className="mt-6 text-4xl font-medium leading-[1.05] tracking-tight sm:text-7xl">Everyday pieces.<br />Considered design.</h1>
           <p className="mt-6 max-w-md text-base leading-7 text-neutral-600">A thoughtful edit of easy-to-wear essentials, made to move with you.</p>
           <Link href="#collection" className="mt-9 inline-flex items-center gap-3 rounded-full border border-white/35 bg-[#191916]/80 px-6 py-3.5 text-sm font-medium text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/60 hover:bg-[#191916]/90">
             Explore collection <ArrowRight size={16} />
@@ -71,7 +71,7 @@ export default async function StorefrontPage({
         </div>
       </section>
 
-      <section id="collection" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
+      <section id="collection" className="mx-auto w-full max-w-7xl px-3 py-12 sm:px-8 sm:py-24">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl text-white">The collection</h2>
