@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, PackageSearch } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import pageBackground from "@/features/storefront/assets/bg.jpg";
-import { getStorefrontCatalog } from "@/features/storefront/api/storefront.service";
 import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
 import CollectionBrowser from "@/features/storefront/components/CollectionBrowser";
@@ -25,14 +24,7 @@ export default async function StorefrontPage({
   searchParams,
 }: StorefrontPageProps) {
   const { category } = await searchParams;
-  let catalog: Awaited<ReturnType<typeof getStorefrontCatalog>> | null = null;
-  let hasError = false;
 
-  try {
-    catalog = await getStorefrontCatalog(category);
-  } catch {
-    hasError = true;
-  }
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -47,8 +39,6 @@ export default async function StorefrontPage({
     isCustomer = Boolean(customerProfile);
   }
 
-  const products = catalog?.products ?? [];
-  const categories = catalog?.categories ?? [];
 
   return (
     <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
@@ -89,22 +79,9 @@ export default async function StorefrontPage({
           
         </div>
 
-        <CategoryFilter initialCategories={categories} selectedCategory={category} />
+        <CategoryFilter selectedCategory={category} />
 
-        {hasError ? (
-          <div role="alert" className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
-            The collection is temporarily unavailable. Please try again shortly.
-          </div>
-        ) : products.length ? (
-          <CollectionBrowser initialProducts={products} categorySlug={category} />
-        ) : (
-          <div className="mt-10 rounded-3xl border border-dashed border-white/35 bg-[#171714]/25 px-6 py-16 text-center text-white backdrop-blur-md">
-            <PackageSearch className="mx-auto text-white/60" size={30} />
-            <h3 className="mt-4 text-lg font-medium">{category ? "No pieces in this category yet" : "The collection is on its way"}</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/70">Products will appear here as soon as they are published from the admin workspace.</p>
-            {category && <Link href="/#collection" className="mt-5 inline-flex items-center gap-2 text-sm underline underline-offset-4">View all products <ArrowRight size={14} /></Link>}
-          </div>
-        )}
+        <CollectionBrowser categorySlug={category} />
       </section>
 
       <footer className="px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
