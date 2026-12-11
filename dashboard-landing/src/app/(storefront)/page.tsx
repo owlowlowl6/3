@@ -96,7 +96,7 @@ export default async function StorefrontPage({
             The collection is temporarily unavailable. Please try again shortly.
           </div>
         ) : products.length ? (
-          <CollectionBrowser products={products} />
+          <CollectionBrowser initialProducts={products} categorySlug={category} />
         ) : (
           <div className="mt-10 rounded-3xl border border-dashed border-white/35 bg-[#171714]/25 px-6 py-16 text-center text-white backdrop-blur-md">
             <PackageSearch className="mx-auto text-white/60" size={30} />
