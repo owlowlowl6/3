@@ -136,11 +136,25 @@ export default async function StorefrontPage({
         )}
       </section>
 
-      <footer className="border-t border-white/40">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-xs text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span className="font-semibold tracking-[0.18em] text-white">ShZ</span>
-          <span>Thoughtful essentials for everyday life.</span>
-          <Link href="/tickets" className="inline-flex items-center gap-2 text-white hover:text-white/75">Customer support <Check size={13} /></Link>
+      <footer className="px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#171714]/25 text-white shadow-xl shadow-black/10 backdrop-blur-md">
+          <div className="flex flex-col gap-8 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8">
+            <div className="max-w-sm">
+              <Link href="/" className="inline-flex text-xl font-semibold tracking-[0.2em] text-white transition hover:text-white/75">ShZ</Link>
+              <p className="mt-3 text-sm leading-6 text-white/75">Thoughtful essentials, considered details, and everyday style made simple.</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:items-end">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">Need a hand?</span>
+              <Link href="/tickets" className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition hover:border-white/60 hover:bg-white/20">
+                Customer support <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+          <div className="mx-6 border-t border-white/15 sm:mx-9" />
+          <div className="flex flex-col gap-2 px-6 py-4 text-[11px] text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-9">
+            <span>© 2026 ShZ. All rights reserved.</span>
+            <span>Thoughtfully made for everyday life.</span>
+          </div>
         </div>
       </footer>
     </main>
