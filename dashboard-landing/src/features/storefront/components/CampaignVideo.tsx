@@ -12,61 +12,77 @@ export default function CampaignVideo() {
   const sloganRef = useRef<HTMLHeadingElement>(null);
   const accentRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const media = gsap.matchMedia();
+  useGSAP(() => {
+    const media = gsap.matchMedia();
 
-      media.add("(prefers-reduced-motion: no-preference)", () => {
-        const words = sloganRef.current?.querySelectorAll("[data-word]");
-        if (!words?.length || !accentRef.current) return;
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const section = sectionRef.current;
+      const words = sloganRef.current?.querySelectorAll("[data-word]");
+      const accent = accentRef.current;
+      if (!section || !words?.length || !accent) return;
 
-        gsap.set(words, {
-          autoAlpha: 0,
-          y: 90,
-          rotateX: -55,
-          scale: 0.88,
-          filter: "blur(12px)",
-          transformOrigin: "50% 100%",
-        });
-        gsap.set(accentRef.current, {
-          scaleX: 0,
-          transformOrigin: "left center",
-        });
+      gsap.set(words, {
+        autoAlpha: 0,
+        y: 54,
+        rotateX: -28,
+        filter: "blur(9px)",
+        transformOrigin: "50% 100%",
+      });
+      gsap.set(accent, { scaleX: 0, transformOrigin: "left center" });
 
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 88%",
-            once: true,
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top 92%",
+          once: true,
+        },
+      });
+
+      timeline
+        .fromTo(
+          section,
+          {
+            autoAlpha: 0,
+            y: 76,
+            scale: 0.965,
+            clipPath: "inset(7% 0% 7% 0% round 26px)",
           },
-        });
-
-        timeline
-          .to(words, {
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            clipPath: "inset(0% 0% 0% 0% round 0px)",
+            duration: 1.35,
+            ease: "power3.out",
+          },
+          0,
+        )
+        .to(
+          words,
+          {
             autoAlpha: 1,
             y: 0,
             rotateX: 0,
-            scale: 1,
             filter: "blur(0px)",
-            duration: 1.15,
-            stagger: 0.22,
-            ease: "back.out(1.35)",
-          })
-          .to(
-            accentRef.current,
-            {
-              scaleX: 1,
-              duration: 0.8,
-              ease: "power3.out",
-            },
-            "-=0.55",
-          );
-      });
+            duration: 0.95,
+            stagger: 0.16,
+            ease: "power4.out",
+          },
+          0.5,
+        )
+        .to(
+          accent,
+          {
+            scaleX: 1,
+            duration: 0.75,
+            ease: "power3.out",
+          },
+          "-=0.35",
+        );
+    });
 
-      return () => media.revert();
-    },
-    { scope: sectionRef },
-  );
+    return () => media.revert();
+  }, { scope: sectionRef });
 
   return (
     <section
@@ -94,15 +110,9 @@ export default function CampaignVideo() {
             className="flex flex-wrap gap-x-[0.22em] text-4xl font-semibold tracking-[-0.045em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)] sm:text-6xl lg:text-7xl"
             style={{ perspective: "800px" }}
           >
-            <span className="inline-block overflow-hidden py-1">
-              <span data-word className="inline-block">Made</span>
-            </span>
-            <span className="inline-block overflow-hidden py-1">
-              <span data-word className="inline-block">to</span>
-            </span>
-            <span className="inline-block overflow-hidden py-1">
-              <span data-word className="inline-block">Move.</span>
-            </span>
+            <span className="inline-block overflow-hidden py-1"><span data-word className="inline-block">Made</span></span>
+            <span className="inline-block overflow-hidden py-1"><span data-word className="inline-block">to</span></span>
+            <span className="inline-block overflow-hidden py-1"><span data-word className="inline-block">Move.</span></span>
           </h2>
           <div
             ref={accentRef}
