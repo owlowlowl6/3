@@ -1,16 +1,14 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import ProductUploadForm from "@/features/products/components/ProductUploadForm";
+import ProductsManagement from "@/features/storefront/components/ProductsManagement";
+import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = {
-  title: "Upload",
-  description: "Upload",
-};
+export const metadata: Metadata = { title: "Add product | Admin", description: "Create a product for the ecommerce storefront." };
 
-export default function UploadPage() {
-  return (
-    <div className="w-full min-w-0">
-      <ProductUploadForm />
-    </div>
-  );
+export default async function UploadPage() {
+  const supabase = await createClient();
+  const { data: allowed } = await supabase.schema("ecommerce").rpc("has_permission", { permission_code: "products.manage" });
+  if (!allowed) redirect("/admin");
+  return <ProductsManagement canManageProducts canManageCategories={false} />;
 }

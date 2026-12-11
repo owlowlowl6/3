@@ -1,27 +1,19 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import ProductsTable from "@/features/products/components/ProductsTable";
+import ProductsManagement from "@/features/storefront/components/ProductsManagement";
+import { createClient } from "@/lib/supabase/server";
 
+export const metadata: Metadata = { title: "Products | Admin", description: "Manage ecommerce products and categories." };
 
-export const metadata: Metadata = {
-  title: "Products",
-  description: "Products",
-};
-
-export default function ProductsPage() {
-  return (
-    <div className="w-full min-w-0">
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800 dark:text-white">
-          Products
-        </h1>
-
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          Manage and view your products.
-        </p>
-      </div>
-
-      <ProductsTable />
-    </div>
-  );
+export default async function ProductsPage() {
+  const supabase = await createClient();
+  const [{ data: canReadProducts }, { data: canManageProducts }, { data: canReadCategories }, { data: canManageCategories }] = await Promise.all([
+    supabase.schema("ecommerce").rpc("has_permission", { permission_code: "products.read" }),
+    supabase.schema("ecommerce").rpc("has_permission", { permission_code: "products.manage" }),
+    supabase.schema("ecommerce").rpc("has_permission", { permission_code: "categories.read" }),
+    supabase.schema("ecommerce").rpc("has_permission", { permission_code: "categories.manage" }),
+  ]);
+  if (!canReadProducts && !canManageProducts && !canReadCategories && !canManageCategories) redirect("/admin");
+  return <ProductsManagement canManageProducts={!!canManageProducts} canManageCategories={!!canManageCategories} />;
 }
