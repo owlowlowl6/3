@@ -123,6 +123,7 @@ export default async function StorefrontPage({
           <div className="flex flex-col gap-2 px-6 py-4 text-[11px] text-white/55 sm:flex-row sm:items-center sm:justify-between sm:px-9">
             <span>© 2026 ShZ. All rights reserved.</span>
           </div>
+        </div>
       </FooterBounce>
     </main>
   );
