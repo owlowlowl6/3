@@ -5,6 +5,7 @@ import { ArrowRight, Check, PackageSearch } from "lucide-react";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import { getStorefrontCatalog } from "@/features/storefront/api/storefront.service";
+import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
 
 export const metadata: Metadata = {
@@ -35,6 +36,19 @@ export default async function StorefrontPage({
     hasError = true;
   }
 
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  let isCustomer = false;
+  if (user) {
+    const { data: customerProfile } = await supabase
+      .schema("ecommerce")
+      .from("customer_profiles")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+    isCustomer = Boolean(customerProfile);
+  }
+
   const products = catalog?.products ?? [];
   const categories = catalog?.categories ?? [];
 
@@ -44,8 +58,14 @@ export default async function StorefrontPage({
         <Link href="/" className="text-2xl font-semibold tracking-[0.18em]">ShZ</Link>
         <nav className="flex items-center gap-5 text-sm">
           <Link href="/#collection" className="hidden transition hover:text-neutral-500 sm:block">Collection</Link>
-          <Link href="/tickets" className="transition hover:text-neutral-500">Support</Link>
-          <Link href="/signin" className="rounded-full border border-neutral-300 px-4 py-2 transition hover:border-neutral-900">Account</Link>
+          {isCustomer ? (
+            <>
+              <Link href="/account/orders" className="transition hover:text-neutral-500">My orders</Link>
+              <Link href="/tickets" className="rounded-full border border-neutral-300 px-4 py-2 transition hover:border-neutral-900">Tickets</Link>
+            </>
+          ) : (
+            <Link href="/signin" className="rounded-full border border-neutral-300 px-4 py-2 transition hover:border-neutral-900">Account</Link>
+          )}
           <CartIconLink />
         </nav>
       </header>
