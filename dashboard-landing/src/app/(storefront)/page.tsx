@@ -96,7 +96,7 @@ export default async function StorefrontPage({
       <CampaignVideo />
 
       <FooterBounce className="mx-auto max-w-7xl px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
-        <div className="overflow-hidden rounded-[1.75rem] border border-white/25 bg-black/35 text-white shadow-xl shadow-black/10 backdrop-blur-lg">
+        <div className="mt-15 overflow-hidden rounded-[1.75rem] border border-white/25 bg-black/35 text-white shadow-xl shadow-black/10 backdrop-blur-lg">
           <div className="flex flex-col gap-8 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8">
             <div className="max-w-sm">
               <p className="mt-3 text-sm leading-6 text-white/75">
