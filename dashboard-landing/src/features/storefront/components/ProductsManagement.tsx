@@ -9,7 +9,6 @@ import {
   adminCatalogService,
   type AdminCategory,
   type AdminProduct,
-  type AdminProductVariant,
   type ProductVariantInput,
 } from "@/features/storefront/api/admin-catalog.service";
 
@@ -274,7 +273,15 @@ export default function ProductsManagement({
             <div><label className={labelClass} htmlFor="product-slug">URL slug *</label><input id="product-slug" required className={inputClass} value={productDraft.slug} onChange={(e) => setProductDraft(d => ({...d,slug:e.target.value}))}/></div>
             <div><label className={labelClass} htmlFor="product-description">Description</label><textarea id="product-description" rows={3} className={inputClass} value={productDraft.description} onChange={(e) => setProductDraft(d => ({...d,description:e.target.value}))}/></div>
             <div><label className={labelClass} htmlFor="product-category">Category</label><select id="product-category" className={inputClass} value={productDraft.category_id} onChange={(e) => setProductDraft(d => ({...d,category_id:e.target.value}))}><option value="">Uncategorized</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-            <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => setProductDraft(d => ({...d,price:e.target.value}))}/></div><div><label className={labelClass} htmlFor="product-compare">Compare at</label><input id="product-compare" type="number" min="0" step="0.01" className={inputClass} value={productDraft.compare_at_price} onChange={(e) => setProductDraft(d => ({...d,compare_at_price:e.target.value}))}/></div></div>
+            <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => {
+              const nextPrice = e.target.value;
+              setProductDraft(d => ({...d,price:nextPrice}));
+              if (!editingProduct) setVariantDrafts(makeVariantDrafts(sizeGroup, nextPrice, productDraft.compare_at_price, productDraft.sku, 0));
+            }}/></div><div><label className={labelClass} htmlFor="product-compare">Compare at</label><input id="product-compare" type="number" min="0" step="0.01" className={inputClass} value={productDraft.compare_at_price} onChange={(e) => {
+              const nextCompare = e.target.value;
+              setProductDraft(d => ({...d,compare_at_price:nextCompare}));
+              if (!editingProduct) setVariantDrafts(makeVariantDrafts(sizeGroup, productDraft.price, nextCompare, productDraft.sku, 0));
+            }}/></div></div>
             <div><label className={labelClass} htmlFor="product-sku">Base SKU</label><input id="product-sku" className={inputClass} value={productDraft.sku} onChange={(e) => {
               const nextSku = e.target.value;
               setProductDraft(d => ({...d,sku:nextSku}));
