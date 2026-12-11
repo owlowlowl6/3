@@ -62,13 +62,13 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         <p className="mt-2 text-sm text-muted-foreground">Payment status for this order.</p>
       </div>
 
-      {(order.status === "pending" || order.status === "confirmed") && order.payment_status !== "paid" && order.payment_status !== "refunded" ? (
+      {(order.status === "pending" || order.status === "confirmed") && order.payment_status === "unpaid" ? (
         <div className="rounded-2xl border border-red-200 bg-card p-5 sm:p-6 dark:border-red-950">
           <h2 className="font-semibold">Need to cancel?</h2>
           <p className="mt-2 mb-4 text-sm text-muted-foreground">You can cancel this order while it is awaiting confirmation or processing has not started. Reserved stock will be returned automatically.</p>
           <CancelCustomerOrderButton orderNumber={order.order_number} />
         </div>
-      ) : (order.status === "pending" || order.status === "confirmed") && order.payment_status === "paid" ? (
+      ) : (order.status === "pending" || order.status === "confirmed") && order.payment_status !== "unpaid" ? (
         <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
           <h2 className="font-semibold">Need help with this order?</h2>
           <p className="mt-2 text-sm text-muted-foreground">This order has been paid. Please contact support to discuss cancellation and any applicable refund.</p>
