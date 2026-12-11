@@ -56,16 +56,16 @@ export default async function StorefrontPage({
   return (
     <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
-        <Link href="/" className="text-2xl font-semibold tracking-[0.18em]">ShZ</Link>
+        <Link href="/" className="text-2xl font-semibold tracking-[0.18em] text-white">ShZ</Link>
         <nav className="flex items-center gap-5 text-sm">
-          <Link href="/#collection" className="hidden transition hover:text-neutral-500 sm:block">Collection</Link>
+          <Link href="/#collection" className="hidden text-white transition hover:text-white/75 sm:block">Collection</Link>
           {isCustomer ? (
             <>
-              <Link href="/account/orders" className="transition hover:text-neutral-500">My orders</Link>
-              <Link href="/tickets" className="rounded-full border border-neutral-300 px-4 py-2 transition hover:border-neutral-900">Tickets</Link>
+              <Link href="/account/orders" className="text-white transition hover:text-white/75">My orders</Link>
+              <Link href="/tickets" className="rounded-full border border-white/70 px-4 py-2 text-white transition hover:border-white hover:bg-white/10">Tickets</Link>
             </>
           ) : (
-            <Link href="/signin" className="rounded-full border border-neutral-300 px-4 py-2 transition hover:border-neutral-900">Account</Link>
+            <Link href="/signin" className="rounded-full border border-white/70 px-4 py-2 text-white transition hover:border-white hover:bg-white/10">Account</Link>
           )}
           <CartIconLink />
         </nav>
@@ -96,9 +96,9 @@ export default async function StorefrontPage({
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
-          <Link href="/#collection" className={`rounded-full border px-4 py-2 text-sm transition ${!category ? "border-[#191916] bg-[#191916] text-white" : "border-neutral-300 hover:border-neutral-700"}`}>All pieces</Link>
+          <Link href="/#collection" className={`rounded-full border px-4 py-2 text-sm transition ${!category ? "border-[#191916] bg-[#191916] text-white" : "border-white/60 text-white hover:border-white"}`}>All pieces</Link>
           {categories.map((item) => (
-            <Link key={item.id} href={`/?category=${encodeURIComponent(item.slug)}#collection`} className={`rounded-full border px-4 py-2 text-sm transition ${category === item.slug ? "border-[#191916] bg-[#191916] text-white" : "border-neutral-300 hover:border-neutral-700"}`}>
+            <Link key={item.id} href={`/?category=${encodeURIComponent(item.slug)}#collection`} className={`rounded-full border px-4 py-2 text-sm transition ${category === item.slug ? "border-[#191916] bg-[#191916] text-white" : "border-white/60 text-white hover:border-white"}`}>
               {item.name}
             </Link>
           ))}
@@ -118,8 +118,8 @@ export default async function StorefrontPage({
                   {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-2">
-                  <div><h3 className="font-medium transition group-hover:text-neutral-500">{product.name}</h3><p className="mt-1 line-clamp-2 text-xs leading-5 text-neutral-500">{product.description}</p></div>
-                  <span className="shrink-0 text-sm">{currency.format(Number(product.price))}</span>
+                  <div><h3 className="font-medium text-white transition group-hover:text-white/75">{product.name}</h3><p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p></div>
+                  <span className="shrink-0 text-sm text-white">{currency.format(Number(product.price))}</span>
                 </div>
               </Link>
             ))}
@@ -134,11 +134,11 @@ export default async function StorefrontPage({
         )}
       </section>
 
-      <footer className="border-t border-neutral-200">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span className="font-semibold tracking-[0.18em] text-neutral-800">ShZ</span>
+      <footer className="border-t border-white/40">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-xs text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <span className="font-semibold tracking-[0.18em] text-white">ShZ</span>
           <span>Thoughtful essentials for everyday life.</span>
-          <Link href="/tickets" className="inline-flex items-center gap-2 hover:text-neutral-900">Customer support <Check size={13} /></Link>
+          <Link href="/tickets" className="inline-flex items-center gap-2 text-white hover:text-white/75">Customer support <Check size={13} /></Link>
         </div>
       </footer>
     </main>
