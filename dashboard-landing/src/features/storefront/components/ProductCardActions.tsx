@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Heart, X } from "lucide-react";
 import { useCart } from "../context/CartProvider";
-import { getWishlistProductIds, setWishlistProduct } from "../api/wishlist.service";
+import { setWishlistProduct } from "../api/wishlist.service";
 import cartIcon from "../assets/icons/cart-icon.png";
 
 type Variant = {
@@ -19,6 +19,7 @@ type Variant = {
 };
 
 type Props = {
+  isSaved: boolean;
   product: {
     id: string;
     slug: string;
@@ -28,21 +29,12 @@ type Props = {
   };
 };
 
-export default function ProductCardActions({ product }: Props) {
+export default function ProductCardActions({ product, isSaved }: Props) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { addItem } = useCart();
   const [sizePickerOpen, setSizePickerOpen] = useState(false);
   const [feedback, setFeedback] = useState("");
-
-  const { data: wishlistIds = [], isLoading: wishlistLoading } = useQuery({
-    queryKey: ["storefront", "wishlist"],
-    queryFn: getWishlistProductIds,
-    staleTime: 0,
-    refetchOnMount: "always",
-    gcTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: false,
-  });
 
   const wishlistMutation = useMutation({
     mutationFn: (shouldSave: boolean) => setWishlistProduct(product.id, shouldSave),
@@ -63,12 +55,10 @@ export default function ProductCardActions({ product }: Props) {
     ]),
   });
 
-  const isSaved = wishlistIds.includes(product.id);
   const availableVariants = product.variants.filter((variant) => variant.stock > 0);
 
   function handleWishlist() {
-    if (wishlistLoading || wishlistMutation.isPending) return;
-    if (wishlistIds === undefined) return;
+    if (wishlistMutation.isPending) return;
     // Customers must sign in before a wishlist can be persisted.
     const shouldSave = !isSaved;
     wishlistMutation.mutate(shouldSave, {
@@ -102,7 +92,7 @@ export default function ProductCardActions({ product }: Props) {
       <button
         type="button"
         onClick={handleWishlist}
-        disabled={wishlistLoading || wishlistMutation.isPending}
+        disabled={wishlistMutation.isPending}
         aria-label={isSaved ? "Remove from wishlist" : "Add to wishlist"}
         aria-pressed={isSaved}
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50"
