@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import { uploadProductImage } from "@/lib/supabase/storage";
 import { Check, Edit3, Plus, RefreshCw, Save, Trash2, X } from "lucide-react";
 
 import {
@@ -12,6 +14,8 @@ import {
 type Props = {
   canManageProducts: boolean;
   canManageCategories: boolean;
+  canReadProducts: boolean;
+  canReadCategories: boolean;
   initialTab?: "products" | "categories";
 };
 
@@ -46,6 +50,8 @@ const labelClass = "mb-1.5 block text-sm font-medium text-gray-700 dark:text-gra
 export default function ProductsManagement({
   canManageProducts,
   canManageCategories,
+  canReadProducts,
+  canReadCategories,
   initialTab = "products",
 }: Props) {
   const [tab, setTab] = useState(initialTab);
@@ -57,6 +63,8 @@ export default function ProductsManagement({
   const [notice, setNotice] = useState("");
   const [editingProduct, setEditingProduct] = useState<string | null>(null);
   const [productDraft, setProductDraft] = useState<ProductDraft>(emptyProduct);
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [editingCategory, setEditingCategory] = useState<string | null>(null);
   const [categoryDraft, setCategoryDraft] = useState({ name: "", slug: "", description: "", image_url: "", is_active: true, sort_order: "0" });
 
@@ -78,6 +86,7 @@ export default function ProductsManagement({
   };
 
   useEffect(() => { void load(); }, []);
+  useEffect(() => () => { if (imagePreview) URL.revokeObjectURL(imagePreview); }, [imagePreview]);
 
   const categoryNames = useMemo(
     () => new Map(categories.map((category) => [category.id, category.name])),
@@ -86,6 +95,7 @@ export default function ProductsManagement({
 
   const startProductEdit = (product: AdminProduct) => {
     setEditingProduct(product.id);
+    setSelectedImage(null); setImagePreview(null);
     setProductDraft({
       name: product.name, slug: product.slug, description: product.description,
       sku: product.sku ?? "", category_id: product.category_id ?? "",
@@ -97,7 +107,7 @@ export default function ProductsManagement({
     setNotice("");
   };
 
-  const resetProduct = () => { setEditingProduct(null); setProductDraft(emptyProduct); };
+  const resetProduct = () => { setEditingProduct(null); setProductDraft(emptyProduct); setSelectedImage(null); setImagePreview(null); };
 
   const saveProduct = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -111,11 +121,12 @@ export default function ProductsManagement({
     }
     setSaving(true); setError(""); setNotice("");
     try {
+      const uploadedImageUrl = selectedImage ? await uploadProductImage(selectedImage) : productDraft.image_url.trim();
       await adminCatalogService.saveProduct({
         name: productDraft.name.trim(), slug: slugify(productDraft.slug),
         description: productDraft.description.trim(), sku: productDraft.sku.trim() || null,
         category_id: productDraft.category_id || null, price, compare_at_price: compare,
-        stock, image_url: productDraft.image_url.trim() || null,
+        stock, image_url: uploadedImageUrl || null,
         is_active: productDraft.is_active, is_featured: productDraft.is_featured,
       }, editingProduct ?? undefined);
       resetProduct(); await load(); setNotice("Product saved successfully.");
@@ -181,7 +192,7 @@ export default function ProductsManagement({
       {notice && <div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>}
       {loading ? <div className="rounded-2xl border border-gray-200 p-10 text-center text-sm text-gray-500 dark:border-gray-800">Loading catalog…</div> : null}
 
-      {!loading && tab === "products" && (
+      {!loading && tab === "products" && (canReadProducts || canManageProducts) && (
         <div className="grid gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(320px,0.8fr)]">
           <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
             <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4 dark:border-gray-800"><h2 className="font-semibold text-gray-900 dark:text-white">Product list</h2><span className="text-xs text-gray-500">{products.length} total</span></div>
@@ -196,14 +207,27 @@ export default function ProductsManagement({
             <div><label className={labelClass} htmlFor="product-category">Category</label><select id="product-category" className={inputClass} value={productDraft.category_id} onChange={(e) => setProductDraft(d => ({...d,category_id:e.target.value}))}><option value="">Uncategorized</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
             <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => setProductDraft(d => ({...d,price:e.target.value}))}/></div><div><label className={labelClass} htmlFor="product-compare">Compare at</label><input id="product-compare" type="number" min="0" step="0.01" className={inputClass} value={productDraft.compare_at_price} onChange={(e) => setProductDraft(d => ({...d,compare_at_price:e.target.value}))}/></div></div>
             <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-stock">Stock *</label><input id="product-stock" type="number" min="0" step="1" required className={inputClass} value={productDraft.stock} onChange={(e) => setProductDraft(d => ({...d,stock:e.target.value}))}/></div><div><label className={labelClass} htmlFor="product-sku">SKU</label><input id="product-sku" className={inputClass} value={productDraft.sku} onChange={(e) => setProductDraft(d => ({...d,sku:e.target.value}))}/></div></div>
-            <div><label className={labelClass} htmlFor="product-image">Image URL</label><input id="product-image" type="url" placeholder="https://…" className={inputClass} value={productDraft.image_url} onChange={(e) => setProductDraft(d => ({...d,image_url:e.target.value}))}/></div>
+            <div className="space-y-3">
+              <div><label className={labelClass} htmlFor="product-image">Image URL</label><input id="product-image" type="url" placeholder="https://…" className={inputClass} value={productDraft.image_url} onChange={(e) => { setSelectedImage(null); setImagePreview(null); setProductDraft(d => ({...d,image_url:e.target.value})); }}/></div>
+              <div><label className={labelClass} htmlFor="product-image-file">Or upload image</label><input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" className={inputClass} onChange={(event) => {
+                const file = event.target.files?.[0] ?? null;
+                if (!file) { setSelectedImage(null); setImagePreview(null); return; }
+                if (!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                  setError("Choose a JPG, PNG, WEBP or GIF image up to 5 MB."); event.target.value = ""; return;
+                }
+                setError(""); setSelectedImage(file); setImagePreview(URL.createObjectURL(file)); setProductDraft(d => ({...d,image_url:""}));
+              }}/><p className="mt-1 text-xs text-gray-500">JPG, PNG, WEBP or GIF · max 5 MB</p></div>
+              {(imagePreview || productDraft.image_url) && <div className="relative h-40 w-full overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700">
+                <Image src={imagePreview || productDraft.image_url} alt="Product image preview" fill unoptimized className="object-contain"/>
+              </div>}
+            </div>
             <div className="flex flex-wrap gap-5 text-sm"><label className="inline-flex items-center gap-2"><input type="checkbox" checked={productDraft.is_active} onChange={(e) => setProductDraft(d => ({...d,is_active:e.target.checked}))}/> Active (visible in store)</label><label className="inline-flex items-center gap-2"><input type="checkbox" checked={productDraft.is_featured} onChange={(e) => setProductDraft(d => ({...d,is_featured:e.target.checked}))}/> Featured</label></div>
             <button disabled={saving} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:opacity-50 dark:bg-white dark:text-gray-900"><Save size={16}/>{saving ? "Saving…" : editingProduct ? "Save changes" : "Create product"}</button>
           </form> : <div className="rounded-2xl border border-dashed border-gray-300 p-6 text-sm text-gray-500 dark:border-gray-700">You have read-only access to products.</div>}
         </div>
       )}
 
-      {!loading && tab === "categories" && (
+      {!loading && tab === "categories" && (canReadCategories || canManageCategories) && (
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
           <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
             <div className="border-b border-gray-100 px-5 py-4 dark:border-gray-800"><h2 className="font-semibold text-gray-900 dark:text-white">Categories</h2></div>

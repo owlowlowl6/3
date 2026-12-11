@@ -33,6 +33,7 @@ type NavItem = {
     pro?: boolean;
     new?: boolean;
     permission?: string;
+    anyPermissions?: string[];
   }[];
 };
 
@@ -42,9 +43,7 @@ const navItems: NavItem[] = [
     name: "Dashboard",
     subItems: [
       { name: "Home", path: "/admin", pro: false },
-      { name: "Products", path: "/products", pro: false, permission: "products.read" },
-      { name: "Categories", path: "/categories", pro: false, permission: "categories.read" },
-      { name: "Upload", path: "/upload", pro: false, permission: "products.manage" },
+      { name: "Catalog", path: "/products", pro: false, anyPermissions: ["products.read", "products.manage", "categories.read", "categories.manage"] },
     ],
   },
   { icon: <CalenderIcon />, name: "Calendar", path: "/calendar" },
@@ -86,7 +85,7 @@ const AppSidebar: React.FC<{ isSuperAdmin: boolean; permissionCodes: string[] }>
     () => navItems.map((item) => ({
       ...item,
       subItems: item.subItems?.filter((subItem) =>
-        isSuperAdmin || !subItem.permission || permissionCodes.includes(subItem.permission),
+        isSuperAdmin || (!subItem.permission && !subItem.anyPermissions) || (!!subItem.permission && permissionCodes.includes(subItem.permission)) || !!subItem.anyPermissions?.some((permission) => permissionCodes.includes(permission)),
       ),
     })).filter((item) => !item.subItems || item.subItems.length > 0),
     [isSuperAdmin, permissionCodes],
