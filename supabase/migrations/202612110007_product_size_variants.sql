@@ -88,8 +88,14 @@ security definer
 set search_path = ''
 as $function$
 declare
-  v_product_id uuid := coalesce(new.product_id, old.product_id);
+  v_product_id uuid;
 begin
+  if tg_op = 'DELETE' then
+    v_product_id := old.product_id;
+  else
+    v_product_id := new.product_id;
+  end if;
+
   update ecommerce.products p
   set stock = coalesce((
     select sum(pv.stock)::integer
@@ -97,7 +103,10 @@ begin
     where pv.product_id = v_product_id and pv.is_active = true
   ), 0)
   where p.id = v_product_id;
-  return coalesce(new, old);
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+  return new;
 end;
 $function$;
 
@@ -225,6 +234,7 @@ begin
 end;
 $function$;
 
+revoke all on function ecommerce.sync_product_stock_from_variants() from public, anon, authenticated;
 revoke all on function ecommerce.create_customer_order(jsonb, jsonb) from public, anon;
 grant execute on function ecommerce.create_customer_order(jsonb, jsonb) to authenticated;
 
