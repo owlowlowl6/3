@@ -68,7 +68,7 @@ export default function CategoryFilter({ selectedCategory }: Props) {
       <Link
         href="/#collection"
         aria-current={!selectedCategory ? "page" : undefined}
-        data-category-chip className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-black/15 bg-[#f5f2ec]/95 text-[#191916] shadow-md backdrop-blur-xl" : "border-white/75 bg-[#f5f2ec]/85 text-[#292923] shadow-sm backdrop-blur-xl hover:border-white hover:bg-white"}`}
+        data-category-chip className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-white/70 bg-white/20 text-white shadow-md backdrop-blur-lg" : "border-white/35 bg-black/25 text-white shadow-sm backdrop-blur-lg hover:border-white/65 hover:bg-white/15"}`}
       >
         All pieces
       </Link>
@@ -78,7 +78,7 @@ export default function CategoryFilter({ selectedCategory }: Props) {
           data-category-chip
           href={`/?category=${encodeURIComponent(item.slug)}#collection`}
           aria-current={selectedCategory === item.slug ? "page" : undefined}
-          className={`rounded-full border px-4 py-2 text-sm transition ${selectedCategory === item.slug ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}
+          className={`rounded-full border px-4 py-2 text-sm transition ${selectedCategory === item.slug ? "border-white/70 bg-white/20 text-white shadow-md backdrop-blur-lg" : "border-white/35 bg-black/25 text-white shadow-sm backdrop-blur-lg hover:border-white/65 hover:bg-white/15"}`}
         >
           {item.name}
         </Link>
