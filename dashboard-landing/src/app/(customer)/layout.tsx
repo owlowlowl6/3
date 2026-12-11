@@ -47,18 +47,14 @@ export default async function CustomerLayout({
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-5xl">
-        <nav
-          aria-label="Customer navigation"
-          className="mb-8 flex items-center justify-between border-b border-border pb-4"
-        >
-          <span className="text-sm font-semibold">Customer account</span>
+        <div className="mb-6">
           <Link
-            href="/tickets"
-            className="rounded-lg px-3 py-2 text-sm font-medium text-brand-600 transition-colors hover:bg-muted hover:text-brand-700"
+            href="/"
+            className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            My tickets
+            Back to store
           </Link>
-        </nav>
+        </div>
         {children}
       </div>
     </main>
