@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   description: "Signin",
 };
 
-export default function SignIn() {
-  return <SignInForm />;
+type SignInPageProps = {
+  searchParams: Promise<{ next?: string }>;
+};
+
+export default async function SignIn({ searchParams }: SignInPageProps) {
+  const { next } = await searchParams;
+  const nextPath = next?.startsWith("/") && !next.startsWith("//") ? next : undefined;
+  return <SignInForm nextPath={nextPath} />;
 }
