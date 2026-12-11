@@ -4,12 +4,11 @@ import { useRef } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { createClient } from "@/lib/supabase/client";
 import type { StorefrontCategory } from "@/features/storefront/api/storefront.service";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 type Props = {
   selectedCategory?: string;
@@ -69,11 +68,11 @@ export default function CategoryFilter({ selectedCategory }: Props) {
       <Link
         href="/#collection"
         aria-current={!selectedCategory ? "page" : undefined}
-        data-category-chip className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}
+        data-category-chip className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-black/15 bg-[#f5f2ec]/95 text-[#191916] shadow-md backdrop-blur-xl" : "border-white/75 bg-[#f5f2ec]/85 text-[#292923] shadow-sm backdrop-blur-xl hover:border-white hover:bg-white"}`}
       >
         All pieces
       </Link>
-      {isPending ? <span className="px-3 py-2 text-xs text-white/60">Loading categories…</span> : isError ? <span role="alert" className="px-3 py-2 text-xs text-amber-200">Categories unavailable</span> : categories.map((item) => (
+      {isPending ? <span className="px-3 py-2 text-xs text-white">Loading categories…</span> : isError ? <span role="alert" className="px-3 py-2 text-xs text-amber-100">Categories unavailable</span> : categories.map((item) => (
         <Link
           key={item.id}
           data-category-chip
