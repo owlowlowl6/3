@@ -28,8 +28,8 @@ type CartContextValue = {
   subtotal: number;
   isHydrated: boolean;
   addItem: (item: Omit<CartItem, "quantity">) => AddItemResult;
-  setQuantity: (productId: string, quantity: number) => void;
-  removeItem: (productId: string) => void;
+  setQuantity: (variantId: string, quantity: number) => void;
+  removeItem: (variantId: string) => void;
   clearCart: () => void;
 };
 
@@ -50,7 +50,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
             (item): item is CartItem =>
               item !== null &&
               typeof item === "object" &&
-              typeof item.productId === "string" &&
+              typeof item.productId === "string" &&\n              typeof item.variantId === "string" &&\n              typeof item.size === "string" &&
               typeof item.slug === "string" &&
               typeof item.name === "string" &&
               Number.isFinite(item.price) &&
@@ -82,13 +82,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       return { success: false, message: "This product is out of stock." };
     }
 
-    const existing = items.find((item) => item.productId === product.productId);
+    const existing = items.find((item) => item.variantId === product.variantId);
     if (existing && existing.quantity >= product.stock) {
       return { success: false, message: "You have reached the available stock for this product." };
     }
 
     setItems((current) => {
-      const found = current.find((item) => item.productId === product.productId);
+      const found = current.find((item) => item.variantId === product.variantId);
       if (found) {
         return current.map((item) =>
           item.productId === product.productId
@@ -102,7 +102,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return { success: true };
   }, [items]);
 
-  const setQuantity = useCallback((productId: string, quantity: number) => {
+  const setQuantity = useCallback((variantId: string, quantity: number) => {
     if (!Number.isInteger(quantity) || quantity < 1) return;
     setItems((current) =>
       current.map((item) =>
