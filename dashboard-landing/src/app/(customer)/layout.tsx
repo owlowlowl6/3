@@ -57,13 +57,6 @@ export default async function CustomerLayout({
         </div>
       </div>
       <div className="w-full">
-          <Link
-            href="/"
-            className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            Back to store
-          </Link>
-        </div>
         {children}
       </div>
     </main>
