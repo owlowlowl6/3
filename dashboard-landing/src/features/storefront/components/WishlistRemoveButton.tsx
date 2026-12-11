@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Heart } from "lucide-react";
-import { setWishlistProduct } from "../api/wishlist.service";
+import { setWishlistProduct, type WishlistProduct } from "../api/wishlist.service";
 
 export default function WishlistRemoveButton({ productId }: { productId: string }) {
   const queryClient = useQueryClient();
@@ -11,7 +11,7 @@ export default function WishlistRemoveButton({ productId }: { productId: string 
     onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: ["storefront", "wishlist-products"] });
       const previous = queryClient.getQueryData(["storefront", "wishlist-products"]);
-      queryClient.setQueryData<any[]>(["storefront", "wishlist-products"], (items = []) =>
+      queryClient.setQueryData<WishlistProduct[]>(["storefront", "wishlist-products"], (items = []) =>
         items.filter((item) => item.id !== productId),
       );
       queryClient.setQueryData<string[]>(["storefront", "wishlist"], (ids = []) =>
