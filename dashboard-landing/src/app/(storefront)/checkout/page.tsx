@@ -26,8 +26,8 @@ export default async function CheckoutPage() {
   return (
     <main className="min-h-[100svh] w-full px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="mx-auto max-w-6xl">
-        <Link href="/cart" className="text-sm text-neutral-500 transition hover:text-neutral-900">← Back to cart</Link>
-        <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">Almost yours</p>
+        <Link href="/cart" className="text-lg font-bold text-white transition hover:text-neutral-400">← Back to cart</Link>
+        <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-100">Almost yours</p>
         <h1 className="mt-2 text-4xl font-medium tracking-tight">Checkout</h1>
         <CheckoutForm initialName={profile?.full_name ?? user.user_metadata?.full_name ?? ""} initialEmail={profile?.email ?? user.email ?? ""} />
       </div>
