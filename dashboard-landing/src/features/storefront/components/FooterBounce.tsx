@@ -15,82 +15,68 @@ export default function FooterBounce({ children, className }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const motionRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
-    const media = gsap.matchMedia();
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const section = sectionRef.current;
-      const motionLayer = motionRef.current;
-      if (!section || !motionLayer) return;
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const section = sectionRef.current;
+        const motionLayer = motionRef.current;
+        if (!section || !motionLayer) return;
 
-      // Only move the wrapper. Keep the glass panel's opacity and
-      // backdrop-filter untouched so its blur is present from first paint.
-      gsap.set(motionLayer, { y: -42, force3D: true });
-
-      const bounceIn = gsap.timeline({
-        paused: true,
-        onComplete: () => {
-          gsap.set(motionLayer, { clearProps: "transform,willChange" });
-        },
-      });
-
-      bounceIn
-        .to(motionLayer, {
-          y: 0,
-          duration: 0.78,
-          ease: "back.out(1.35)",
-        })
-        .to(motionLayer, {
-          y: -8,
-          duration: 0.16,
-          ease: "power2.out",
-        })
-        .to(motionLayer, {
-          y: 3,
-          duration: 0.18,
-          ease: "power2.inOut",
-        })
-        .to(motionLayer, {
-          y: -1,
-          duration: 0.14,
-          ease: "power2.out",
-        })
-        .to(motionLayer, {
-          y: 0,
-          duration: 0.2,
-          ease: "power2.inOut",
+        // Keep the glass panel fully painted; only its position and scale animate.
+        gsap.set(motionLayer, {
+          y: 132,
+          scale: 0.97,
+          transformOrigin: "center bottom",
+          force3D: true,
         });
 
-      let hasPlayed = false;
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const isClearlyVisible = entries.some(
-            (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.25,
-          );
+        const springIn = gsap.to(motionLayer, {
+          y: 0,
+          scale: 1,
+          duration: 1.5,
+          ease: "elastic.out(1, 0.48)",
+          paused: true,
+          onComplete: () => {
+            gsap.set(motionLayer, {
+              clearProps: "transform,willChange",
+            });
+          },
+        });
 
-          if (!isClearlyVisible || hasPlayed) return;
+        let hasPlayed = false;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const enteredViewport = entries.some(
+              (entry) => entry.isIntersecting,
+            );
 
-          hasPlayed = true;
+            if (!enteredViewport || hasPlayed) return;
+
+            hasPlayed = true;
+            observer.disconnect();
+            springIn.play(0);
+          },
+          {
+            root: null,
+            rootMargin: "0px",
+            threshold: 0,
+          },
+        );
+
+        observer.observe(section);
+
+        return () => {
           observer.disconnect();
-          bounceIn.play(0);
-        },
-        {
-          root: null,
-          rootMargin: "0px",
-          threshold: [0, 0.25, 0.4],
-        },
-      );
+          springIn.kill();
+        };
+      });
 
-      observer.observe(section);
-
-      return () => {
-        observer.disconnect();
-        bounceIn.kill();
-      };
-    });
-
-    return () => media.revert();
-  }, { scope: sectionRef });
+      return () => media.revert();
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <footer ref={sectionRef} className={className}>
