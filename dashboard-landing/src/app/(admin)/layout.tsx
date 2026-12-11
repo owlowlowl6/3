@@ -35,5 +35,30 @@ export default async function AdminLayout({
     redirect("/tickets");
   }
 
-  return <AdminLayoutClient>{children}</AdminLayoutClient>;
+  if (role === "super_admin") {
+    return (
+      <AdminLayoutClient isSuperAdmin permissionCodes={[]}>
+        {children}
+      </AdminLayoutClient>
+    );
+  }
+
+  const { data: assignedPermissions, error: permissionsError } = await supabase
+    .schema("ecommerce")
+    .from("role_permissions")
+    .select("permission_code")
+    .eq("role_code", role!);
+
+  const permissionCodes = permissionsError
+    ? []
+    : (assignedPermissions ?? []).map((item) => item.permission_code);
+
+  return (
+    <AdminLayoutClient
+      isSuperAdmin={false}
+      permissionCodes={permissionCodes}
+    >
+      {children}
+    </AdminLayoutClient>
+  );
 }
