@@ -1,9 +1,15 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { createClient } from "@/lib/supabase/client";
 import type { StorefrontCategory } from "@/features/storefront/api/storefront.service";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type Props = {
   selectedCategory?: string;
@@ -32,12 +38,37 @@ export default function CategoryFilter({ selectedCategory }: Props) {
     refetchOnWindowFocus: false,
   });
 
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const chips = navRef.current?.querySelectorAll("[data-category-chip]");
+      if (!chips?.length) return;
+      gsap.fromTo(
+        chips,
+        { autoAlpha: 0, y: 18 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: navRef.current,
+            start: "top 94%",
+            once: true,
+          },
+        },
+      );
+    });
+    return () => media.revert();
+  }, { scope: navRef });
+
   return (
-    <nav className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
+    <nav ref={navRef} className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
       <Link
         href="/#collection"
         aria-current={!selectedCategory ? "page" : undefined}
-        className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}
+        data-category-chip className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}
       >
         All pieces
       </Link>
