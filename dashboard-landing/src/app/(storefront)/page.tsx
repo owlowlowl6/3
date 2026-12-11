@@ -89,10 +89,9 @@ export default async function StorefrontPage({
       <section id="collection" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">Curated for you</p>
-            <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">The collection</h2>
+            <h2 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl text-white">The collection</h2>
           </div>
-          <p className="max-w-sm text-sm leading-6 text-neutral-500">Discover versatile favourites and new-season essentials.</p>
+          
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
