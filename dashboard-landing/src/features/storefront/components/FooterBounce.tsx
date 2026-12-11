@@ -41,19 +41,29 @@ export default function FooterBounce({ children, className }: Props) {
       bounceIn
         .to(panel, {
           autoAlpha: 1,
-          y: 10,
+          y: 0,
           scale: 1,
-          duration: 0.78,
+          duration: 0.72,
           ease: "power3.out",
         })
         .to(panel, {
-          y: -5,
-          duration: 0.2,
+          y: -12,
+          duration: 0.18,
+          ease: "power2.out",
+        })
+        .to(panel, {
+          y: 5,
+          duration: 0.16,
+          ease: "power2.in",
+        })
+        .to(panel, {
+          y: -3,
+          duration: 0.13,
           ease: "power2.out",
         })
         .to(panel, {
           y: 0,
-          duration: 0.28,
+          duration: 0.2,
           ease: "power2.inOut",
         });
 
