@@ -26,6 +26,7 @@ type NavItem = {
   name: string;
   icon: React.ReactNode;
   path?: string;
+  superAdminOnly?: boolean;
   subItems?: {
     name: string;
     path: string;
@@ -96,6 +97,12 @@ const navItems: NavItem[] = [
 
 const othersItems: NavItem[] = [
   {
+    icon: <PlugInIcon />,
+    name: "Access Control",
+    path: "/admin/access",
+    superAdminOnly: true,
+  },
+  {
     icon: <UserCircleIcon />,
     name: "Profile",
     path: "/profile",
@@ -113,6 +120,11 @@ const AppSidebar: React.FC<{
 }> = ({ isSuperAdmin, permissionCodes }) => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
   const pathname = usePathname();
+
+  const visibleOthersItems = useMemo(
+    () => othersItems.filter((item) => !item.superAdminOnly || isSuperAdmin),
+    [isSuperAdmin],
+  );
 
   const visibleNavItems = useMemo(
     () =>
@@ -272,7 +284,7 @@ const AppSidebar: React.FC<{
     // Check if the current path matches any submenu item
     let submenuMatched = false;
     ["main", "others"].forEach((menuType) => {
-      const items = menuType === "main" ? visibleNavItems : othersItems;
+      const items = menuType === "main" ? visibleNavItems : visibleOthersItems;
       items.forEach((nav, index) => {
         if (nav.subItems) {
           nav.subItems.forEach((subItem) => {
@@ -294,7 +306,7 @@ const AppSidebar: React.FC<{
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setOpenSubmenu(null);
     }
-  }, [pathname, isActive, visibleNavItems]);
+  }, [pathname, isActive, visibleNavItems, visibleOthersItems]);
 
   useEffect(() => {
     // Set the height of the submenu items when the submenu is opened
@@ -392,7 +404,7 @@ const AppSidebar: React.FC<{
                   <HorizontaLDots />
                 )}
               </h2>
-              {renderMenuItems(othersItems, "others")}
+              {renderMenuItems(visibleOthersItems, "others")}
             </div>
           </div>
         </nav>
