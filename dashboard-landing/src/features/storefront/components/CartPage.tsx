@@ -25,7 +25,7 @@ export default function CartPage() {
 
   return (
     <main
-      className="min-h-screen px-5 py-10 text-white sm:px-8 sm:py-16"
+      className="min-h-screen w-full min-w-0 overflow-x-clip px-3 py-8 text-white sm:px-8 sm:py-16"
       style={{
         backgroundImage: `url(${pageBackground.src})`,
         backgroundSize: "cover",
@@ -33,7 +33,7 @@ export default function CartPage() {
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto w-full min-w-0 max-w-6xl">
         <Link
           href="/"
           className="text-lg font-bold text-white transition hover:text-white/70 h-fit rounded-3xl border border-white/20 bg-black/30 p-3 shadow-sm backdrop-blur-sm"
@@ -66,16 +66,16 @@ export default function CartPage() {
             </Link>
           </section>
         ) : (
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
+          <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
             <section className="divide-y divide-white/20 border-y border-white/20">
               {items.map((item) => (
                 <article
                   key={item.variantId}
-                  className="flex gap-4 py-5 sm:gap-6"
+                  className="flex min-w-0 flex-col gap-3 py-5 sm:flex-row sm:gap-6"
                 >
                   <Link
                     href={`/products/${item.slug}`}
-                    className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-xl bg-white/10 sm:w-32"
+                    className="relative aspect-[4/3] max-h-56 w-full shrink-0 overflow-hidden rounded-xl bg-white/10 sm:aspect-[4/5] sm:max-h-none sm:w-32"
                   >
                     {item.imageUrl ? (
                       <Image
@@ -91,7 +91,7 @@ export default function CartPage() {
                     )}
                   </Link>
 
-                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 sm:flex-row sm:items-center h-fit rounded-2xl border border-white/20 bg-black/20 p-6 shadow-sm backdrop-blur-sm  ">
+                  <div className="flex min-w-0 w-full flex-1 flex-col justify-between gap-4 rounded-2xl border border-white/20 bg-black/20 p-4 shadow-sm backdrop-blur-sm sm:p-5 md:flex-row md:items-center">
                     <div className="min-w-0">
                       <Link
                         href={`/products/${item.slug}`}
@@ -108,7 +108,7 @@ export default function CartPage() {
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 sm:justify-end">
+                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 sm:justify-end">
                       <div className="inline-flex items-center rounded-full border border-white/40">
                         <button
                           type="button"
@@ -137,7 +137,7 @@ export default function CartPage() {
                         </button>
                       </div>
 
-                      <span className="w-20 text-right text-sm font-medium tabular-nums text-white">
+                      <span className="min-w-0 flex-1 text-right text-sm font-medium tabular-nums text-white sm:flex-none sm:w-20">
                         {currency.format(item.price * item.quantity)}
                       </span>
 
@@ -155,7 +155,7 @@ export default function CartPage() {
               ))}
             </section>
 
-            <aside className="h-fit rounded-2xl border border-white/20 bg-black/40 p-6 shadow-sm backdrop-blur-sm">
+            <aside className="h-fit min-w-0 rounded-2xl border border-white/20 bg-black/40 p-5 shadow-sm backdrop-blur-sm sm:p-6">
               <h2 className="text-lg font-medium text-white">Order summary</h2>
 
               <div className="mt-6 flex justify-between text-sm text-white">
