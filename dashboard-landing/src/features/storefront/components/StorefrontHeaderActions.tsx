@@ -27,17 +27,22 @@ export default function StorefrontHeaderActions({
     setIsSigningOut(true);
     setError(null);
 
-    const supabase = createClient();
-    const { error: signOutError } = await supabase.auth.signOut();
+    try {
+      const supabase = createClient();
+      const { error: signOutError } = await supabase.auth.signOut();
 
-    if (signOutError) {
+      if (signOutError) {
+        setError("Sign out failed. Please try again.");
+        setIsSigningOut(false);
+        return;
+      }
+
+      router.replace("/signin");
+      router.refresh();
+    } catch {
       setError("Sign out failed. Please try again.");
       setIsSigningOut(false);
-      return;
     }
-
-    router.replace("/signin");
-    router.refresh();
   }
 
   return (
@@ -71,7 +76,7 @@ export default function StorefrontHeaderActions({
       )}
 
       {error && (
-        <span role="alert" className="sr-only">
+        <span role="alert" className="text-xs text-white" aria-live="polite">
           {error}
         </span>
       )}
