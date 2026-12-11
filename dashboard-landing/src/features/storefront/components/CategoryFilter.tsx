@@ -30,6 +30,7 @@ async function fetchStorefrontCategories(): Promise<StorefrontCategory[]> {
 }
 
 export default function CategoryFilter({ selectedCategory }: Props) {
+  const navRef = useRef<HTMLElement>(null);
   const { data: categories = [], isPending, isError } = useQuery({
     queryKey: ["storefront", "categories"],
     queryFn: fetchStorefrontCategories,
@@ -75,6 +76,7 @@ export default function CategoryFilter({ selectedCategory }: Props) {
       {isPending ? <span className="px-3 py-2 text-xs text-white/60">Loading categories…</span> : isError ? <span role="alert" className="px-3 py-2 text-xs text-amber-200">Categories unavailable</span> : categories.map((item) => (
         <Link
           key={item.id}
+          data-category-chip
           href={`/?category=${encodeURIComponent(item.slug)}#collection`}
           aria-current={selectedCategory === item.slug ? "page" : undefined}
           className={`rounded-full border px-4 py-2 text-sm transition ${selectedCategory === item.slug ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}
