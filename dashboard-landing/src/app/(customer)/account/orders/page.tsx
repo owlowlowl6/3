@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Package } from "lucide-react";
 import { getCustomerOrders } from "@/features/orders/api/customer-orders.server";
+import pageBackground from "@/features/storefront/assets/bg.jpg";
 
 export const metadata: Metadata = { title: "My orders | ShZ" };
 
@@ -21,7 +22,7 @@ const statusClass: Record<string, string> = {
 export default async function CustomerOrdersPage() {
   const orders = await getCustomerOrders();
   return (
-    <section className="space-y-6">
+    <section className="relative isolate space-y-6 rounded-3xl p-4 sm:p-6" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.84), rgba(247,245,241,.92)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div>
         <p className="text-sm font-medium text-brand-600">Your account</p>
         <h1 className="mt-1 text-3xl font-semibold">My orders</h1>
