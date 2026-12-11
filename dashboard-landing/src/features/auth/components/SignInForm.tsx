@@ -47,8 +47,8 @@ export default function SignInForm() {
   } = useForm<SignInSchema>({
     resolver: zodResolver(signInSchema),
     defaultValues: {
-      email: "admin@admin.com",
-      password: "12345678",
+      email: "",
+      password: "",
     },
   });
 
@@ -65,11 +65,23 @@ export default function SignInForm() {
     loginMutation.mutate(data, {
       onSuccess: async () => {
         try {
-          const isAdmin = await authService.isAdmin();
-          router.replace(isAdmin ? "/admin" : "/tickets");
+          const access = await authService.getUserAccess();
+
+          if (access.kind === "admin") {
+            router.replace("/admin");
+            return;
+          }
+
+          if (access.kind === "customer") {
+            router.replace("/tickets");
+            return;
+          }
+
+          await authService.logout();
+          setAuthError("This account is not authorized to access this application.");
         } catch {
-          // Fail closed: users without confirmed admin membership go to the customer area.
-          router.replace("/tickets");
+          await authService.logout();
+          setAuthError("We couldn't verify your account access. Please try again.");
         }
       },
 
@@ -258,17 +270,9 @@ export default function SignInForm() {
               </div>
             </motion.form>
 
-            <motion.div variants={itemVariants} className="mt-5">
-              <p className="text-sm font-normal text-center text-gray-700 dark:text-gray-400 sm:text-start">
-                Don&apos;t have an account? {""}
-                <Link
-                  href="/signup"
-                  className="text-brand-500 hover:text-brand-600 dark:text-brand-400"
-                >
-                  Sign Up
-                </Link>
-              </p>
-            </motion.div>
+            <p className="mt-5 text-center text-xs text-gray-500 dark:text-gray-400">
+              Access is available only to approved demo accounts.
+            </p>
           </div>
         </div>
       </div>
