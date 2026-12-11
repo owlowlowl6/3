@@ -131,7 +131,8 @@ async function fetchCategoryProducts(categorySlug?: string): Promise<CollectionP
   })) as CollectionProduct[];
 }
 
-export default function CollectionBrowser({ categorySlug }: Props) {\n  const gridRef = useRef<HTMLDivElement>(null);
+export default function CollectionBrowser({ categorySlug }: Props) {
+  const gridRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<SortOption>("featured");
   const [minimumPrice, setMinimumPrice] = useState("");
