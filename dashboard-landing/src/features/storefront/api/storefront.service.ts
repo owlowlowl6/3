@@ -46,7 +46,7 @@ export type StorefrontCategory = {
   image_url: string | null;
 };
 
-export type StorefrontProductVariant = {\n  id: string;\n  size: string;\n  sku: string | null;\n  price: number;\n  compare_at_price: number | null;\n  stock: number;\n};\n\nexport type StorefrontProductVariant = {
+export type StorefrontProductVariant = {
   id: string;
   size: string;
   sku: string | null;
