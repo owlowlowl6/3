@@ -25,7 +25,7 @@ export async function getEcommerceOrders(): Promise<EcommerceOrder[]> {
       supabase.schema("ecommerce").from("customer_profiles")
         .select("id, full_name, email, phone").in("id", customerIds),
       supabase.schema("ecommerce").from("order_items")
-        .select("id, order_id, product_id, product_name, sku, quantity, unit_price, line_total")
+        .select("id, order_id, product_id, product_name, product_size, sku, quantity, unit_price, line_total")
         .in("order_id", orderIds)
         .order("created_at", { ascending: true }),
     ]);
