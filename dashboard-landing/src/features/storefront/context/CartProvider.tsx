@@ -1,17 +1,11 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type CartItem = {
   productId: string;
+  variantId: string;
+  size: string;
   slug: string;
   name: string;
   price: number;
@@ -21,7 +15,6 @@ export type CartItem = {
 };
 
 type AddItemResult = { success: true } | { success: false; message: string };
-
 type CartContextValue = {
   items: CartItem[];
   itemCount: number;
@@ -46,22 +39,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (stored) {
         const parsed: unknown = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          const validItems = parsed.filter(
-            (item): item is CartItem =>
-              item !== null &&
-              typeof item === "object" &&
-              typeof item.productId === "string" &&\n              typeof item.variantId === "string" &&\n              typeof item.size === "string" &&
-              typeof item.slug === "string" &&
-              typeof item.name === "string" &&
-              Number.isFinite(item.price) &&
-              Number.isInteger(item.stock) &&
-              item.stock >= 0 &&
-              (item.imageUrl === null || typeof item.imageUrl === "string") &&
-              Number.isInteger(item.quantity) &&
-              item.quantity > 0 &&
-              item.quantity <= item.stock,
-          );
-          setItems(validItems);
+          setItems(parsed.filter((item): item is CartItem =>
+            item !== null && typeof item === "object" &&
+            typeof item.productId === "string" &&
+            typeof item.variantId === "string" &&
+            typeof item.size === "string" &&
+            typeof item.slug === "string" &&
+            typeof item.name === "string" &&
+            Number.isFinite(item.price) &&
+            Number.isInteger(item.stock) && item.stock >= 0 &&
+            (item.imageUrl === null || typeof item.imageUrl === "string") &&
+            Number.isInteger(item.quantity) && item.quantity > 0 &&
+            item.quantity <= item.stock
+          ));
         }
       }
     } catch {
@@ -72,62 +62,42 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (isHydrated) {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    }
+    if (isHydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, isHydrated]);
 
   const addItem = useCallback((product: Omit<CartItem, "quantity">): AddItemResult => {
-    if (product.stock < 1) {
-      return { success: false, message: "This product is out of stock." };
-    }
-
+    if (product.stock < 1) return { success: false, message: "This size is out of stock." };
     const existing = items.find((item) => item.variantId === product.variantId);
     if (existing && existing.quantity >= product.stock) {
-      return { success: false, message: "You have reached the available stock for this product." };
+      return { success: false, message: "You have reached the available stock for this size." };
     }
-
     setItems((current) => {
       const found = current.find((item) => item.variantId === product.variantId);
-      if (found) {
-        return current.map((item) =>
-          item.productId === product.productId
-            ? { ...item, stock: product.stock, quantity: Math.min(item.quantity + 1, product.stock) }
-            : item,
-        );
-      }
+      if (found) return current.map((item) => item.variantId === product.variantId
+        ? { ...item, stock: product.stock, price: product.price, quantity: Math.min(item.quantity + 1, product.stock) }
+        : item);
       return [...current, { ...product, quantity: 1 }];
     });
-
     return { success: true };
   }, [items]);
 
   const setQuantity = useCallback((variantId: string, quantity: number) => {
     if (!Number.isInteger(quantity) || quantity < 1) return;
-    setItems((current) =>
-      current.map((item) =>
-        item.productId === productId
-          ? { ...item, quantity: Math.min(quantity, item.stock) }
-          : item,
-      ),
-    );
+    setItems((current) => current.map((item) => item.variantId === variantId
+      ? { ...item, quantity: Math.min(quantity, item.stock) }
+      : item));
   }, []);
 
-  const removeItem = useCallback((productId: string) => {
-    setItems((current) => current.filter((item) => item.productId !== productId));
+  const removeItem = useCallback((variantId: string) => {
+    setItems((current) => current.filter((item) => item.variantId !== variantId));
   }, []);
-
   const clearCart = useCallback(() => setItems([]), []);
 
   const value = useMemo<CartContextValue>(() => ({
     items,
     itemCount: items.reduce((total, item) => total + item.quantity, 0),
     subtotal: items.reduce((total, item) => total + item.price * item.quantity, 0),
-    isHydrated,
-    addItem,
-    setQuantity,
-    removeItem,
-    clearCart,
+    isHydrated, addItem, setQuantity, removeItem, clearCart,
   }), [items, isHydrated, addItem, setQuantity, removeItem, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
