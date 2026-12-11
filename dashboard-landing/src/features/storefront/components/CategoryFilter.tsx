@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Link from "next/link";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { fetchCategoryProducts } from "@/features/storefront/components/CollectionBrowser";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { createClient } from "@/lib/supabase/client";
@@ -30,11 +31,20 @@ async function fetchStorefrontCategories(): Promise<StorefrontCategory[]> {
 
 export default function CategoryFilter({ selectedCategory }: Props) {
   const navRef = useRef<HTMLElement>(null);
+  const queryClient = useQueryClient();
+  const prefetchCategory = (slug?: string) => {
+    void queryClient.prefetchQuery({
+      queryKey: ["storefront", "catalog", slug || "all"],
+      queryFn: () => fetchCategoryProducts(slug),
+      staleTime: 10 * 60 * 1000,
+      gcTime: 60 * 60 * 1000,
+    });
+  };
   const { data: categories = [], isPending, isError } = useQuery({
     queryKey: ["storefront", "categories"],
     queryFn: fetchStorefrontCategories,
-    staleTime: 5 * 60 * 1000,
-    gcTime: 30 * 60 * 1000,
+    staleTime: 10 * 60 * 1000,
+    gcTime: 60 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
 
@@ -67,6 +77,8 @@ export default function CategoryFilter({ selectedCategory }: Props) {
     <nav ref={navRef} className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
       <Link
         href="/#collection"
+        onMouseEnter={() => prefetchCategory()}
+        onFocus={() => prefetchCategory()}
         aria-current={!selectedCategory ? "page" : undefined}
         data-category-chip className={`rounded-full border px-4 py-2 text-sm transition ${!selectedCategory ? "border-white/70 bg-white/20 text-white shadow-md backdrop-blur-lg" : "border-white/35 bg-black/25 text-white shadow-sm backdrop-blur-lg hover:border-white/65 hover:bg-white/15"}`}
       >
@@ -77,6 +89,8 @@ export default function CategoryFilter({ selectedCategory }: Props) {
           key={item.id}
           data-category-chip
           href={`/?category=${encodeURIComponent(item.slug)}#collection`}
+          onMouseEnter={() => prefetchCategory(item.slug)}
+          onFocus={() => prefetchCategory(item.slug)}
           aria-current={selectedCategory === item.slug ? "page" : undefined}
           className={`rounded-full border px-4 py-2 text-sm transition ${selectedCategory === item.slug ? "border-white/70 bg-white/20 text-white shadow-md backdrop-blur-lg" : "border-white/35 bg-black/25 text-white shadow-sm backdrop-blur-lg hover:border-white/65 hover:bg-white/15"}`}
         >
