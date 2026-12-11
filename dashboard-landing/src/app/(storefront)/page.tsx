@@ -116,9 +116,12 @@ export default async function StorefrontPage({
                   {product.is_featured && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider">Featured</span>}
                   {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
                 </div>
-                <div className="mt-4 flex items-start justify-between gap-2">
-                  <div><h3 className="font-medium text-white transition group-hover:text-white/75">{product.name}</h3><p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p></div>
-                  <span className="shrink-0 text-sm text-white">{currency.format(Number(product.price))}</span>
+                <div className="mt-3 flex min-h-[104px] items-start justify-between gap-3 rounded-2xl border border-white/40 bg-[#171714]/40 px-3.5 py-3 text-white shadow-lg shadow-black/15 backdrop-blur-lg transition duration-300 group-hover:border-white/60 group-hover:bg-[#171714]/50">
+                  <div className="min-w-0">
+                    <h3 className="font-medium text-white transition group-hover:text-white">{product.name}</h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{currency.format(Number(product.price))}</span>
                 </div>
               </Link>
             ))}
