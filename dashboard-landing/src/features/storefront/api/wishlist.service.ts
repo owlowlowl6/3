@@ -1,5 +1,14 @@
 import { createClient } from "@/lib/supabase/client";
 
+export type WishlistVariant = {
+  id: string;
+  size: string;
+  sku: string | null;
+  price: number;
+  compare_at_price: number | null;
+  stock: number;
+};
+
 export type WishlistProduct = {
   id: string;
   name: string;
@@ -7,6 +16,7 @@ export type WishlistProduct = {
   description: string;
   price: number;
   image_url: string | null;
+  variants: WishlistVariant[];
 };
 
 export async function getWishlistProductIds(): Promise<string[]> {
@@ -56,10 +66,40 @@ export async function getWishlistProducts(): Promise<WishlistProduct[]> {
     .order("created_at", { ascending: false });
   if (error) throw error;
 
-  return (data ?? [])
-    .map((item) => item.products as unknown as (WishlistProduct & { is_active: boolean }) | null)
-    .filter((product): product is WishlistProduct & { is_active: boolean } => Boolean(product?.is_active))
-    .map(({ is_active: _isActive, ...product }) => ({ ...product, price: Number(product.price) }));
+  const products = (data ?? [])
+    .map((item) => item.products as unknown as (Omit<WishlistProduct, "variants"> & { is_active: boolean }) | null)
+    .filter((product): product is Omit<WishlistProduct, "variants"> & { is_active: boolean } => Boolean(product?.is_active));
+
+  if (!products.length) return [];
+
+  const { data: variantRows, error: variantsError } = await supabase
+    .schema("ecommerce")
+    .from("product_variants")
+    .select("id, product_id, size, sku, price, compare_at_price, stock")
+    .in("product_id", products.map((product) => product.id))
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+  if (variantsError) throw variantsError;
+
+  const variantsByProduct = new Map<string, WishlistVariant[]>();
+  for (const variant of variantRows ?? []) {
+    const variants = variantsByProduct.get(variant.product_id) ?? [];
+    variants.push({
+      id: variant.id,
+      size: variant.size,
+      sku: variant.sku,
+      price: Number(variant.price),
+      compare_at_price: variant.compare_at_price === null ? null : Number(variant.compare_at_price),
+      stock: Number(variant.stock),
+    });
+    variantsByProduct.set(variant.product_id, variants);
+  }
+
+  return products.map(({ is_active: _isActive, ...product }) => ({
+    ...product,
+    price: Number(product.price),
+    variants: variantsByProduct.get(product.id) ?? [],
+  }));
 }
 
 export async function setWishlistProduct(productId: string, shouldSave: boolean): Promise<void> {
