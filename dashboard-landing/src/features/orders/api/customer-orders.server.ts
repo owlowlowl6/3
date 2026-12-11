@@ -51,7 +51,7 @@ async function attachItems(orders: OrderRow[]): Promise<CustomerOrder[]> {
   const { data, error } = await supabase
     .schema("ecommerce")
     .from("order_items")
-    .select("id, order_id, product_name, sku, quantity, unit_price, line_total")
+    .select("id, order_id, product_name, product_size, sku, quantity, unit_price, line_total")
     .in("order_id", orders.map((order) => order.id))
     .order("created_at", { ascending: true });
 
