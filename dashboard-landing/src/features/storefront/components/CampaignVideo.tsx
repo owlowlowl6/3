@@ -2,10 +2,9 @@
 
 import { useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 export default function CampaignVideo() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -14,34 +13,36 @@ export default function CampaignVideo() {
   const accentRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    const media = gsap.matchMedia();
+    const mediaQuery = gsap.matchMedia();
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    mediaQuery.add("(prefers-reduced-motion: no-preference)", () => {
       const section = sectionRef.current;
       const mediaLayer = mediaRef.current;
       const words = sloganRef.current?.querySelectorAll<HTMLElement>("[data-word]");
       const accent = accentRef.current;
+
       if (!section || !mediaLayer || !words?.length || !accent) return;
 
-      // Hide the video layer itself until its section actually enters view.
-      gsap.set(mediaLayer, { autoAlpha: 0, scale: 1.035 });
-      gsap.set(words, { autoAlpha: 0, y: 28, filter: "blur(7px)" });
+      // Keep the section's layout stable; only animate its visual layers.
+      gsap.set(mediaLayer, { autoAlpha: 0, scale: 1.04, transformOrigin: "50% 50%" });
+      gsap.set(words, { autoAlpha: 0, y: 30, filter: "blur(8px)" });
       gsap.set(accent, { scaleX: 0, transformOrigin: "left center" });
 
-      const timeline = gsap.timeline({
+      const reveal = gsap.timeline({
         paused: true,
+        defaults: { overwrite: "auto" },
         onComplete: () => {
-          gsap.set([mediaLayer, words], {
+          gsap.set([mediaLayer, words, accent], {
             clearProps: "transform,filter,opacity,visibility",
           });
         },
       });
 
-      timeline
+      reveal
         .to(mediaLayer, {
           autoAlpha: 1,
           scale: 1,
-          duration: 1.35,
+          duration: 1.2,
           ease: "power3.out",
         })
         .to(
@@ -50,36 +51,51 @@ export default function CampaignVideo() {
             autoAlpha: 1,
             y: 0,
             filter: "blur(0px)",
-            duration: 0.8,
-            stagger: 0.14,
+            duration: 0.75,
+            stagger: 0.13,
             ease: "power3.out",
           },
-          "-=0.55",
+          "-=0.45",
         )
         .to(
           accent,
           {
             scaleX: 1,
-            duration: 0.65,
+            duration: 0.6,
             ease: "power2.out",
           },
-          "-=0.35",
+          "-=0.3",
         );
 
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: "top 82%",
-        once: true,
-        onEnter: () => timeline.play(),
-      });
+      let hasPlayed = false;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entered = entries.some(
+            (entry) => entry.isIntersecting && entry.intersectionRatio >= 0.12,
+          );
+
+          if (!entered || hasPlayed) return;
+
+          hasPlayed = true;
+          observer.disconnect();
+          reveal.play(0);
+        },
+        {
+          root: null,
+          rootMargin: "0px 0px -8% 0px",
+          threshold: [0, 0.12, 0.25],
+        },
+      );
+
+      observer.observe(section);
 
       return () => {
-        trigger.kill();
-        timeline.kill();
+        observer.disconnect();
+        reveal.kill();
       };
     });
 
-    return () => media.revert();
+    return () => mediaQuery.revert();
   }, { scope: sectionRef });
 
   return (
