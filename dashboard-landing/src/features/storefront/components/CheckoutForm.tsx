@@ -67,7 +67,7 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
     try {
       const supabase = createClient();
       const { data, error: checkoutError } = await supabase.schema("ecommerce").rpc("create_customer_order", {
-        p_items: items.map((item) => ({ product_id: item.productId, quantity: item.quantity })),
+        p_items: items.map((item) => ({ variant_id: item.variantId, quantity: item.quantity })),
         p_shipping_address: parsed.data,
       });
 
@@ -127,8 +127,8 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
         <h2 className="text-lg font-medium">Order summary</h2>
         <div className="mt-5 space-y-4">
           {items.map((item) => (
-            <div key={item.productId} className="flex justify-between gap-3 text-sm">
-              <span className="min-w-0 text-neutral-600">{item.name} <span className="text-neutral-400">× {item.quantity}</span></span>
+            <div key={item.variantId} className="flex justify-between gap-3 text-sm">
+              <span className="min-w-0 text-neutral-600">{item.name} <span className="text-neutral-400">· {item.size} · × {item.quantity}</span></span>
               <span className="shrink-0 tabular-nums">{currency.format(item.price * item.quantity)}</span>
             </div>
           ))}
