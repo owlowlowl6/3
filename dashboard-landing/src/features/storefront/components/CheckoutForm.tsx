@@ -88,8 +88,8 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
 
   if (!items.length) {
     return (
-      <div className="mt-10 rounded-3xl border border-dashed border-neutral-300 px-6 py-16 text-center">
-        <h2 className="text-xl font-medium">Your cart is empty</h2>
+      <div className="mt-10 rounded-3xl border border-white/25 bg-black/35 px-6 py-16 text-center text-white shadow-sm backdrop-blur-lg">
+        <h2 className="text-xl font-medium text-white">Your cart is empty</h2>
         <a href="/#collection" className="mt-5 inline-flex rounded-full bg-[#191916] px-6 py-3 text-sm text-white">Explore the collection</a>
       </div>
     );
@@ -97,13 +97,13 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
 
   return (
     <div className="mt-7 grid min-w-0 grid-cols-1 gap-5 sm:mt-9 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-      <form onSubmit={submit} className="min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-8">
-        <h2 className="text-xl font-medium">Shipping details</h2>
-        <p className="mt-2 text-sm text-neutral-500">Where should we send your order?</p>
+      <form onSubmit={submit} className="min-w-0 rounded-2xl border border-white/25 bg-black/35 p-4 text-white shadow-lg shadow-black/10 backdrop-blur-lg sm:p-8">
+        <h2 className="text-xl font-medium text-white">Shipping details</h2>
+        <p className="mt-2 text-sm text-white/75">Where should we send your order?</p>
         <div className="mt-7 grid gap-5 sm:grid-cols-2">
           {fields.map((field) => (
             <label key={field.name} className={field.wide ? "sm:col-span-2" : ""}>
-              <span className="mb-2 block text-sm font-medium">{field.label}{field.required && <span className="text-red-600"> *</span>}</span>
+              <span className="mb-2 block text-sm font-medium text-white">{field.label}{field.required && <span className="text-red-600"> *</span>}</span>
               <input
                 name={field.name}
                 value={values[field.name]}
@@ -120,24 +120,24 @@ export default function CheckoutForm({ initialName, initialEmail }: { initialNam
         <button type="submit" disabled={isSubmitting || !items.length} className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-[#191916] px-7 py-4 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-50">
           {isSubmitting ? "Placing order…" : "Place order"}
         </button>
-        <p className="mt-3 text-center text-xs leading-5 text-neutral-500">No payment will be collected in this demo checkout. Your order will be created as unpaid.</p>
+        <p className="mt-3 text-center text-xs leading-5 text-white/75">No payment will be collected in this demo checkout. Your order will be created as unpaid.</p>
       </form>
 
-      <aside className="h-fit min-w-0 rounded-2xl bg-white p-4 shadow-sm sm:p-6">
-        <h2 className="text-lg font-medium">Order summary</h2>
+      <aside className="h-fit min-w-0 rounded-2xl border border-white/25 bg-black/35 p-4 text-white shadow-lg shadow-black/10 backdrop-blur-lg sm:p-6">
+        <h2 className="text-lg font-medium text-white">Order summary</h2>
         <div className="mt-5 space-y-4">
           {items.map((item) => (
             <div key={item.variantId} className="flex min-w-0 flex-wrap justify-between gap-2 text-sm">
-              <span className="min-w-0 flex-1 text-neutral-600">{item.name} <span className="text-neutral-400">· {item.size} · × {item.quantity}</span></span>
+              <span className="min-w-0 flex-1 text-white/85">{item.name} <span className="text-white/60">· {item.size} · × {item.quantity}</span></span>
               <span className="shrink-0 tabular-nums">{currency.format(item.price * item.quantity)}</span>
             </div>
           ))}
         </div>
-        <div className="mt-6 border-t border-neutral-200 pt-5">
+        <div className="mt-6 border-t border-white/20 pt-5">
           <div className="flex justify-between font-semibold"><span>Subtotal</span><span>{currency.format(subtotal)}</span></div>
-          <p className="mt-2 text-xs leading-5 text-neutral-500">Final prices and stock are verified securely when you place the order.</p>
+          <p className="mt-2 text-xs leading-5 text-white/65">Final prices and stock are verified securely when you place the order.</p>
         </div>
-        <p className="mt-5 text-xs text-neutral-500">Signed in as {initialEmail}</p>
+        <p className="mt-5 break-all text-xs text-white/65">Signed in as {initialEmail}</p>
       </aside>
     </div>
   );
