@@ -260,7 +260,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
       </div>
       </GsapReveal>
       {isPending ? (
-        <div className="mt-8 rounded-3xl border border-white/25 bg-white/85 px-6 py-16 text-center text-sm text-white backdrop-blur-xl" role="status">Loading collection…</div>
+        <div className="mt-8 rounded-3xl border border-white/25 px-6 py-16 text-center text-sm text-white backdrop-blur-xl" role="status">Loading collection…</div>
       ) : isError ? (
         <div role="alert" className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">Could not load this collection. Please try again.</div>
       ) : filteredProducts.length ? (
