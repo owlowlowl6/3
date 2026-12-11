@@ -56,7 +56,10 @@ export default function ProductCardActions({ product }: Props) {
     onError: (_error, _shouldSave, context) => {
       if (context?.previous) queryClient.setQueryData(["storefront", "wishlist"], context.previous);
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["storefront", "wishlist"] }),
+    onSettled: () => Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["storefront", "wishlist"] }),
+      queryClient.invalidateQueries({ queryKey: ["storefront", "wishlist-products"] }),
+    ]),
   });
 
   const isSaved = wishlistIds.includes(product.id);
