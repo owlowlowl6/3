@@ -32,7 +32,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
 
   return (
     <main
-      className="min-h-screen w-full px-5 pb-12 pt-6 text-white sm:px-8 sm:pb-16 sm:pt-8"
+      className="min-h-screen w-full min-w-0 overflow-x-clip px-3 pb-10 pt-5 text-white sm:px-8 sm:pb-16 sm:pt-8"
       style={{
         backgroundImage: "url(" + pageBackground.src + ")",
         backgroundSize: "cover",
@@ -40,7 +40,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto w-full min-w-0 max-w-7xl">
         <header className="flex items-center justify-between gap-4">
           <Link href="/" className="text-lg tracking-[0.18em] text-white transition hover:text-white/75 h-fit rounded-4xl border border-white/20 p-3.5 shadow-sm backdrop-blur-sm">
             ShZ Denim
@@ -57,7 +57,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
           </Link>
         </div>
 
-        <div className="mt-7 grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="mt-6 grid min-w-0 grid-cols-1 items-stretch gap-4 sm:mt-7 sm:gap-6 lg:grid-cols-2 lg:gap-8">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/30 bg-[#171714]/20 shadow-2xl shadow-black/20 backdrop-blur-sm lg:aspect-auto lg:h-full lg:min-h-[560px]">
             <Image
               src={product.image_url || fallbackProductImage.src}
@@ -80,11 +80,11 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
             )}
           </div>
 
-          <section className="h-full rounded-[2rem] border border-white/30 bg-[#171714]/35 p-6 text-white shadow-2xl shadow-black/15 backdrop-blur-lg sm:p-8">
+          <section className="h-full min-w-0 rounded-[1.5rem] border border-white/30 bg-[#171714]/35 p-4 text-white shadow-2xl shadow-black/15 backdrop-blur-lg sm:rounded-[2rem] sm:p-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">
               ShZ · The collection
             </p>
-            <h1 className="mt-5 text-3xl font-medium leading-tight tracking-tight sm:text-4xl xl:text-5xl">
+            <h1 className="mt-5 break-words text-3xl font-medium leading-tight tracking-tight sm:text-4xl xl:text-5xl">
               {product.name}
             </h1>
 
