@@ -8,6 +8,7 @@ import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { getStorefrontCatalog } from "@/features/storefront/api/storefront.service";
 import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
+import CollectionBrowser from "@/features/storefront/components/CollectionBrowser";
 import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
@@ -18,12 +19,6 @@ export const metadata: Metadata = {
 type StorefrontPageProps = {
   searchParams: Promise<{ category?: string }>;
 };
-
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-});
 
 export default async function StorefrontPage({
   searchParams,
@@ -107,29 +102,12 @@ export default async function StorefrontPage({
             The collection is temporarily unavailable. Please try again shortly.
           </div>
         ) : products.length ? (
-          <div className="mt-9 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
-            {products.map((product) => (
-              <Link key={product.id} href={`/products/${product.slug}`} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#e8e5df]">
-                  <Image src={product.image_url || fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-[1.04]" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
-                  {product.is_featured && <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider">Featured</span>}
-                  {product.stock <= 0 && <span className="absolute bottom-3 left-3 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">Out of stock</span>}
-                </div>
-                <div className="mt-3 flex min-h-[104px] items-start justify-between gap-3 rounded-2xl border border-white/40 bg-[#171714]/40 px-3.5 py-3 text-white shadow-lg shadow-black/15 backdrop-blur-lg transition duration-300 group-hover:border-white/60 group-hover:bg-[#171714]/50">
-                  <div className="min-w-0">
-                    <h3 className="font-medium text-white transition group-hover:text-white">{product.name}</h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-white/85">{product.description}</p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{currency.format(Number(product.price))}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <CollectionBrowser products={products} />
         ) : (
-          <div className="mt-10 rounded-3xl border border-dashed border-neutral-300 px-6 py-16 text-center">
-            <PackageSearch className="mx-auto text-neutral-400" size={30} />
+          <div className="mt-10 rounded-3xl border border-dashed border-white/35 bg-[#171714]/25 px-6 py-16 text-center text-white backdrop-blur-md">
+            <PackageSearch className="mx-auto text-white/60" size={30} />
             <h3 className="mt-4 text-lg font-medium">{category ? "No pieces in this category yet" : "The collection is on its way"}</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-neutral-500">Products will appear here as soon as they are published from the admin workspace.</p>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/70">Products will appear here as soon as they are published from the admin workspace.</p>
             {category && <Link href="/#collection" className="mt-5 inline-flex items-center gap-2 text-sm underline underline-offset-4">View all products <ArrowRight size={14} /></Link>}
           </div>
         )}
