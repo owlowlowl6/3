@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -83,12 +83,18 @@ const AppSidebar: React.FC<{
   const canAccess = (permission?: string) =>
     isSuperAdmin || !permission || permissionCodes.includes(permission);
 
-  const visibleNavItems = navItems
-    .map((item) => ({
-      ...item,
-      subItems: item.subItems?.filter((subItem) => canAccess(subItem.permission)),
-    }))
-    .filter((item) => !item.subItems || item.subItems.length > 0);
+  const visibleNavItems = useMemo(
+    () =>
+      navItems
+        .map((item) => ({
+          ...item,
+          subItems: item.subItems?.filter((subItem) =>
+            canAccess(subItem.permission),
+          ),
+        }))
+        .filter((item) => !item.subItems || item.subItems.length > 0),
+    [isSuperAdmin, permissionCodes],
+  );
 
 
   const renderMenuItems = (
@@ -255,7 +261,7 @@ const AppSidebar: React.FC<{
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setOpenSubmenu(null);
     }
-  }, [pathname, isActive]);
+  }, [pathname, isActive, visibleNavItems]);
 
   useEffect(() => {
     // Set the height of the submenu items when the submenu is opened
