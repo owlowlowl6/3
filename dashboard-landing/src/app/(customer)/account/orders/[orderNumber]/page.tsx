@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, PackageCheck } from "lucide-react";
 import { getCustomerOrder } from "@/features/orders/api/customer-orders.server";
+import CancelCustomerOrderButton from "@/features/orders/components/CancelCustomerOrderButton";
 
 type Props = { params: Promise<{ orderNumber: string }> };
 export const metadata: Metadata = { title: "Order details | ShZ" };
@@ -60,6 +61,20 @@ export default async function CustomerOrderDetailsPage({ params }: Props) {
         <div className="flex flex-wrap justify-between gap-3"><h2 className="font-semibold">Payment</h2><span className="rounded-full bg-muted px-3 py-1 text-xs font-medium capitalize">{order.payment_status}</span></div>
         <p className="mt-2 text-sm text-muted-foreground">Payment status for this order.</p>
       </div>
+
+      {(order.status === "pending" || order.status === "confirmed") && order.payment_status !== "paid" && order.payment_status !== "refunded" ? (
+        <div className="rounded-2xl border border-red-200 bg-card p-5 sm:p-6 dark:border-red-950">
+          <h2 className="font-semibold">Need to cancel?</h2>
+          <p className="mt-2 mb-4 text-sm text-muted-foreground">You can cancel this order while it is awaiting confirmation or processing has not started. Reserved stock will be returned automatically.</p>
+          <CancelCustomerOrderButton orderNumber={order.order_number} />
+        </div>
+      ) : (order.status === "pending" || order.status === "confirmed") && order.payment_status === "paid" ? (
+        <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+          <h2 className="font-semibold">Need help with this order?</h2>
+          <p className="mt-2 text-sm text-muted-foreground">This order has been paid. Please contact support to discuss cancellation and any applicable refund.</p>
+          <Link href="/tickets" className="mt-4 inline-flex rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-muted">Contact support</Link>
+        </div>
+      ) : null}
       {order.shipping_address && <div className="rounded-2xl border border-border bg-card p-5 sm:p-6"><h2 className="font-semibold">Shipping address</h2><div className="mt-3 text-sm leading-6 text-muted-foreground">{["full_name", "phone", "address_line1", "address_line2", "city", "postal_code", "country"].map((key) => order.shipping_address?.[key] ? <p key={key}>{String(order.shipping_address[key])}</p> : null)}</div></div>}
     </section>
   );
