@@ -30,6 +30,7 @@ export default async function ProductsPage() {
       canManageProducts={!!canManageProducts}
       canReadCategories={!!canReadCategories || !!canManageCategories}
       canManageCategories={!!canManageCategories}
+      initialTab={!canReadProducts && !canManageProducts ? "categories" : "products"}
     />
   );
 }

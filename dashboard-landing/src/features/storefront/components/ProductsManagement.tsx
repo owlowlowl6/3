@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { uploadProductImage } from "@/lib/supabase/storage";
-import { Check, Edit3, Plus, RefreshCw, Save, Trash2, X } from "lucide-react";
+import { Edit3, Plus, RefreshCw, Save, Trash2, X } from "lucide-react";
 
 import {
   adminCatalogService,
@@ -184,8 +184,8 @@ export default function ProductsManagement({
       </div>
 
       <div className="flex gap-2 border-b border-gray-200 dark:border-gray-800">
-        <button type="button" onClick={() => setTab("products")} className={`border-b-2 px-4 py-3 text-sm font-medium ${tab === "products" ? "border-gray-900 text-gray-900 dark:border-white dark:text-white" : "border-transparent text-gray-500"}`}>Products ({products.length})</button>
-        <button type="button" onClick={() => setTab("categories")} className={`border-b-2 px-4 py-3 text-sm font-medium ${tab === "categories" ? "border-gray-900 text-gray-900 dark:border-white dark:text-white" : "border-transparent text-gray-500"}`}>Categories ({categories.length})</button>
+        {(canReadProducts || canManageProducts) && <button type="button" onClick={() => setTab("products")} className={`border-b-2 px-4 py-3 text-sm font-medium ${tab === "products" ? "border-gray-900 text-gray-900 dark:border-white dark:text-white" : "border-transparent text-gray-500"}`}>Products ({products.length})</button>}
+        {(canReadCategories || canManageCategories) && <button type="button" onClick={() => setTab("categories")} className={`border-b-2 px-4 py-3 text-sm font-medium ${tab === "categories" ? "border-gray-900 text-gray-900 dark:border-white dark:text-white" : "border-transparent text-gray-500"}`}>Categories ({categories.length})</button>}
       </div>
 
       {error && <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
