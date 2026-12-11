@@ -77,12 +77,19 @@ export async function setWishlistProduct(productId: string, shouldSave: boolean)
   if (profileError) throw profileError;
   if (!profile) throw new Error("A customer profile is required to save products.");
 
-  const query = supabase.schema("ecommerce").from("wishlist_items");
-  const result = shouldSave
-    ? await query.upsert(
-        { customer_profile_id: profile.id, product_id: productId },
-        { onConflict: "customer_profile_id,product_id", ignoreDuplicates: true },
-      )
-    : await query.delete().eq("customer_profile_id", profile.id).eq("product_id", productId);
-  if (result.error) throw result.error;
+  const wishlist = supabase.schema("ecommerce").from("wishlist_items");
+  if (shouldSave) {
+    const { error } = await wishlist.upsert(
+      { customer_profile_id: profile.id, product_id: productId },
+      { onConflict: "customer_profile_id,product_id", ignoreDuplicates: true },
+    );
+    if (error) throw error;
+    return;
+  }
+
+  const { error } = await wishlist
+    .delete()
+    .eq("customer_profile_id", profile.id)
+    .eq("product_id", productId);
+  if (error) throw error;
 }
