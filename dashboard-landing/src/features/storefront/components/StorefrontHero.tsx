@@ -14,30 +14,34 @@ export default function StorefrontHero() {
 
   useGSAP(() => {
     const media = gsap.matchMedia();
+
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      const titleWords = copyRef.current?.querySelectorAll("[data-hero-word]");
-      const button = copyRef.current?.querySelector("[data-hero-cta]");
+      const titleWords = copyRef.current?.querySelectorAll<HTMLElement>("[data-hero-word]");
+      const button = copyRef.current?.querySelector<HTMLElement>("[data-hero-cta]");
       if (!titleWords?.length || !button) return;
 
       gsap.set(titleWords, { autoAlpha: 0, yPercent: 115, rotateX: -35 });
-      gsap.set(button, { autoAlpha: 0, y: 22 });
+      gsap.set(button, { autoAlpha: 0, y: 18 });
 
-      gsap.timeline({ delay: 0.18 })
+      gsap.timeline({ delay: 0.12 })
         .to(titleWords, {
           autoAlpha: 1,
           yPercent: 0,
           rotateX: 0,
-          duration: 1.05,
-          stagger: 0.13,
-          ease: "power4.out",
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power3.out",
+          clearProps: "transform",
         })
         .to(button, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.75,
-          ease: "power3.out",
-        }, "-=0.48");
+          duration: 0.65,
+          ease: "power2.out",
+          clearProps: "transform,opacity,visibility",
+        }, "-=0.35");
     });
+
     return () => media.revert();
   }, { scope: sectionRef });
 
@@ -71,7 +75,7 @@ export default function StorefrontHero() {
           <Link
             href="#collection"
             data-hero-cta
-            className="inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/15 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/80 hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/15 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-black/15 backdrop-blur-md transition-[background-color,border-color,box-shadow] hover:border-white/80 hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
             Explore collection <ArrowRight size={16} />
           </Link>
