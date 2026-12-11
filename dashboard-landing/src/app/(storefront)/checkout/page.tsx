@@ -24,7 +24,7 @@ export default async function CheckoutPage() {
     .maybeSingle();
 
   return (
-    <main className="min-h-screen px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+    <main className="min-h-[100svh] w-full px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <div className="mx-auto max-w-6xl">
         <Link href="/cart" className="text-sm text-neutral-500 transition hover:text-neutral-900">← Back to cart</Link>
         <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">Almost yours</p>
