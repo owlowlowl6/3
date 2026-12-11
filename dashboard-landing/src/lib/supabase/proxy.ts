@@ -13,7 +13,8 @@ const protectedRoutes = [
   "/tickets",
   "/portal/tickets",
   "/checkout",
-  "/account/orders",\n  "/wishlist",
+  "/account/orders",
+  "/wishlist",
 ];
 
 const authRoutes = ["/signin", "/signup"];
