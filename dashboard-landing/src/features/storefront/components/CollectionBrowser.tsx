@@ -1,9 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ArrowDownUp, Heart, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type { StorefrontProduct, StorefrontProductVariant } from "@/features/storefront/api/storefront.service";
@@ -24,6 +27,8 @@ import womenPants from "@/features/storefront/assets/products/women-pants.jpg";
 import womenPants2 from "@/features/storefront/assets/products/woman-pants-2.jpg";
 import womenShort from "@/features/storefront/assets/products/women-short.jpg";
 import womenShort2 from "@/features/storefront/assets/products/women-short-2.jpg";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "name-asc";
 
@@ -181,6 +186,34 @@ export default function CollectionBrowser({ categorySlug }: Props) {
     return result;
   }, [products, search, sort, minimumPrice, maximumPrice]);
 
+  useGSAP(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const cards = gridRef.current?.querySelectorAll("[data-product-card]");
+      if (!cards?.length) return;
+
+      gsap.fromTo(
+        cards,
+        { autoAlpha: 0, y: 42, scale: 0.975 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.09,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    });
+    return () => media.revert();
+  }, { scope: gridRef, dependencies: [filteredProducts.length, categorySlug], revertOnUpdate: true });
+
   const hasFilters = search.trim() !== "" || sort !== "featured"
     || minimumPrice !== "" || maximumPrice !== "";
 
@@ -227,9 +260,9 @@ export default function CollectionBrowser({ categorySlug }: Props) {
       ) : isError ? (
         <div role="alert" className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">Could not load this collection. Please try again.</div>
       ) : filteredProducts.length ? (
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
+        <div ref={gridRef} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">
           {filteredProducts.map((product) => (
-            <article key={product.id} className="group min-w-0">
+            <article key={product.id} data-product-card className="group min-w-0">
               <Link href={`/products/${product.slug}`} className="block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#e8e5df]">
                   <Image src={product.image_url || fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-[1.04]" sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
