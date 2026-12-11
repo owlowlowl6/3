@@ -57,6 +57,12 @@ export async function updateSession(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isAuthenticated = Boolean(data?.claims);
 
+  if (pathname === "/portal/tickets") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/tickets";
+    return NextResponse.redirect(url);
+  }
+
   if (!isAuthenticated && isProtectedRoute(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/signin";
