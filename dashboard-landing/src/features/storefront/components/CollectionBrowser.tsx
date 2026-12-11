@@ -62,7 +62,7 @@ const localProductImages: Record<string, string> = {
 
 type CollectionProduct = StorefrontProduct & { variants: StorefrontProductVariant[] };
 
-async function fetchCategoryProducts(categorySlug?: string): Promise<CollectionProduct[]> {
+export async function fetchCategoryProducts(categorySlug?: string): Promise<CollectionProduct[]> {
   const supabase = createClient();
   let categoryId: string | null = null;
 
@@ -154,8 +154,8 @@ export default function CollectionBrowser({ categorySlug }: Props) {
   } = useQuery({
     queryKey: ["storefront", "catalog", categorySlug || "all"],
     queryFn: () => fetchCategoryProducts(categorySlug),
-    staleTime: 5 * 60 * 1000,
-    gcTime: 30 * 60 * 1000,
+    staleTime: 10 * 60 * 1000,
+    gcTime: 60 * 60 * 1000,
     refetchOnWindowFocus: false,
     retry: 1,
   });
