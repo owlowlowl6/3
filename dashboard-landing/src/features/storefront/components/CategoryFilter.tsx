@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/client";
 import type { StorefrontCategory } from "@/features/storefront/api/storefront.service";
 
 type Props = {
-  initialCategories: StorefrontCategory[];
   selectedCategory?: string;
 };
 
@@ -24,15 +23,13 @@ async function fetchStorefrontCategories(): Promise<StorefrontCategory[]> {
   return (data ?? []) as StorefrontCategory[];
 }
 
-export default function CategoryFilter({
-  initialCategories,
-  selectedCategory,
-}: Props) {
-  const { data: categories = initialCategories } = useQuery({
+export default function CategoryFilter({ selectedCategory }: Props) {
+  const { data: categories = [], isPending, isError } = useQuery({
     queryKey: ["storefront", "categories"],
     queryFn: fetchStorefrontCategories,
-    initialData: initialCategories,
     staleTime: 5 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: false,
   });
 
   return (
@@ -44,7 +41,7 @@ export default function CategoryFilter({
       >
         All pieces
       </Link>
-      {categories.map((item) => (
+      {isPending ? <span className="px-3 py-2 text-xs text-white/60">Loading categories…</span> : isError ? <span role="alert" className="px-3 py-2 text-xs text-amber-200">Categories unavailable</span> : categories.map((item) => (
         <Link
           key={item.id}
           href={`/?category=${encodeURIComponent(item.slug)}#collection`}
