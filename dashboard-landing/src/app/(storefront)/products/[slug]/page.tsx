@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, PackageCheck } from "lucide-react";
+import AddToCartButton from "@/features/storefront/components/AddToCartButton";
+import CartIconLink from "@/features/storefront/components/CartIconLink";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
 import { getStorefrontProduct } from "@/features/storefront/api/storefront.service";
@@ -36,6 +38,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
   return (
     <main className="min-h-screen bg-[#f7f5f1] px-5 py-8 text-[#191916] sm:px-8 sm:py-12">
       <div className="mx-auto max-w-6xl">
+        <div className="flex justify-end"><CartIconLink /></div>
         <Link href="/#collection" className="inline-flex items-center gap-2 text-sm text-neutral-500 transition hover:text-neutral-900">
           <ArrowLeft size={16} /> Back to collection
         </Link>
@@ -55,7 +58,8 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
               <PackageCheck size={17} />
               {product.stock > 0 ? `${product.stock} available` : "Currently out of stock"}
             </div>
-            <p className="mt-8 border-t border-neutral-200 pt-5 text-xs leading-6 text-neutral-500">Secure checkout and order management will be enabled in the next storefront stage.</p>
+            <AddToCartButton product={{ id: product.id, slug: product.slug, name: product.name, price: Number(product.price), stock: product.stock, image_url: product.image_url }} />
+            <p className="mt-5 border-t border-neutral-200 pt-5 text-xs leading-6 text-neutral-500">Secure checkout is available for signed-in customer accounts. Payment is not collected in this demo.</p>
           </div>
         </div>
       </div>
