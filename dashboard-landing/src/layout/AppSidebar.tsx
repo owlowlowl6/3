@@ -114,16 +114,16 @@ const AppSidebar: React.FC<{
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
   const pathname = usePathname();
 
-  const canAccess = (permission?: string) =>
-    isSuperAdmin || !permission || permissionCodes.includes(permission);
-
   const visibleNavItems = useMemo(
     () =>
       navItems
         .map((item) => ({
           ...item,
-          subItems: item.subItems?.filter((subItem) =>
-            canAccess(subItem.permission),
+          subItems: item.subItems?.filter(
+            (subItem) =>
+              isSuperAdmin ||
+              !subItem.permission ||
+              permissionCodes.includes(subItem.permission),
           ),
         }))
         .filter((item) => !item.subItems || item.subItems.length > 0),
