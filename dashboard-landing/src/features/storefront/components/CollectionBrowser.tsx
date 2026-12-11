@@ -236,11 +236,11 @@ export default function CollectionBrowser({ categorySlug }: Props) {
             <div className="relative">
               <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#77736a]" />
               <input id="collection-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name, description or SKU" className="h-11 w-full rounded-full border border-black/15 bg-white/90 pl-11 pr-10 text-sm text-[#191916] outline-none transition placeholder:text-[#77736a] focus:border-black/35 focus:bg-white focus:ring-2 focus:ring-black/10" />
-              {search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"><X size={15} /></button>}
+              {search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#77736a] hover:bg-black/5 hover:text-[#191916]"><X size={15} /></button>}
             </div>
           </div>
           <div className="w-full lg:w-56">
-            <label htmlFor="collection-sort" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65"><ArrowDownUp size={13} /> Sort by</label>
+            <label htmlFor="collection-sort" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#514e47]"><ArrowDownUp size={13} /> Sort by</label>
             <select id="collection-sort" value={sort} onChange={(event) => setSort(event.target.value as SortOption)} className="h-11 w-full rounded-full border border-black/15 bg-white/90 px-4 text-sm text-[#191916] outline-none transition focus:border-black/35 focus:ring-2 focus:ring-black/10">
               <option value="featured">Featured & newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name-asc">Name: A to Z</option>
             </select>
@@ -250,7 +250,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
           <div className="flex flex-wrap items-end gap-3">
             <div><label htmlFor="collection-min-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#514e47]">Min price ($)</label><input id="collection-min-price" type="number" min="0" step="0.01" inputMode="decimal" value={minimumPrice} onChange={(event) => setMinimumPrice(event.target.value)} placeholder={String(priceBounds.min)} className="h-10 w-28 rounded-xl border border-black/15 bg-white/90 px-3 text-sm text-[#191916] outline-none placeholder:text-[#77736a] focus:border-black/35 focus:ring-2 focus:ring-black/10" /></div>
             <div><label htmlFor="collection-max-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#514e47]">Max price ($)</label><input id="collection-max-price" type="number" min="0" step="0.01" inputMode="decimal" value={maximumPrice} onChange={(event) => setMaximumPrice(event.target.value)} placeholder={String(priceBounds.max)} className="h-10 w-28 rounded-xl border border-black/15 bg-white/90 px-3 text-sm text-[#191916] outline-none placeholder:text-[#77736a] focus:border-black/35 focus:ring-2 focus:ring-black/10" /></div>
-            {minimumPrice !== "" && maximumPrice !== "" && Number(minimumPrice) > Number(maximumPrice) && <p role="alert" className="pb-2 text-xs text-amber-200">Minimum price must not exceed maximum.</p>}
+            {minimumPrice !== "" && maximumPrice !== "" && Number(minimumPrice) > Number(maximumPrice) && <p role="alert" className="pb-2 text-xs text-amber-800">Minimum price must not exceed maximum.</p>}
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             <p className="text-xs text-[#514e47]" aria-live="polite"><span className="font-semibold text-[#191916]">{filteredProducts.length}</span> of {products.length} pieces{isFetching ? " · Updating…" : ""}</p>
@@ -260,7 +260,7 @@ export default function CollectionBrowser({ categorySlug }: Props) {
       </div>
       </GsapReveal>
       {isPending ? (
-        <div className="mt-8 rounded-3xl border border-white/25 bg-[#171714]/25 px-6 py-16 text-center text-sm text-white/75 backdrop-blur-md" role="status">Loading collection…</div>
+        <div className="mt-8 rounded-3xl border border-white/25 bg-white/85 px-6 py-16 text-center text-sm text-[#514e47] backdrop-blur-xl" role="status">Loading collection…</div>
       ) : isError ? (
         <div role="alert" className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">Could not load this collection. Please try again.</div>
       ) : filteredProducts.length ? (
@@ -299,9 +299,9 @@ export default function CollectionBrowser({ categorySlug }: Props) {
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-3xl border border-dashed border-white/35 bg-[#171714]/25 px-6 py-16 text-center text-white backdrop-blur-md">
-          <SlidersHorizontal className="mx-auto text-white/60" size={30} /><h3 className="mt-4 text-lg font-medium">No matching pieces</h3><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-white/65">Try a different search or adjust your price range to see more of the collection.</p>
-          <button type="button" onClick={resetFilters} className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/20"><RotateCcw size={14} /> Clear filters</button>
+        <div className="mt-8 rounded-3xl border border-dashed border-black/20 bg-[#f5f2ec]/90 px-6 py-16 text-center text-[#191916] backdrop-blur-xl">
+          <SlidersHorizontal className="mx-auto text-[#77736a]" size={30} /><h3 className="mt-4 text-lg font-medium">No matching pieces</h3><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#514e47]">Try a different search or adjust your price range to see more of the collection.</p>
+          <button type="button" onClick={resetFilters} className="mt-5 inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-4 py-2.5 text-sm font-medium text-[#292923] transition hover:bg-white"><RotateCcw size={14} /> Clear filters</button>
         </div>
       )}
     </div>
