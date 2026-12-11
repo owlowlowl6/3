@@ -24,11 +24,11 @@ export default async function CheckoutPage() {
     .maybeSingle();
 
   return (
-    <main className="min-h-[100svh] w-full px-5 py-10 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
-      <div className="mx-auto max-w-6xl">
+    <main className="min-h-[100svh] w-full min-w-0 overflow-x-clip px-3 py-8 text-[#191916] sm:px-8 sm:py-16" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
+      <div className="mx-auto w-full min-w-0 max-w-6xl">
         <Link href="/cart" className="text-lg font-bold text-white transition hover:text-neutral-400">← Back to cart</Link>
         <p className="mt-7 text-xs font-semibold uppercase tracking-[0.25em] text-neutral-100">Almost yours</p>
-        <h1 className="mt-2 text-4xl font-medium tracking-tight">Checkout</h1>
+        <h1 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Checkout</h1>
         <CheckoutForm initialName={profile?.full_name ?? user.user_metadata?.full_name ?? ""} initialEmail={profile?.email ?? user.email ?? ""} />
       </div>
     </main>
