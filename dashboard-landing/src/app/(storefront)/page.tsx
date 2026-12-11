@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
 import CollectionBrowser from "@/features/storefront/components/CollectionBrowser";
 import CategoryFilter from "@/features/storefront/components/CategoryFilter";
+import CampaignVideo from "@/features/storefront/components/CampaignVideo";
 import StorefrontHeaderActions from "@/features/storefront/components/StorefrontHeaderActions";
 
 export const metadata: Metadata = {
@@ -116,23 +117,7 @@ export default async function StorefrontPage({
         <CollectionBrowser categorySlug={category} />
       </section>
 
-      <section
-        aria-label="ShZ campaign video"
-        className="relative isolate min-h-[42svh] w-full overflow-hidden sm:min-h-[68svh]"
-      >
-        <video
-          className="absolute inset-0 h-full w-full object-cover"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          <source src="/videos/video-2.mp4" type="video/mp4" />
-        </video>
-      </section>
+      <CampaignVideo />
 
       <footer className="px-5 pb-7 pt-4 sm:px-8 sm:pb-10">
         <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#171714]/25 text-white shadow-xl shadow-black/10 backdrop-blur-md">
