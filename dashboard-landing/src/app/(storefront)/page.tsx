@@ -57,15 +57,15 @@ export default async function StorefrontPage({
     <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <Link href="/" className="text-2xl font-semibold tracking-[0.18em] text-white">ShZ</Link>
-        <nav className="flex items-center gap-5 text-sm">
-          <Link href="/#collection" className="hidden text-white transition hover:text-white/75 sm:block">Collection</Link>
+        <nav className="flex items-center gap-2 text-sm sm:gap-3">
+          <Link href="/#collection" className="hidden rounded-full border border-white/45 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white/80 hover:bg-white/20 sm:block">Collection</Link>
           {isCustomer ? (
             <>
-              <Link href="/account/orders" className="text-white transition hover:text-white/75">My orders</Link>
-              <Link href="/tickets" className="rounded-full border border-white/70 px-4 py-2 text-white transition hover:border-white hover:bg-white/10">Tickets</Link>
+              <Link href="/account/orders" className="rounded-full border border-white/45 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white/80 hover:bg-white/20">My orders</Link>
+              <Link href="/tickets" className="rounded-full border border-white/65 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white hover:bg-white/20">Tickets</Link>
             </>
           ) : (
-            <Link href="/signin" className="rounded-full border border-white/70 px-4 py-2 text-white transition hover:border-white hover:bg-white/10">Account</Link>
+            <Link href="/signin" className="rounded-full border border-white/65 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white hover:bg-white/20">Account</Link>
           )}
           <CartIconLink />
         </nav>
@@ -76,7 +76,7 @@ export default async function StorefrontPage({
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-neutral-600">The new season · ShZ</p>
           <h1 className="mt-6 text-5xl font-medium leading-[1.05] tracking-tight sm:text-7xl">Everyday pieces.<br />Considered design.</h1>
           <p className="mt-6 max-w-md text-base leading-7 text-neutral-600">A thoughtful edit of easy-to-wear essentials, made to move with you.</p>
-          <Link href="#collection" className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#191916] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-700">
+          <Link href="#collection" className="mt-9 inline-flex items-center gap-3 rounded-full border border-white/35 bg-[#191916]/80 px-6 py-3.5 text-sm font-medium text-white shadow-lg shadow-black/15 backdrop-blur-md transition hover:border-white/60 hover:bg-[#191916]/90">
             Explore collection <ArrowRight size={16} />
           </Link>
         </div>
@@ -96,9 +96,9 @@ export default async function StorefrontPage({
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2" aria-label="Filter products by category">
-          <Link href="/#collection" className={`rounded-full border px-4 py-2 text-sm transition ${!category ? "border-[#191916] bg-[#191916] text-white" : "border-white/60 text-white hover:border-white"}`}>All pieces</Link>
+          <Link href="/#collection" className={`rounded-full border px-4 py-2 text-sm transition ${!category ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}>All pieces</Link>
           {categories.map((item) => (
-            <Link key={item.id} href={`/?category=${encodeURIComponent(item.slug)}#collection`} className={`rounded-full border px-4 py-2 text-sm transition ${category === item.slug ? "border-[#191916] bg-[#191916] text-white" : "border-white/60 text-white hover:border-white"}`}>
+            <Link key={item.id} href={`/?category=${encodeURIComponent(item.slug)}#collection`} className={`rounded-full border px-4 py-2 text-sm transition ${category === item.slug ? "border-white/45 bg-[#191916]/80 text-white shadow-md backdrop-blur-md" : "border-white/55 bg-white/10 text-white shadow-sm backdrop-blur-md hover:border-white hover:bg-white/20"}`}>
               {item.name}
             </Link>
           ))}
