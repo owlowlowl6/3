@@ -46,7 +46,16 @@ export type StorefrontCategory = {
   image_url: string | null;
 };
 
-export type StorefrontProductVariant = {\n  id: string;\n  size: string;\n  sku: string | null;\n  price: number;\n  compare_at_price: number | null;\n  stock: number;\n};\n\nexport type StorefrontProduct = {
+export type StorefrontProductVariant = {\n  id: string;\n  size: string;\n  sku: string | null;\n  price: number;\n  compare_at_price: number | null;\n  stock: number;\n};\n\nexport type StorefrontProductVariant = {
+  id: string;
+  size: string;
+  sku: string | null;
+  price: number;
+  compare_at_price: number | null;
+  stock: number;
+};
+
+export type StorefrontProduct = {
   id: string;
   category_id: string | null;
   name: string;
@@ -117,5 +126,24 @@ export async function getStorefrontProduct(slug: string) {
     .maybeSingle();
 
   if (error) throw error;
-  return data ? resolveProductImage(data as StorefrontProduct) : null;
+  if (!data) return null;
+
+  const { data: variants, error: variantsError } = await supabase
+    .schema("ecommerce")
+    .from("product_variants")
+    .select("id, size, sku, price, compare_at_price, stock")
+    .eq("product_id", data.id)
+    .eq("is_active", true)
+    .order("sort_order", { ascending: true });
+
+  if (variantsError) throw variantsError;
+
+  return {
+    ...resolveProductImage(data as StorefrontProduct),
+    variants: (variants ?? []).map((variant) => ({
+      ...variant,
+      price: Number(variant.price),
+      compare_at_price: variant.compare_at_price === null ? null : Number(variant.compare_at_price),
+    })) as StorefrontProductVariant[],
+  };
 }
