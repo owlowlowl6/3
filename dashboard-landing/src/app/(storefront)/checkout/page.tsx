@@ -28,7 +28,7 @@ export default async function CheckoutPage() {
       <div className="mx-auto w-full min-w-0 max-w-6xl">
         <Link href="/cart" className="inline-flex items-center rounded-full border border-white/30 bg-black/30 px-5 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-md transition hover:bg-white/15">← Back to cart</Link>
        
-        <h1 className="mt-3 flex w-fit rounded-2xl border border-white/30 bg-black/35 px-5 py-3 text-xl tracking-tight text-white shadow-sm backdrop-blur-lg sm:text-4xl">Checkout</h1>
+        <h1 className="mt-6 flex w-fit rounded-4xl border border-white/30 bg-black/35 px-5 py-3 text-xl tracking-tight text-white shadow-sm backdrop-blur-lg sm:text-xl">Checkout</h1>
         <CheckoutForm initialName={profile?.full_name ?? user.user_metadata?.full_name ?? ""} initialEmail={profile?.email ?? user.email ?? ""} />
       </div>
     </main>
