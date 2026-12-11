@@ -46,14 +46,14 @@ export default function CustomerTicketDetailsPage() {
   if (!ticket) return <div className="rounded-2xl border border-border bg-card p-8 text-center dark:border-border dark:bg-card"><p className="font-semibold">Ticket unavailable</p><p className="mt-2 text-sm text-gray-500">{error}</p><Link href="/portal/tickets" className="mt-4 inline-block text-sm font-semibold text-brand-600">Back to my tickets</Link></div>;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="mx-auto w-full min-w-0 max-w-3xl space-y-5">
       <div><Link href="/portal/tickets" className="text-sm font-medium text-brand-600 hover:underline">← Back to my tickets</Link><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-gray-500">Ticket #{ticket.ticket_number}</p><h1 className="mt-1 text-2xl font-semibold">{ticket.subject}</h1></div><span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium capitalize text-muted-foreground dark:bg-muted dark:text-muted-foreground">{ticket.status.replace("_", " ")}</span></div><p className="mt-2 text-xs text-gray-500">Created {new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(ticket.created_at))}</p></div>
 
       <section className="rounded-2xl border border-border bg-card p-4 dark:border-border dark:bg-card sm:p-6">
         <h2 className="mb-5 font-semibold">Conversation</h2>
         {ticket.messages.length === 0 ? <p className="py-8 text-center text-sm text-gray-500">No messages yet.</p> : <div className="space-y-4">{ticket.messages.map((item) => {
           const mine = item.sender_type === "customer";
-          return <div key={item.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}><div className={`max-w-[88%] rounded-2xl px-4 py-3 ${mine ? "bg-brand-600 text-white" : "bg-gray-100 text-gray-800 dark:bg-muted dark:text-gray-100"}`}><p className="mb-1 text-[11px] font-semibold opacity-70">{mine ? "You" : item.sender_type === "system" ? "Update" : "Support team"}</p><p className="whitespace-pre-wrap text-sm leading-6">{item.content}</p><p className="mt-2 text-right text-[10px] opacity-60">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.created_at))}</p></div></div>;
+          return <div key={item.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}><div className={`min-w-0 max-w-[92%] break-words rounded-2xl px-3 py-3 sm:max-w-[88%] sm:px-4 ${mine ? "bg-brand-600 text-white" : "bg-gray-100 text-gray-800 dark:bg-muted dark:text-gray-100"}`}><p className="mb-1 text-[11px] font-semibold opacity-70">{mine ? "You" : item.sender_type === "system" ? "Update" : "Support team"}</p><p className="whitespace-pre-wrap text-sm leading-6">{item.content}</p><p className="mt-2 text-right text-[10px] opacity-60">{new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(item.created_at))}</p></div></div>;
         })}</div>}
       </section>
 
