@@ -58,7 +58,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
         </div>
 
         <div className="mt-7 grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="relative aspect-[4/5] max-h-[520px] w-full overflow-hidden rounded-[2rem] border border-white/30 bg-[#171714]/20 shadow-2xl shadow-black/20 backdrop-blur-sm lg:aspect-auto lg:h-full lg:min-h-[560px] lg:max-h-[680px]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] border border-white/30 bg-[#171714]/20 shadow-2xl shadow-black/20 backdrop-blur-sm lg:aspect-auto lg:h-full lg:min-h-[560px]">
             <Image
               src={product.image_url || fallbackProductImage.src}
               alt={product.name}
