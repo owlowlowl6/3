@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { Heart, ArrowLeft } from "lucide-react";
+import WishlistRemoveButton from "./WishlistRemoveButton";
 import { getWishlistProducts } from "../api/wishlist.service";
 import fallbackProductImage from "../assets/products/men-jacket.jpg";
 import kidsJacket from "../assets/products/kids-jacket.jpg";
@@ -48,10 +49,13 @@ export default function WishlistPage() {
         {isPending ? <p className="mt-10 rounded-2xl border border-white/20 bg-black/25 p-8 text-center text-sm text-white/70 backdrop-blur-md">Loading your wishlist…</p>
           : isError ? <p role="alert" className="mt-10 rounded-2xl border border-red-200/30 bg-red-950/30 p-8 text-center text-sm text-red-100">Could not load your wishlist. Please try again.</p>
           : products.length ? <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {products.map((product) => <Link key={product.id} href={`/products/${product.slug}`} className="group overflow-hidden rounded-2xl border border-white/25 bg-[#171714]/40 p-3 text-white backdrop-blur-md transition hover:bg-[#171714]/55">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white/10"><Image src={product.image_url ? images[product.image_url] ?? product.image_url : fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-105" /></div>
-              <h2 className="mt-3 text-sm font-medium">{product.name}</h2><p className="mt-1 text-xs text-white/60">{currency.format(product.price)}</p>
-            </Link>)}
+            {products.map((product) => <article key={product.id} className="group overflow-hidden rounded-2xl border border-white/25 bg-[#171714]/40 p-3 text-white backdrop-blur-md transition hover:bg-[#171714]/55">
+              <Link href={`/products/${product.slug}`} className="block">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white/10"><Image src={product.image_url ? images[product.image_url] ?? product.image_url : fallbackProductImage.src} alt={product.name} fill unoptimized className="object-cover transition duration-500 group-hover:scale-105" /></div>
+                <h2 className="mt-3 text-sm font-medium">{product.name}</h2><p className="mt-1 text-xs text-white/60">{currency.format(product.price)}</p>
+              </Link>
+              <div className="mt-3 flex justify-end"><WishlistRemoveButton productId={product.id} /></div>
+            </article>)}
           </div>
           : <div className="mt-10 rounded-3xl border border-dashed border-white/30 bg-black/20 px-6 py-16 text-center backdrop-blur-md"><Heart className="mx-auto text-white/45" size={28} /><p className="mt-4 text-lg">Your wishlist is empty</p><p className="mt-2 text-sm text-white/60">Save pieces from the collection and they will appear here.</p><Link href="/#collection" className="mt-5 inline-flex rounded-full border border-white/40 bg-white/10 px-5 py-2.5 text-sm text-white hover:bg-white/20">Explore collection</Link></div>}
       </div>
