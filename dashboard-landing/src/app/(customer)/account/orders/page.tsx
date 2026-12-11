@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Package } from "lucide-react";
 import { getCustomerOrders } from "@/features/orders/api/customer-orders.server";
 import pageBackground from "@/features/storefront/assets/bg.jpg";
+import ScrollReveal from "@/features/storefront/components/ScrollReveal";
 
 export const metadata: Metadata = { title: "My orders | ShZ" };
 
@@ -58,6 +59,7 @@ export default async function CustomerOrdersPage() {
         ) : (
           <div className="space-y-4">
             {orders.map((order) => (
+              <ScrollReveal key={order.id} y={34}>
               <article
                 key={order.id}
                 className="min-w-0 rounded-2xl border border-white/20 bg-black/30 p-4 text-white shadow-sm backdrop-blur-sm sm:p-6"
@@ -105,6 +107,7 @@ export default async function CustomerOrdersPage() {
                   </Link>
                 </div>
               </article>
+              </ScrollReveal>
             ))}
           </div>
         )}
