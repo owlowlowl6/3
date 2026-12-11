@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check, PackageSearch } from "lucide-react";
 
 import fallbackProductImage from "@/features/storefront/assets/products/men-jacket.jpg";
+import pageBackground from "@/features/storefront/assets/bg.jpg";
 import { getStorefrontCatalog } from "@/features/storefront/api/storefront.service";
 import { createClient } from "@/lib/supabase/server";
 import CartIconLink from "@/features/storefront/components/CartIconLink";
@@ -53,7 +54,7 @@ export default async function StorefrontPage({
   const categories = catalog?.categories ?? [];
 
   return (
-    <main className="min-h-screen bg-[#f7f5f1] text-[#191916]">
+    <main className="min-h-screen text-[#191916]" style={{ backgroundImage: `linear-gradient(rgba(247,245,241,.82), rgba(247,245,241,.9)), url(${pageBackground.src})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }}>
       <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
         <Link href="/" className="text-2xl font-semibold tracking-[0.18em]">ShZ</Link>
         <nav className="flex items-center gap-5 text-sm">
