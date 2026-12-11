@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Heart, LogOut } from "lucide-react";
+import { Heart, LogOut, Menu, X } from "lucide-react";
 import { getWishlistProductIds } from "@/features/storefront/api/wishlist.service";
 
 import { createClient } from "@/lib/supabase/client";
@@ -17,6 +17,9 @@ type StorefrontHeaderActionsProps = {
 const glassButtonClass =
   "rounded-full border border-white/55 bg-white/10 px-4 py-2 text-white shadow-sm backdrop-blur-md transition hover:border-white hover:bg-white/20";
 
+const menuItemClass =
+  "flex w-full items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-left text-sm text-white transition hover:border-white/35 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+
 export default function StorefrontHeaderActions({
   isAuthenticated,
   isCustomer,
@@ -24,6 +27,7 @@ export default function StorefrontHeaderActions({
   const router = useRouter();
   const queryClient = useQueryClient();
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { data: wishlistIds = [] } = useQuery({
     queryKey: ["storefront", "wishlist"],
     queryFn: getWishlistProductIds,
@@ -57,14 +61,11 @@ export default function StorefrontHeaderActions({
   }
 
   return (
-    <>
+    <div className="relative flex items-center gap-2">
       {isCustomer ? (
         <>
           <Link href="/account/orders" className={glassButtonClass}>
             My orders
-          </Link>
-          <Link href="/tickets" className={glassButtonClass}>
-            Tickets
           </Link>
           <Link href="/wishlist" className={`${glassButtonClass} inline-flex items-center gap-2`}>
             <Heart size={14} className="fill-rose-300 text-rose-300" />
@@ -80,24 +81,54 @@ export default function StorefrontHeaderActions({
         </Link>
       ) : null}
 
-      {isAuthenticated && (
-        <button
-          type="button"
-          onClick={handleSignOut}
-          disabled={isSigningOut}
-          className={`${glassButtonClass} inline-flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-60`}
-          aria-label="Sign out"
-        >
-          <LogOut size={15} />
-          {isSigningOut ? "Signing out…" : "Sign out"}
-        </button>
+      {(isAuthenticated || isCustomer) && (
+        <div className="relative">
+          <button
+            type="button"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="storefront-actions-menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className={`${glassButtonClass} inline-flex h-10 w-10 items-center justify-center p-0`}
+          >
+            {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+
+          {isMenuOpen && (
+            <div
+              id="storefront-actions-menu"
+              className="absolute right-0 top-[calc(100%+0.75rem)] z-50 flex w-56 flex-col gap-2 rounded-2xl border border-white/25 bg-[#171714]/85 p-3 shadow-2xl shadow-black/30 backdrop-blur-xl"
+            >
+              {isCustomer && (
+                <Link
+                  href="/tickets"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={menuItemClass}
+                >
+                  Tickets
+                </Link>
+              )}
+              {isAuthenticated && (
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  disabled={isSigningOut}
+                  className={`${menuItemClass} disabled:cursor-not-allowed disabled:opacity-60`}
+                >
+                  <LogOut size={16} />
+                  {isSigningOut ? "Signing out…" : "Sign out"}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       )}
 
       {error && (
-        <span role="alert" className="text-xs text-white" aria-live="polite">
+        <span role="alert" className="absolute right-0 top-[calc(100%+4.5rem)] z-50 max-w-56 rounded-lg border border-white/25 bg-black/80 p-2 text-xs text-white" aria-live="polite">
           {error}
         </span>
       )}
-    </>
+    </div>
   );
 }
