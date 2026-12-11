@@ -148,7 +148,7 @@ export default function ProductCardActions({ product }: Props) {
           </div>
         )}
       </div>
-      {feedback && !sizePickerOpen && <span role="status" className="sr-only">{feedback}</span>}
+      {feedback && !sizePickerOpen && <span role="status" aria-live="polite" className="max-w-28 text-right text-[10px] leading-4 text-emerald-200">{feedback}</span>}
     </div>
   );
 }
