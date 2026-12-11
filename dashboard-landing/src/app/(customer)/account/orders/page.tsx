@@ -24,7 +24,7 @@ export default async function CustomerOrdersPage() {
 
   return (
     <section
-      className="relative isolate min-h-screen w-full space-y-6 px-4 pb-10 pt-24 sm:px-8"
+      className="relative isolate min-h-screen w-full min-w-0 overflow-x-clip space-y-6 px-3 pb-10 pt-24 sm:px-8"
       style={{
         backgroundImage: `url(${pageBackground.src})`,
         backgroundSize: "cover",
@@ -32,7 +32,7 @@ export default async function CustomerOrdersPage() {
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="mx-auto w-full max-w-5xl space-y-6">
+      <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
         <div>
           <h1 className="mt-1 h-fit rounded-2xl border border-white/20 bg-black/30 p-3 text-center text-2xl font-semibold text-white shadow-sm backdrop-blur-sm">
             My orders
@@ -60,7 +60,7 @@ export default async function CustomerOrdersPage() {
             {orders.map((order) => (
               <article
                 key={order.id}
-                className="rounded-2xl border border-white/20 bg-black/30 p-5 text-white shadow-sm backdrop-blur-sm sm:p-6"
+                className="min-w-0 rounded-2xl border border-white/20 bg-black/30 p-4 text-white shadow-sm backdrop-blur-sm sm:p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
