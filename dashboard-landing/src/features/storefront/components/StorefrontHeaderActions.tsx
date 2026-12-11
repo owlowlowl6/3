@@ -55,6 +55,9 @@ export default function StorefrontHeaderActions({
           <Link href="/tickets" className={glassButtonClass}>
             Tickets
           </Link>
+          <Link href="/wishlist" className={glassButtonClass}>
+            Wishlist
+          </Link>
         </>
       ) : !isAuthenticated ? (
         <Link href="/signin" className={glassButtonClass}>
