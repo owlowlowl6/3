@@ -65,8 +65,8 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
           </Link>
         </div>
 
-        <div className="mt-7 grid items-start gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)] lg:gap-10">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/30 bg-[#171714]/20 shadow-2xl shadow-black/20 backdrop-blur-sm">
+        <div className="mt-7 grid items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="relative aspect-[4/5] max-h-[520px] w-full overflow-hidden rounded-[2rem] border border-white/30 bg-[#171714]/20 shadow-2xl shadow-black/20 backdrop-blur-sm lg:aspect-auto lg:h-full lg:min-h-[560px] lg:max-h-[680px]">
             <Image
               src={product.image_url || fallbackProductImage.src}
               alt={product.name}
@@ -88,7 +88,7 @@ export default async function StorefrontProductPage({ params }: ProductPageProps
             )}
           </div>
 
-          <section className="rounded-[2rem] border border-white/30 bg-[#171714]/35 p-6 text-white shadow-2xl shadow-black/15 backdrop-blur-lg sm:p-8 lg:sticky lg:top-8">
+          <section className="h-full rounded-[2rem] border border-white/30 bg-[#171714]/35 p-6 text-white shadow-2xl shadow-black/15 backdrop-blur-lg sm:p-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/65">
               ShZ · The collection
             </p>
