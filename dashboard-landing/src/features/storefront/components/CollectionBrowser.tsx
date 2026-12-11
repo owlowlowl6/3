@@ -229,32 +229,32 @@ export default function CollectionBrowser({ categorySlug }: Props) {
   return (
     <div className="mt-8">
       <GsapReveal y={22}>
-      <div className="rounded-[1.5rem] border border-white/35 bg-white/10 p-4 text-white shadow-xl shadow-black/10 backdrop-blur-md sm:p-5">
+      <div className="rounded-[1.5rem] border border-white/75 bg-[#f5f2ec]/90 p-4 text-[#191916] shadow-xl shadow-black/10 backdrop-blur-xl sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
           <div className="min-w-0 flex-1">
-            <label htmlFor="collection-search" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65"><Search size={13} /> Search collection</label>
+            <label htmlFor="collection-search" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#514e47]"><Search size={13} /> Search collection</label>
             <div className="relative">
-              <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-white/45" />
-              <input id="collection-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name, description or SKU" className="h-11 w-full rounded-full border border-white/25 bg-white/10 pl-11 pr-10 text-sm text-white outline-none transition placeholder:text-white/40 focus:border-white/70 focus:bg-white/15 focus:ring-2 focus:ring-white/15" />
+              <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#77736a]" />
+              <input id="collection-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by name, description or SKU" className="h-11 w-full rounded-full border border-black/15 bg-white/90 pl-11 pr-10 text-sm text-[#191916] outline-none transition placeholder:text-[#77736a] focus:border-black/35 focus:bg-white focus:ring-2 focus:ring-black/10" />
               {search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"><X size={15} /></button>}
             </div>
           </div>
           <div className="w-full lg:w-56">
             <label htmlFor="collection-sort" className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/65"><ArrowDownUp size={13} /> Sort by</label>
-            <select id="collection-sort" value={sort} onChange={(event) => setSort(event.target.value as SortOption)} className="h-11 w-full rounded-full border border-white/25 bg-[#292923] px-4 text-sm text-white outline-none transition focus:border-white/70 focus:ring-2 focus:ring-white/15">
+            <select id="collection-sort" value={sort} onChange={(event) => setSort(event.target.value as SortOption)} className="h-11 w-full rounded-full border border-black/15 bg-white/90 px-4 text-sm text-[#191916] outline-none transition focus:border-black/35 focus:ring-2 focus:ring-black/10">
               <option value="featured">Featured & newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="name-asc">Name: A to Z</option>
             </select>
           </div>
         </div>
-        <div className="mt-4 flex flex-col gap-3 border-t border-white/15 pt-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mt-4 flex flex-col gap-3 border-t border-black/10 pt-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-wrap items-end gap-3">
-            <div><label htmlFor="collection-min-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">Min price ($)</label><input id="collection-min-price" type="number" min="0" step="0.01" inputMode="decimal" value={minimumPrice} onChange={(event) => setMinimumPrice(event.target.value)} placeholder={String(priceBounds.min)} className="h-10 w-28 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-white/70 focus:ring-2 focus:ring-white/15" /></div>
-            <div><label htmlFor="collection-max-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">Max price ($)</label><input id="collection-max-price" type="number" min="0" step="0.01" inputMode="decimal" value={maximumPrice} onChange={(event) => setMaximumPrice(event.target.value)} placeholder={String(priceBounds.max)} className="h-10 w-28 rounded-xl border border-white/25 bg-white/10 px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-white/70 focus:ring-2 focus:ring-white/15" /></div>
+            <div><label htmlFor="collection-min-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#514e47]">Min price ($)</label><input id="collection-min-price" type="number" min="0" step="0.01" inputMode="decimal" value={minimumPrice} onChange={(event) => setMinimumPrice(event.target.value)} placeholder={String(priceBounds.min)} className="h-10 w-28 rounded-xl border border-black/15 bg-white/90 px-3 text-sm text-[#191916] outline-none placeholder:text-[#77736a] focus:border-black/35 focus:ring-2 focus:ring-black/10" /></div>
+            <div><label htmlFor="collection-max-price" className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#514e47]">Max price ($)</label><input id="collection-max-price" type="number" min="0" step="0.01" inputMode="decimal" value={maximumPrice} onChange={(event) => setMaximumPrice(event.target.value)} placeholder={String(priceBounds.max)} className="h-10 w-28 rounded-xl border border-black/15 bg-white/90 px-3 text-sm text-[#191916] outline-none placeholder:text-[#77736a] focus:border-black/35 focus:ring-2 focus:ring-black/10" /></div>
             {minimumPrice !== "" && maximumPrice !== "" && Number(minimumPrice) > Number(maximumPrice) && <p role="alert" className="pb-2 text-xs text-amber-200">Minimum price must not exceed maximum.</p>}
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
-            <p className="text-xs text-white/65" aria-live="polite"><span className="font-semibold text-white">{filteredProducts.length}</span> of {products.length} pieces{isFetching ? " · Updating…" : ""}</p>
-            {hasFilters && <button type="button" onClick={resetFilters} className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-medium text-white transition hover:border-white/55 hover:bg-white/15"><RotateCcw size={13} /> Clear filters</button>}
+            <p className="text-xs text-[#514e47]" aria-live="polite"><span className="font-semibold text-[#191916]">{filteredProducts.length}</span> of {products.length} pieces{isFetching ? " · Updating…" : ""}</p>
+            {hasFilters && <button type="button" onClick={resetFilters} className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/75 px-3.5 py-2 text-xs font-medium text-[#292923] transition hover:border-black/30 hover:bg-white"><RotateCcw size={13} /> Clear filters</button>}
           </div>
         </div>
       </div>
