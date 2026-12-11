@@ -62,7 +62,7 @@ function WishlistProductCard({ product }: { product: WishlistProduct }) {
   }
 
   return (
-    <article className="group min-w-0 overflow-hidden rounded-2xl border border-white/25 bg-[#171714]/40 p-3 text-white shadow-lg shadow-black/10 backdrop-blur-md transition hover:bg-[#171714]/55">
+    <article className="group min-w-0 overflow-hidden rounded-2xl border border-white/25 bg-[#171714]/50 p-3 text-white shadow-lg shadow-black/10 backdrop-blur-md transition hover:bg-[#171714]/65">
       <Link href={`/products/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-white/10">
           <Image src={product.image_url ? images[product.image_url] ?? product.image_url : fallbackProductImage.src} alt={product.name} fill unoptimized className={`object-cover transition duration-500 group-hover:scale-105 ${isUnavailable ? "grayscale" : ""}`} />
