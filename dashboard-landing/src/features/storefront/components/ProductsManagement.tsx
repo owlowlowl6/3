@@ -291,15 +291,16 @@ export default function ProductsManagement({
                 setVariantDrafts(makeVariantDrafts(nextGroup, productDraft.price, productDraft.compare_at_price, productDraft.sku, 0));
               }
             }}><option value="">Uncategorized</option>{categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></div>
-            <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => {
+            <div className="grid grid-cols-2 gap-3"><div><label className={labelClass} htmlFor="product-price">Starting price *</label><input id="product-price" type="number" min="0" step="0.01" required className={inputClass} value={productDraft.price} onChange={(e) => {
               const nextPrice = e.target.value;
               setProductDraft(d => ({...d,price:nextPrice}));
               if (!editingProduct) setVariantDrafts(makeVariantDrafts(sizeGroup, nextPrice, productDraft.compare_at_price, productDraft.sku, 0));
-            }}/></div><div><label className={labelClass} htmlFor="product-compare">Compare at</label><input id="product-compare" type="number" min="0" step="0.01" className={inputClass} value={productDraft.compare_at_price} onChange={(e) => {
+            }}/></div><div><label className={labelClass} htmlFor="product-compare">Starting compare at</label><input id="product-compare" type="number" min="0" step="0.01" className={inputClass} value={productDraft.compare_at_price} onChange={(e) => {
               const nextCompare = e.target.value;
               setProductDraft(d => ({...d,compare_at_price:nextCompare}));
               if (!editingProduct) setVariantDrafts(makeVariantDrafts(sizeGroup, productDraft.price, nextCompare, productDraft.sku, 0));
             }}/></div></div>
+            {editingProduct && <p className="-mt-2 text-xs text-gray-500">On existing products, storefront pricing and inventory are taken from the active size variants below. These starting values are only used when creating a product.</p>}
             <div><label className={labelClass} htmlFor="product-sku">Base SKU</label><input id="product-sku" className={inputClass} value={productDraft.sku} onChange={(e) => {
               const nextSku = e.target.value;
               setProductDraft(d => ({...d,sku:nextSku}));
